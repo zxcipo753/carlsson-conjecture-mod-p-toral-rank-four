@@ -51,25 +51,30 @@
 \maketitle
 
 \begin{abstract}
-Let \(k\) have characteristic different from two. If a nonempty space
-with an action of the four-torus has finite-dimensional Borel cohomology
-over \(k\), its ordinary cohomology has total dimension at least \(16\).
-The same bound holds for the homotopy fiber of any map to the classifying
-space of the four-torus from a nonempty space of finite total cohomology.
-For free actions of \((\Z/p)^4\) on nonempty finite CW complexes we prove
-Carlsson's inequality at every prime \(p\ge7\), without restrictions
-on dimension or on the action on cohomology. At \(5\) and \(3\) we
-obtain lower bounds of \(12\) and \(10\), respectively, and give
-necessary conditions for each of the five remaining pairs of prime
-and total Betti number.
-Over a polynomial ring on four degree-two variables the algebraic
-argument gives a sharp rank bound for nonnegatively graded minimal
-free differential modules of finite rank with finite nonzero
-cohomology. A binary chain map inducing a unital product suffices.
-For finite groups we vary a cyclic direction over affine four-space.
-On a free resolution the transferred product satisfies the Leibniz
-identity through total resolution index four. This suffices for both
-the duality argument and the calculation of Tor.
+For every odd prime \(p\), a free continuous action of \((\Z/p)^4\)
+on a nonempty finite CW complex \(X\) forces
+\(\sum_j\dim_{\F_p}H^j(X;\F_p)\ge16\). Together with VandeBogert's
+characteristic-two theorem \cite{VB}, this proves Carlsson's
+conjecture in rank four for every prime. No dimension bound or
+condition on the action on cohomology is needed.
+
+Over a field of characteristic different from two, finiteness of
+the total Borel cohomology of a nonempty four-torus space implies the
+same bound on its ordinary cohomology. The bound also holds for the
+homotopy fiber of a map to the classifying space of the four-torus
+from a nonempty space of finite total cohomology. The algebraic
+estimate is a sharp rank bound for nonnegatively graded minimal
+finite free differential modules over a polynomial ring on four
+degree-two variables, with finite nonzero cohomology and a binary
+chain map inducing a unital product.
+
+For elementary abelian groups we vary a cyclic direction over
+affine four-space. At \(p\ge7\) the transferred product satisfies
+the Leibniz identity through total resolution index four. At \(3\)
+and \(5\) we instead bound the number of polynomial sections needed
+to generate the image bundles of the two periodic arrows on the
+punctured space. Triangularity gives shorter lists than these
+bounds permit.
 \end{abstract}
 
 \section{Introduction and main results}\label{sec:s1}
@@ -179,33 +184,34 @@ A zero group contributes zero. We write \(l=l(H)\) and
 its given \(G\)-action.
 
 \begin{mainthm}[Elementary abelian actions in rank four]\label{thm:C}
-Let \(G\) act freely and continuously on a nonempty finite CW complex
-\(X\). Then
+Let \(p\) be an odd prime, \(G=(\Z/p)^4\), and let \(G\) act freely
+and continuously on a nonempty finite CW complex \(X\). Then
 \[
- b_{\F_p}(X)\ \ge\
- \begin{cases}
- 16 & p\ge7,\\
- 12 & p=5,\\
- 10 & p=3.
- \end{cases}
+                         b_{\F_p}(X)\ge16 .
 \]
-At every odd prime the condition \(3l-2<p\) also implies \(b_{\F_p}(X)\ge16\).
-In particular \(b_{\F_p}(X)\ge10\) uniformly at odd primes.
-The only pairs below \(16\) left open are
-\begin{equation}\label{eq:five}
-          (5,12),\quad (5,14),\quad (3,10),\quad (3,12),\quad (3,14).
-\end{equation}
-Here a pair records \((p,N)\). There is no dimension bound and we
-assume neither triviality of the cohomology action, formality nor
-Poincar\'e duality.
+There is no dimension bound, and we assume neither triviality of the
+cohomology action, formality, nor Poincar\'e duality.
 \end{mainthm}
 
-A product of four odd spheres with coordinatewise scalar rotations attains \(16\).
-For products of spheres Hanke \cite[Theorem~1.3]{Hanke} bounds
-the rank by the number of odd-dimensional sphere factors in the
-stable range \(p>3\dim X\). Our threshold for the prime comes from the
-size of a putative counterexample. In particular the first bound
-in Theorem~\ref{thm:C} requires no further restriction on \(l\).
+\begin{corollary}[Carlsson's conjecture in rank four]\label{cor:allprimes}
+For every prime \(p\) and every nonempty finite CW complex \(X\)
+with a free continuous \((\Z/p)^4\)-action, \(b_{\F_p}(X)\ge16\).
+\end{corollary}
+\begin{proof}
+Combine Theorem~\ref{thm:C} with VandeBogert's characteristic-two
+theorem \cite[Corollaries~B--C]{VB}.
+\end{proof}
+
+A product of four odd spheres with coordinatewise scalar rotations
+attains \(16\). For products of spheres Hanke
+\cite[Theorem~1.3]{Hanke} bounds the rank by the number of
+odd-dimensional sphere factors in the stable range \(p>3\dim X\).
+Here the size of a putative counterexample bounds the number of
+basis vectors in a polynomial model. At small primes the order of
+those vectors supplies additional constraints on its matrices.
+
+We return to odd primes and the notation \(G,H,N\) above. The
+following results describe what the classifying map detects.
 
 \begin{proposition}[A criterion at every odd prime]\label{prop:criterion}
 Let \(s_1,\ldots,s_4\in H^1(X/G;\F_p)\) classify the coordinate covers.
@@ -236,12 +242,18 @@ transgressions are linearly independent modulo exterior products
 generate an exterior subalgebra of dimension eight.
 \end{theorem}
 
-Each candidate in \eqref{eq:five} is connected. At \((5,12)\)
-one has \(\dim H^1(X;\F_5)\le1\), hence \(q\le1\). At \((5,14)\)
-and \((3,10)\) the invariant part of \(H^1\) has dimension at most
-two, hence \(q\le2\). Sections~\ref{sec:short}--\ref{sec:counts}
-give the corresponding restrictions on the two parity blocks of
-the cyclic model. Section~\ref{sec:open} collects the five alternatives.
+The proof of Theorem~\ref{thm:C} for \(p\ge7\) uses a product
+on a resolution. For \(p=3,5\), Euler divisibility and the first
+bounds on the cyclic family reduce \(N<16\) to the five candidates
+\begin{equation}\label{eq:five}
+ (p,N)\in\{(5,12),(5,14),(3,10),(3,12),(3,14)\}.
+\end{equation}
+In each case \(X\) would be connected with \(m=N/2\) cohomology
+classes in each parity. Sections~\ref{sec:short}--\ref{sec:counts}
+restrict the two parity blocks and the possible transgressions.
+Sections~\ref{sec:compress5} and~\ref{sec:p3final} exclude all five
+pairs by compressing lists of polynomial generators on punctured
+affine four-space. Neither exclusion requires a chain multiplication.
 
 \begin{proposition}[Bounds without multiplication]\label{prop:lower}
 For a nonacyclic bounded complex of finite free \(Q\)-modules, take
@@ -258,9 +270,10 @@ Theorem~\ref{thm:trans} in Section~\ref{sec:trans}
 and Proposition~\ref{prop:lower} in Sections~\ref{sec:s20}
 and~\ref{sec:s22}. The latter section also recovers the
 sum-of-Loewy-lengths bound \(l\ge r+1\) in rank \(r\). In particular
-the test \(3l-2<p\) has no instances in rank four at \(p\le13\).
-For \(p\ge7\) the unconditional assertion of Theorem~\ref{thm:C}
-supersedes the test for free actions.
+the test \(3l-2<p\) of Proposition~\ref{prop:short} has no
+instances in rank four at \(p\le13\). It gives a sufficient
+condition for transferring a binary chain map. Theorem~\ref{thm:C}
+has no length hypothesis.
 
 \subsection*{The passage from a resolution to a differential module}
 
@@ -278,8 +291,8 @@ its homology. The proof identifies the homology of a Tate construction
 on the tensor square with a Frobenius pullback and deforms the Tate
 differential. At odd primes the interchange of two factors has
 order invertible in the field, so this characteristic-two mechanism
-is unavailable. The odd-prime problem remains open in general.
-Heller and Stephan \cite[Theorems~1.4--1.6]{HS} relate it to
+is unavailable. For general rank at odd primes,
+Heller and Stephan \cite[Theorems~1.4--1.6]{HS} relate the conjecture to
 \(p\)-differentials. In rank four we keep both arrows in a periodic
 resolution until we can control the arrow involving a \((p-1)\)-st
 power.
@@ -368,8 +381,19 @@ obtained from this family admits a comparison on a resolution of
 length four. The defect in the product rule lowers index by at least
 \(p-2\). Hence its image misses the last term of the resolution, even
 on a pair of inputs of index four. This is enough to obtain a perfect
-pairing. Part VI analyzes shorter cyclic strings and the transgressions
-at the remaining primes.
+pairing and to compute Tor.
+
+Part VI first studies the transgressions and the short cyclic
+strings at three and five. At these primes we retain both periodic
+arrows. Each image is a bundle of rank \(m\) on
+\(U=\Spec S\setminus\{\fm\}\). A list of \(m+1\) graded lines
+surjecting onto it would force its first cohomology to vanish.
+This obstruction settles three pairs in \eqref{eq:five}. At three
+and \(m=6,7\) we use more information about a proposed list. If
+it expresses the original columns over \(S\) and includes a
+coordinate vector, then it needs at least \(m+y+3\) sections,
+where \(y\) counts zero rows. The orders at the two ends of the
+matrices then contradict this bound even at \(m=7\).
 
 \part{The algebraic rank bound in characteristic different from two}
 
@@ -3800,11 +3824,11 @@ kernel by the bottom line is nilpotent. In either case the rank-two
 map has determinant zero. Now \eqref{eq:pcycles} gives \(H(A)=0\).
 \end{proof}
 
-\subsection*{The lower bounds at three and five}
+\subsection*{Candidate totals below sixteen}
 
 \begin{proposition}\label{prop:floors}
-The total \(N\) is at least \(12\) at five and at least \(10\) at
-three. At \(p\ge7\) a total below \(16\) must be \(12\) or \(14\).
+If \(N<16\), then \(N\in\{12,14\}\) for \(p\ge5\) and
+\(N\in\{10,12,14\}\) for \(p=3\).
 \end{proposition}
 
 \begin{proof}
@@ -4684,8 +4708,8 @@ cycles a basis of \(\bar R\). Thus
 \]
 Corollary~\ref{cor:labels} gives instead \(2m\le14\).
 This proves the assertion of Theorem~\ref{thm:C} for \(p\ge7\).
-Propositions~\ref{prop:floors} and~\ref{prop:short} give the other
-bounds. Euler divisibility leaves precisely the list \eqref{eq:five}.
+For the two smaller primes, Proposition~\ref{prop:floors}
+gives the candidates in \eqref{eq:five}. We return to them in Part VI.
 
 \section{The unary projection at eleven and thirteen}\label{sec:unary11}
 
@@ -4773,7 +4797,7 @@ identification with \(e_0\) at seven. The proof at seven uses the polynomial
 differential of \eqref{eq:cyc} throughout.
 \end{proof}
 
-\part{Transgressions and the five remaining pairs}
+\part{Transgressions and the proof at three and five}
 
 \section{Transgressions modulo exterior products}\label{sec:trans}
 
@@ -5606,8 +5630,7 @@ the linear action on a degree block without making a derivation
 assumption on the full matrix.
 
 \begin{theorem}\label{thm:counts}
-In the five pairs of \eqref{eq:five} one has the following
-necessary conditions.
+For a candidate in \eqref{eq:five} the following conditions are necessary.
 \begin{enumerate}
 \item Under one-bit exactness,
 \(h\le m-\rk Z_0-1\le m-5\).
@@ -5670,248 +5693,787 @@ At \((3,14)\) the same inequality (i) immediately excludes
 one-bit exactness when \(q=3\).
 \end{proof}
 
-\section{What remains at five and three}\label{sec:open}
+\section{Bit-image compression at five and for total ten at three}\label{sec:compress5}
 
-The reductions are summarized below. In the table, exactness
-means \(A^p=0\) and exactness of \((SV,\delta)\) off the vertex.
-A nonzero power means a nonzero polynomial matrix. None of the
-five rows is excluded.
+A rank calculation at a single point misses a restriction on the
+columns of \eqref{eq:bits}. They generate the same bundle throughout
+\(U\). If we can express them in terms of too few polynomial sections,
+the cohomology of that bundle gives a contradiction. We apply this
+observation first to the two-bit complex and then to the smaller
+complex when one-bit exactness holds.
 
+Use either order \(I,J\) of the label parities, and write
+\[
+ \begin{gathered}
+ P:I\to J,\qquad Q:J\to I,\qquad C=A_I,\quad B=A_J,\qquad
+ s=\rk P,\quad r=\rk Q,\\
+ QP=-C^p,\qquad PQ=-B^p,\qquad PC=BP,\qquad QB=CQ .
+ \end{gathered}
+\]
+Ranks and subspaces, unless otherwise specified, are over the
+fraction field \(K\) of \(S=k[\alpha_1,\ldots,\alpha_4]\).
+Let \(I_j,J_j\) be the coordinate vectors in their respective
+orders, with prefixes \(F_d^I=I_{\le d}\), \(F_d^J=J_{\le d}\).
+Put \(\epsilon=(-1)^{\mathrm{parity}(I)}\). The bit arrows are
+\begin{equation}\label{eq:bitpair}
+ M=\begin{pmatrix}Q&\epsilon C\\-\epsilon B^{p-1}&P\end{pmatrix},
+ \qquad
+ M^{\mathrm{opp}}=
+ \begin{pmatrix}P&-\epsilon B\\ \epsilon C^{p-1}&Q\end{pmatrix}.
+\end{equation}
+We call the columns of the two block columns of \(M\) the
+\(J\)-columns and \(I\)-columns, respectively. In unwedged \(I\)
+and wedged \(J\) we have the rank-\(m\) bundle
+\[
+              \cW_I=\im M=\ker M^{\mathrm{opp}}\quad\text{on }U
+\]
+by Proposition~\ref{prop:family}. We suppress shifts when counting
+graded lines.
+
+\begin{lemma}[Generator obstruction and polynomial replacement]\label{lem:bitgens}
+No sum of \(m+1\) or fewer graded lines surjects onto \(\cW_I\)
+on \(U\). This holds also after reversing the common label order
+and transposing the maps. The following replacements preserve
+polynomial generation of the original columns.
+\begin{enumerate}
+\item One may include coordinate vectors in the generic image and
+erase their entries in other columns.
+\item A list of generic rank at most one costs at most one
+homogeneous polynomial section, also after such coordinate deletions.
+\item Within the generic image, a hyperplane in a coordinate prefix
+defined by a homogeneous row supported in at most two positions
+costs its rank in sections. The same holds for a homogeneous
+two-plane containing the first coordinate line.
+\end{enumerate}
+Here a list costs at most \(g\) sections if all its polynomial
+vectors are \(S\)-linear combinations of those sections.
+\end{lemma}
+
+\begin{proof}
+Both copies of the first label are cycles, and minimality makes
+them nonboundaries. Hence \(\HU^1(\cW_I)\ne0\) by
+\eqref{eq:pcycles}. Pad a proposed surjection by zero maps to
+obtain \(m+1\) lines. Its kernel is a line with finite sections,
+being the kernel of a map into the ambient split bundle.
+Lemma~\ref{lem:line} and the two intermediate vanishings for
+lines would give \(\HU^1(\cW_I)=0\).
+
+In reversed bases the quadruple \((P,Q,C,B)\) becomes
+\((Q^t,P^t,C^t,B^t)\). Transposing \eqref{eq:bitpair} and
+interchanging the bit positions gives exactly the new arrows.
+Negate the original label degrees to preserve coefficient degrees.
+The ranks on \(U\), strict triangularity in the new order and
+minimality persist. The first label in that order therefore gives
+the same obstruction. Under this operation the annihilator of a
+coordinate prefix becomes a prefix of complementary dimension.
+
+Every homogeneous polynomial vector in the generic image is killed
+by \(M^{\mathrm{opp}}\) over \(K\), hence identically over \(S\).
+It is thus a section on \(U\). This proves the coordinate rule,
+including for a whole prefix. For a nonzero list of rank one divide
+one nonzero column by the gcd of its entries. This gives a homogeneous
+primitive vector with the prescribed row shifts. A reduced fraction
+multiplying it to a polynomial column must have unit denominator
+by unique factorization. After deleting included coordinates the
+same argument applies in the complementary coordinate space.
+
+For the hyperplane retain all unaffected coordinates. In the two
+positions of a nonzero row \((a,b)\) use
+\((-b,a)^t/\gcd(a,b)\). For a two-plane project off the first line
+and use the primitive vector of the projected line with first entry
+zero. Each replacement expresses the old columns over \(S\), so
+generation persists even at zeros of the removed factors.
+\end{proof}
+
+\subsection*{A long string and a spare vector}
+
+For a block \(T\) of type \((p+1,1)\) let
+\(H_d(T)=\im T^{p+1-d}\) for \(0\le d\le p\).
+These are the bottom \(d\) positions of the long string. Choose a
+Jordan splitting with spare vector \(e_*\) and denote its long
+summand by \(H_{p+1}(T)\). For every invariant \(d\)-space \(V_d\),
+\(1\le d\le p+1\), we have
+\begin{equation}\label{eq:longsandwich}
+ H_{d-1}(T)\subseteq V_d\subseteq\ker T^d=H_d(T)+K e_* .
+\end{equation}
+The right inclusion follows from nilpotence on \(V_d\). A vector
+of height \(d\) has positive iterates spanning \(H_{d-1}(T)\).
+If there is no such vector, \(V_d\) fills \(H_{d-1}(T)+K e_*\).
+In particular, for a coordinate prefix \(F_d\ne\ker T^{d-1}\)
+with \(d\ge2\), strict triangularity gives \(F_{d-1}=H_{d-1}(T)\).
+All smaller prefixes are then the long prefixes, by uniqueness
+of the invariant flag of a single string. Thus if
+\(F_{m-1}\ne\ker T^p\) at \(m=p+2\), then \(F_{m-2}=H_p(T)\)
+and \(F_1=H_1(T)\).
+
+\begin{theorem}[Exclusion of double curvature]\label{thm:nodouble}
+For \(p\in\{3,5\}\) and \(m=p+2\), the cyclic family cannot have
+both \(C^p\ne0\) and \(B^p\ne0\).
+\end{theorem}
+
+\begin{proof}
+Suppose both powers are nonzero. Theorem~\ref{thm:short} gives
+\(r,s\ge2\), \(m\le r+s\le m+1\), and at least one nonregular
+block. Each nonregular block has type \((p+1,1)\). We construct
+a list of at most \(m+1\) sections in each case.
+
+\smallskip
+\noindent\emph{One regular block.}
+Take \(C\) regular and, reversing and transposing if necessary,
+\(r=m-1=p+1,\ s=2\). The unique flag gives
+\[
+              \ker P=F_p^I,\qquad \im Q=F_{p+1}^I .
+\]
+Include the first \(p-1\) unwedged \(I\)-coordinates, killed by
+the opposite arrow. Modulo them the first \(p\) of the
+\(I\)-columns vanish. Since \(Q\) intertwines the shifts and has
+cyclic image of length \(p+1\), it takes the long generator of
+\(B\) to a generator of \(F_{p+1}^I\) and its spare into \(F_1^I\).
+The first \(p-1\) of the \(J\)-columns therefore vanish as well,
+since \(F_{p-1}^J\subset\ker B^{p-1}\).
+
+The \(J\)-column at \(p\) now lies in
+\((F_p^I/F_{p-1}^I)\oplus H_1(B)\). So does the \(I\)-column
+at \(p+1\), since \(P F_{p+1}^I=P\im Q=\im B^p\). On this plane
+the opposite arrow imposes
+\[
+                     \epsilon C^{p-1}x+Qy=0 .
+\]
+The equation is nonzero since \(C^{p-1}I_p\ne0\). Thus the two
+columns are proportional. Of the five columns left after deletion
+at most four are needed, giving \(p-1+4=m+1\) sections.
+
+\smallskip
+\noindent\emph{Both blocks nonregular and \(r+s=m\).}
+Here \(2\le r,s\le p\). In \(I\), the invariant spaces \(\ker P\)
+and \(\im Q\) have dimension \(r\) and meet in dimension \(r-1\)
+since \(\rk(PQ)=1\). By \eqref{eq:longsandwich} their intersection
+is \(H_{r-1}(C)\) and their sum is \(\ker C^r\). In \(J\) the
+corresponding index is \(s\).
+
+We may arrange \(F_{r-1}^I=H_{r-1}(C)\). Otherwise
+\(F_r^I=\ker C^{r-1}\) by the prefix observation, and
+\(F_{r+1}^I\) contains both this space and \(H_r(C)\), so equals
+\(\ker C^r\). In the reversed transpose the new intersection is
+the annihilator of that sum, the first \(s-1\) coordinates, and
+the new rank of the incoming arrow is \(s\).
+
+Include the first \(r-1\) unwedged \(I\)-coordinates, killed by
+\(P,C^{p-1}\). The first \(r-1\) of the \(I\)-columns disappear
+modulo them. The next lies purely in the wedged \(H_1(B)\).
+Indeed \(C F_r^I\subset F_{r-1}^I\) gives \(P F_r^I\subset\ker B\),
+and \(C^p F_r^I=0\) gives
+\(P F_r^I\subset\ker Q\cap\im P=H_{s-1}(B)\).
+
+The \(J\)-inputs in \(\ker B^p\) likewise map to this pure line,
+since \(Q\ker B^p\subset\ker P\cap\im Q\) and
+\(B^{p-1}\ker B^p\subset H_1(B)\). If \(F_{m-1}^J=\ker B^p\),
+replace the first \(m-1\) of the \(J\)-columns together with
+the \(I\)-column at \(r\) by at most one primitive column, and
+keep the last \(J\)-column. Otherwise \(H_1(B)=F_1^J\).
+If the pure line occurs in the generic image, include this
+coordinate and delete it. The \(J\)-columns then have rank at most
+one since \(\ker B^p\) has codimension one. If the line does not
+occur, the indicated inputs already vanish modulo the initial
+coordinates, giving the same rank bound. In either case the
+\(J\)-columns and the \(I\)-column at \(r\) cost at most two.
+With the other \(m-r\) columns the cost is at most
+\((r-1)+2+(m-r)=m+1\).
+
+\smallskip
+\noindent\emph{Both blocks nonregular and \(r+s=m+1\).}
+By Proposition~\ref{prop:coefficient} one arrow, say \(P\), induces
+an isomorphism between the short quotient lines. Isolate this unit
+over \(K\) as in Section~\ref{sec:double}. Then \(Q\) vanishes on
+the spare and the long components are powers with positive
+exponents summing to \(p\), times units. The long rank of \(P\)
+is \(s-1\), so
+\begin{equation}\label{eq:upperimages}
+\begin{gathered}
+ 2\le r\le p,\qquad 3\le s\le p+1,\\
+ \ker P=H_{r-1}(C),\qquad \im Q=H_r(C),\\
+ \ker Q=\ker B^{s-2},\qquad \im P=\ker B^{s-1}.
+\end{gathered}
+\end{equation}
+These spaces are intrinsic. We retain the original polynomial
+coordinates for all column operations.
+
+By \eqref{eq:longsandwich}, \(F_r^I\) contains \(\ker P\) and
+\(F_{s-1}^J\subset\im P\). Let \(t\) be the first index of a
+nonzero \(P\)-column in \(F_r^I\), and \(\ell\) the last occupied
+coordinate of \(\im P\). Put, locally,
+\[
+                    h=r-t+1,\qquad g=\ell-s+1 .
+\]
+These bound the support of a defining row of the hyperplane
+\(\ker P\subset F_r^I\) and of a generator of the line
+\(\im P/F_{s-1}^J\), respectively. Reversing and transposing,
+with \(P^t\) now named \(P\) by exchanging the parities, swaps
+\(h,g\) and preserves \(r,s\).
+
+Suppose \(h,g>1\). Since \(F_s^J\ne\ker B^{s-1}\),
+\(F_{s-1}^J=H_{s-1}(B)\). Also
+\(F_{r-1}^I\ne H_{r-1}(C)\), so \(F_r^I=\ker C^{r-1}\).
+Thus \(P F_r^I\) is the spare line in the isolated splitting
+of \eqref{eq:upperimages}. Together with \(H_{s-1}(B)\) it
+spans \(\im P\). Its generator \(P I_t\) has last occupied
+position \(\ell\). Strict lowering puts \(J_\ell\) before \(I_t\)
+in the common order, whence \(Q F_\ell^J\subset F_{t-1}^I\).
+Since \(\dim\ker Q=s-1\), we obtain
+\begin{equation}\label{eq:supportlength}
+ g=\ell-(s-1)\le\dim Q F_\ell^J\le t-1,\qquad h+g\le r .
+\end{equation}
+As \(r\le5\), one length is at most two. After reversal if needed,
+either \(h=1\), or \(h=2,\ g>1\) and \(g\le r-2\).
+In the latter case \(\ell\le s+r-3=m-2\), so \(F_{m-1}^J\)
+contains the spare of \eqref{eq:upperimages}. An invariant
+hyperplane containing that spare cannot contain a long generator.
+Consequently \(F_{m-1}^J=\ker B^p\).
+
+Use \(r-1\) polynomial generators for \(\ker P\subset F_r^I\)
+by Lemma~\ref{lem:bitgens}, taking any nonzero row of this
+restriction of \(P\). They are unwedged sections of \(\cW_I\)
+since \(r-1\le p-1\). The pure wedged plane \(\ker B\) also lies
+in \(\cW_I\) by \eqref{eq:upperimages} and costs two sections,
+including the first \(J\)-coordinate.
+
+We claim \(C F_{r+1}^I\subset H_{r-1}(C)\). Otherwise
+\(F_{r+1}^I\) contains a vector of height \(r+1\), forcing
+\(F_r^I=H_r(C)\). In the notation of \eqref{eq:splitcount},
+\eqref{eq:upperimages} now gives \(x_I\ge r-1,\ y_I\ge m-r=s-1\)
+and \(x_J\ge s-2\ge1\). The left side of \eqref{eq:splitcount}
+for \(I\) is at least
+\[
+               (r-1)+\min(s-1,p-1)+1\ge p+1>m-2 .
+\]
+The inequality uses only simultaneous split lines, so applies
+also after reversal. This proves the claim. Since
+\(BP F_{r+1}^I=PC F_{r+1}^I=0\), the first \(r+1\) of the
+\(I\)-columns lie in the included direct sum.
+
+For \(J\)-inputs, \(Q\ker B^p\subset\ker P\) and
+\(B^{p-1}\ker B^p\subset H_1(B)\). Thus if
+\(F_{m-1}^J=\ker B^p\) we need only retain the last \(J\)-column.
+Otherwise \(h=1\), so \(\ker P\) is a coordinate prefix, and
+\(H_1(B)=F_1^J\). Delete just these coordinate lines in the
+two summands. The \(J\)-columns have residual rank at most one
+and require at most one primitive vector. The total cost is at most
+\[
+                      (r-1)+2+(m-r-1)+1=m+1 .
+\]
+All three counts contradict Lemma~\ref{lem:bitgens}.
+\end{proof}
+
+\begin{theorem}[Exclusion of one-bit exactness]\label{thm:noonebit}
+One-bit exactness is impossible at every pair in \eqref{eq:five}.
+\end{theorem}
+
+\begin{proof}
+Suppose it holds. Write \(E,O\) for the even and odd labels,
+\(P:E\to O,\ Q:O\to E\), and \(a=\rk Z_0,\ b=\rk Z_1\).
+By Proposition~\ref{prop:smallF} and its proof,
+\(a+b=m,\ a\ge4,\ b\ge2\), both polynomial homologies are
+nonzero and the first and last labels are even and odd,
+respectively. The proof of Lemma~\ref{lem:bitgens} applied to
+the original arrows now requires at least \(a+2\) generators
+for \(Z_0=\im Q\) and \(b+2\) for \(Z_1=\im P\) on \(U\).
+The polynomial replacements apply to these kernels as well.
+
+If \(b=2\), then \(a+2=m\). Thus no column of \(Q\) vanishes
+and no two are dependent over \(K\). Let \(E_j\) be the first even
+label with \(P E_j\ne0\). The first \(j-1\) zero columns and the
+last odd zero row split \(j\) lines from \(Z_0\) by
+Section~\ref{sec:geometry}. Hence \(j\le a-2\le3\).
+If \(t\) odd labels precede \(E_j\), their \(Q\)-columns satisfy
+a nontrivial relation by strict lowering and \(QP E_j=0\).
+Thus \(t\ge3\). They all land in the first \(j-1\le2\) even
+coordinates, themselves killed by \(P\). Replacing them by these
+coordinates costs \(j-1+m-t<m\) generators in total.
+
+The only other possibility is \(m=7,\ (a,b)=(4,3)\).
+Then \(P E_2\ne0\), since otherwise the first two even columns
+and the last odd row split three lines from \(Z_0\). The first
+four \(P\)-columns have rank at least two, since rank at most one
+would give \(1+3<5\) generators. Likewise the first three
+\(Q\)-columns have rank at least two since \(1+4<6\).
+
+If \(E_4\) precedes \(O_4\), the first four \(P\)-columns lie in
+the kernel of \(Q\) on the first three odd coordinates, of dimension
+at most one. Thus \(O_4\) precedes \(E_4\). The first four
+\(Q\)-columns now lie in the kernel of \(P\) on the first three
+even coordinates. Since \(P E_1=0\) and \(P E_2\ne0\), this
+kernel is the first coordinate line plus a space of dimension at
+most one in coordinates two and three. Projection and primitive
+division give at most two generators. Retaining the last three
+\(Q\)-columns gives at most five for \(Z_0\), again impossible.
+\end{proof}
+
+\begin{corollary}\label{cor:smallbounds}
+For a free continuous \((\Z/p)^4\)-action on a nonempty finite CW
+complex \(X\), one has \(b_{\F_5}(X)\ge16\) at \(p=5\) and
+\(b_{\F_3}(X)\ge12\) at \(p=3\).
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:floors} and Theorem~\ref{thm:short},
+total twelve at five requires one-bit exactness, total fourteen
+at five requires that exactness or double curvature, and total
+ten at three requires double curvature. Theorems~\ref{thm:nodouble}
+and~\ref{thm:noonebit} exclude these alternatives.
+\end{proof}
+
+\section{Excluding totals twelve and fourteen in characteristic three}\label{sec:p3final}
+
+At seven labels of each parity the two ends of the order will give
+ten generators. Lemma~\ref{lem:bitgens} rules out only eight.
+Two features of our lists account for the difference. Each zero
+row of the original map still splits a line from the kernel of the
+new presentation. Moreover, if only a plane remains after these
+splittings, equality of the two bit-homology dimensions forces
+equality of the polynomial spans. Including a coordinate vector
+precludes that equality.
+
+\subsection*{The two homologies}
+
+Set \(p=3\), \(k=\F_3\) or its algebraic closure, and \(n=2m\).
+We reserve \(N\) in this section for the opposite bit arrow. Write \(M:F\to G,\ N:G\to F\) for the two maps
+of \(L=\cD(0)\), so that
+\begin{equation}\label{eq:threebits}
+ \begin{gathered}
+ M=\begin{pmatrix}Q&\epsilon C\\-\epsilon B^2&P\end{pmatrix},
+ \qquad N=\begin{pmatrix}P&-\epsilon B\\ \epsilon C^2&Q\end{pmatrix},\\
+ QP=-C^3,\quad PQ=-B^3,\quad PC=BP,\quad QB=CQ .
+ \end{gathered}
+\end{equation}
+Each space has one coordinate per label. Although the display groups
+parities, we order both spaces by the same \(n\) labels. Shift up
+by one as in Section~\ref{sec:geometry}. A label of original degree
+\(d\) has wedged degree \(3d\) and unwedged degree \(3d+1\).
+We absorb the shift sign by changing the sign of one bit parity
+space. Both maps are strictly upper triangular, homogeneous of degree
+three and zero modulo \(\fm\). Their products are zero and each
+has rank \(m\) throughout \(U\). By \eqref{eq:cyc},
+\begin{equation}\label{eq:threepotential}
+ D(z)=\cD(z)=\delta+(z+A)a+(z+A)^2 b,\qquad D(z)^2=z^3\,1 .
+\end{equation}
+Reversal and transposition as in Lemma~\ref{lem:bitgens} preserve
+\eqref{eq:threebits}. With negated label degrees the reversed
+system therefore has its own identity \eqref{eq:threepotential}.
+This argument uses no topological duality.
+
+Put \(W=\ker N=\im M,\ Z=\ker M=\im N\) on \(U\).
+Write \(h^i(E)=\dim_k\HU^i(E)\) when finite, summing over all
+internal degrees.
+
+\begin{lemma}[Equal bit-homology dimensions]\label{lem:equalbits}
+The two homologies of \(L\) over \(S\) have the same positive
+finite dimension \(h\). In particular
+\begin{equation}\label{eq:equalbits}
+               h^1(Z)=h^2(Z)=h^1(W)=h^2(W)=h>0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both homologies are finite modules supported at the vertex.
+The two copies of the first label are cycles and survive by
+minimality. Modulo \(z^3\), \(D(z)\) is an exact differential
+over \(S[z]/(z^3)\). Indeed lift a cycle to \(x\) over \(S[z]\)
+and write \(D(z)x=z^3y\). Applying \(D(z)\) gives
+\(z^3x=z^3D(z)y\), so \(x=D(z)y\).
+The three successive quotients for the filtration by powers of
+\(z\) are \(L\) up to even shifts. The two-periodic homology
+sequences give finite-dimensional homologies at each step and
+additivity of the even minus odd dimension. Hence
+\[
+               3\bigl(\dim_k H_0(L)-\dim_k H_1(L)\bigr)=0
+                        \quad\text{in }\Z .
+\]
+Now apply \eqref{eq:pcycles}.
+
+In fact \(\sigma=D'(0)\) is exact on \(H(L)\). The first two
+positive coefficients in the square of \(L+z\sigma+z^2 b\)
+give \(L\sigma+\sigma L=0\) and \(\sigma^2=-Lb-bL\).
+If \(Lx=0\) and \(\sigma x=Ly\), then \(zx-z^2y\) is a cycle
+modulo \(z^3\). Writing it as \(D(z)(c_0+zc_1+z^2c_2)\) gives
+\(Lc_0=0,\ x=\sigma c_0+Lc_1\). We use only the equality of
+dimensions.
+\end{proof}
+
+\subsection*{The cost of a coordinate section}
+
+Use \(W_*=W[-3]\) so that \(F\to W_*\) has degree zero.
+The original polynomial column span is the image of \(\Gamma F\)
+in \(\Gamma W_*\).
+
+\begin{lemma}[Coordinate-section generator bound]\label{lem:coordbound}
+Let \(y\) count the zero rows of \(M\). Suppose \(g\) homogeneous
+polynomial sections of \(W\) express every column of \(M\) by
+polynomial linear combinations. Then
+\begin{equation}\label{eq:coordbound}
+                           g\ge m+y+2 .
+\end{equation}
+At equality the two polynomial spans coincide. Consequently a list
+containing a coordinate vector requires \(g\ge m+y+3\).
+The same statements hold for \(N\) with its own zero rows.
+\end{lemma}
+
+\begin{proof}
+The list gives a split bundle \(E\) of rank \(g\) mapping onto
+\(W_*\) on \(U\), because the list generates the original image
+there. Taking the required homogeneous components of the polynomial
+expressions gives a commutative diagram with exact rows
+\[
+\begin{array}{ccccccccc}
+ 0&\longrightarrow& Z &\longrightarrow& F&\longrightarrow&W_*&\longrightarrow&0\\
+ &&\downarrow f &&\downarrow V &&\Vert\\
+ 0&\longrightarrow& T &\longrightarrow& E&\longrightarrow&W_*&\longrightarrow&0 .
+\end{array}
+\]
+Here \(V\) is polynomial and \(\rk T=g-m\). The intermediate
+vanishings for lines give
+\begin{equation}\label{eq:comparepresent}
+ \HU^1(Z)\twoheadrightarrow\HU^1(T),\qquad
+ \HU^2(Z)\xrightarrow{\ \sim\ }\HU^2(T).
+\end{equation}
+The first map is the quotient map on the cokernels of sections
+into \(\Gamma W_*\), and the second identifies both groups with
+\(\HU^1(W_*)\).
+
+For each zero row \(i\) of \(M\) the corresponding coordinate
+functional on \(G\) kills \(W\). It factors through \(N\) on
+\(U\) to a projection \(\rho_i:Z\to L_i\), where here \(L_i\)
+denotes the line with generator of degree \(\deg G_i+3\) for the
+basis vector \(G_i\). Let \(s_i:L_i\to Z\) send its generator to
+\(N G_i\). Thus \(\rho_i s_j=\delta_{ij}\) on the indicated
+lines. All entries of \(s_j\) in \(F\) belong to \(\fm\).
+
+Dualize the rows and tensor by \(L_i\). The connecting map
+\[
+          \Hom_U(Z,L_i)\longrightarrow\HU^1(W_*^*\otimes L_i)
+\]
+is onto, with kernel the restrictions from \(F\). The second row
+gives the same statement for \(T,E\) with the identical right-hand
+group. Both assertions hold in degree zero since first cohomology
+vanishes for lines. Lift the connecting class of \(\rho_i\) using
+the second row. By naturality the resulting \(\tau_i:T\to L_i\)
+has \(\tau_i f-\rho_i\) equal to the restriction of a map from
+\(F\). Its entries on \(F\) are polynomial by Section~\ref{sec:s2}.
+Consequently
+\[
+             (\tau_i f s_j)_{ij}\equiv 1\pmod{\fm}
+                    \quad\text{on }\bigoplus_j L_j .
+\]
+The determinant is homogeneous of degree zero, hence one.
+Composing with the inverse gives a simultaneous splitting of
+these \(y\) lines from \(T\), without any invertibility assumption
+on \(V\).
+
+The complement has nonzero second cohomology by
+\eqref{eq:equalbits} and \eqref{eq:comparepresent}. It has rank
+at least two by Lemma~\ref{lem:line}, proving \eqref{eq:coordbound}.
+The section modules here are finite since the kernels are kernels
+of maps between finite split bundles and finiteness passes to
+summands. At complementary rank two the determinant is a graded
+line. Exterior product identifies the complement with its dual up
+to shift, so \eqref{eq:duality} gives \(h^1(T)=h^2(T)=h\).
+The first map in \eqref{eq:comparepresent} is then an isomorphism.
+By its cokernel description this says precisely that the two
+polynomial spans agree. By minimality the original span lies in
+\(\fm\Gamma G\) up to shift, so it contains no coordinate
+vector. Interchange the arrows for the last assertion.
+\end{proof}
+
+\subsection*{The first five positions}
+
+Write \(F_t\) for the coordinate prefix of length \(t\) in the
+appropriate bit space. For \(D=M,N\) let \(x_D,y_D\) count
+\emph{all} zero columns and zero rows, respectively, and put
+\[
+                      a=m-2-y_M,\qquad b=m-2-y_N .
+\]
+Each first column and last row is zero. A list for \(M\) containing
+a coordinate and saving at least \(a\) of the original \(2m\)
+columns contradicts Lemma~\ref{lem:coordbound}. The threshold
+for \(N\) is \(b\).
+
+\begin{proposition}[The first five positions]\label{prop:firstfive}
+There is no such pair for \(m=6\). For \(m=7\) the only zero
+column of each map is its first and the only zero row is its last. With \(\pi\) deleting the first
+output coordinate and \(D_k\) denoting column \(k\), both \(D=M,N\)
+satisfy
+\begin{equation}\label{eq:fiveproj}
+ \rk(D|F_5)=2,\qquad \rk(\pi D|F_5)=1,\qquad \rk(\pi D|F_6)=2 ,
+\end{equation}
+and
+\begin{equation}\label{eq:escapecol}
+           \pi D_k\notin\pi D(F_5)\qquad(6\le k\le14).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \(t\ge2\) let \(c\) count the nonzero columns of \(N\) through
+position \(t-1\), and \(z=t-1-c\). Include the other \(z\ge1\)
+coordinates of this prefix as sections of \(W\), since \(N\)
+kills them. The first \(t\) columns of \(M\) land in
+\(F_{t-1}\cap\ker N\). After deleting those coordinates their
+rank \(d\) satisfies
+\begin{equation}\label{eq:prefixupper}
+                     d\le c-\rk(N|F_{t-1}).
+\end{equation}
+Indeed the projection preserves the kernel and removes a summand
+of dimension \(z\). For \(d\le1\) primitive division gives a
+list of at most \(z+d+2m-t\) sections, saving \(c+1-d\).
+In particular
+\begin{equation}\label{eq:prefixlower}
+     c=a-1\ \Longrightarrow\ d\ge1,\qquad
+     c=a\ \Longrightarrow\ d\ge2 .
+\end{equation}
+The interchanged statements hold with \(b\).
+
+At \(t=2\) we save one, so \(a\ge2\). If \(a=2\), take \(t\)
+just after the second nonzero column of \(N\).
+Equation~\eqref{eq:prefixupper} gives \(d\le1\), a contradiction.
+All these cuts exist since each map has at least \(m\) nonzero
+columns. Likewise \(b\ge3\). Applying the same reasoning after
+reversal and transposition gives
+\[
+             3\le a,b\le m-3,\qquad 1\le x_M,x_N\le m-5 .
+\]
+For \(m=6,7\) the first nonzero column of either map occurs at
+position two or three. It is supported on coordinates of zero
+columns of the other map. Indeed, among the preceding positions
+the other map has at most one nonzero column and the product
+is zero.
+
+Let \(i\) be the position of the \(a\)-th nonzero column of \(N\),
+and \(j\) that of the \(b\)-th nonzero column of \(M\).
+Using \eqref{eq:prefixupper}--\eqref{eq:prefixlower} just after
+these positions gives
+\begin{equation}\label{eq:synccuts}
+          \rk(N|F_i)\le a-2,\qquad \rk(M|F_j)\le b-2 .
+\end{equation}
+Both bounds are at most two. If \(i<j\), the rank of \(M\)
+through \(i+1\) is at most two. Its first nonzero column disappears
+on projection off the zero columns of \(N\) through \(i\), by the
+support observation. This contradicts \(d\ge2\) at \(t=i+1\).
+Interchange the maps to exclude \(j<i\). Thus \(i=j\).
+At \(t=i\) each projected rank is at least one by
+\eqref{eq:prefixlower}, and projection loses at least one dimension
+for each. Hence both upper bounds in \eqref{eq:synccuts} are at
+least two.
 \begin{center}
-\begin{tabular}{@{}l p{0.77\linewidth}@{}}
+\begin{tabular}{@{}cll@{}}
 \toprule
-\((p,N)\)&Necessary conditions\\
+\(m\)&Pairs before \eqref{eq:synccuts}&Pairs surviving\\
 \midrule
-\((5,12)\)&
-Exactness, \(A^4=0,\ H(A)=0\), and \(q\le h_0\le h\le1\).\\[4pt]
-\((5,14)\)&
-\(q\le h_0\le2\). Either exactness, allowing \(A^4\ne0\), or
-both fifth powers nonzero, with a block of type \((6,1)\)
-and arrow ranks at least two summing to seven or eight.\\[4pt]
-\((3,10)\)&
-\(q\le h_0\le2\). Both cubes are nonzero, with a block of type
-\((4,1)\) and arrow ranks at least two summing to five or six.\\[4pt]
-\((3,12)\)&
-If \(q=3\), some cube is nonzero. With both cubes zero and
-generic exactness, a component of rank loss in codimension two
-requires type \((3,3)\) in at least one parity, and in
-codimension three in both.\\[4pt]
-\((3,14)\)&
-If \(q=3\), exactness fails. The same codimension tests for
-a generically exact differential with zero cubes require type
-\((3,3,1)\) in one or both parities, respectively.\\
+\(6\)&\((3,3)\)&none\\
+\(7\)&\((3,3),(3,4),(4,3),(4,4)\)&\((4,4)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(m=7\) each map thus has one zero row and, by the reversed
+argument, one zero column. Therefore \(i=j=5\).
+The rank and its projected value at five are two and one. Adding
+one column and using \eqref{eq:prefixlower} gives the last equality
+of \eqref{eq:fiveproj}. If \eqref{eq:escapecol} fails, include
+the first coordinate and compress the first five columns together
+with that extra column modulo it to one section. Keeping the
+other eight costs at most ten, contradicting
+Lemma~\ref{lem:coordbound}.
+\end{proof}
+
+\subsection*{The first seven labels}
+
+Assume \(m=7\) and call the first label \(I_1\), regardless of
+its parity. A word in \(I,J\) records the order. All subspaces in
+the next lemma are over \(K\).
+
+\begin{lemma}[The first seven labels]\label{lem:firstseven}
+The first seven labels have one of the two orders
+\begin{equation}\label{eq:sevenwords}
+                  IJJIJII,\qquad IJJJIII .
+\end{equation}
+In both cases, with \(V=K P I_2\subset J_{\le3}\),
+\begin{equation}\label{eq:sevenfacts}
+\begin{gathered}
+ \dim V=1,\qquad B J_{\le3}\subset V,\qquad B^2 J_{\le3}=0,\\
+ P I_2,\ P I_3\ \text{are independent},\qquad
+ C I_{\le4}\subset I_{\le2},\qquad \pi M(F_5)=0\oplus V .
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+An \(I_2\) in position two would have \(P I_2=C^2 I_2=0\),
+giving a second zero column of \(N\). Thus position two is \(J_1\)
+with \(0\ne Q J_1\in K I_1\). If position three were \(I_2\),
+then \(QP I_2=-C^3 I_2=0\) would force \(P I_2=0\), with the
+same contradiction. Thus position three is \(J_2\), again with
+\(0\ne Q J_2\in K I_1\) since \(B^2 J_2=0\).
+From \(QB J_2=CQ J_2=0\) we obtain
+\begin{equation}\label{eq:threeearly}
+                  B J_{\le2}=0,\qquad Q J_{\le2}=K I_1 .
+\end{equation}
+
+The first cut uses the two projected ranks at five.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+First five&Consequence\\
+\midrule
+\(IJJJJ\)&\(B^2 J_4\ne0\) would require \(\rk(B|J_{\le4})\ge2\).\\
+\(IJJII\)&\(P I_2,P I_3\in\ker(Q|J_{\le2})\), \(C I_{\le3}\subset K I_1\).\\
+\(IJJIJ\)&\(Q J_{\le3}=K I_1,\ B J_{\le3}\subset K P I_2\).\\
+\(IJJJI\)&\(Q J_{\le3}=K I_1,\ B J_{\le3}\subset K P I_2\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row \(\pi M(F_5)\ne0\) requires \(B^2 J_4\ne0\)
+by \eqref{eq:threeearly}. But \(\pi N(F_5)\) contains the image
+of \(B\) there in the unwedged \(J\)-coordinates and has dimension
+one. In the other rows \(P I_2\ne0\) since \(C^2 I_2=0\) and the
+\(N\)-column cannot vanish. In the second row \(QP\) vanishes on
+the three \(I\)'s, so \eqref{eq:threeearly} confines the images
+of \(P\) to one line. Also \(PC=BP=0\) there. As
+\(C I_{\le3}\subset I_{\le2}\) and \(P I_2\ne0\), we get
+\(C I_{\le3}\subset K I_1\). In the last two rows
+\(PQ J_3=-B^3 J_3=0\), so \(Q J_3\) has no \(I_2\)-component.
+The projected \(N\)-columns for \(I_2,J_3\) place \(B J_3\) in
+\(V\) by \eqref{eq:fiveproj}. Also \(B^2 J_{\le3}=0\) by
+\eqref{eq:threeearly}. In all three surviving rows the projected
+first five columns of each map span exactly \(V\) in the
+corresponding copy of \(J\).
+
+The second cut uses \eqref{eq:escapecol} for each later column.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+\((\#I,\#J)\) at five&Sixth&Seventh&Consequence\\
+\midrule
+\((3,2)\)&\(I_4\)&either&\(N_6\) fails \eqref{eq:escapecol}.\\
+\((3,2)\)&\(J_3\)&\(I_4\)&\(N_7\) fails \eqref{eq:escapecol}.\\
+\((3,2)\)&\(J_3\)&\(J_4\)&\(\pi M_6,\pi M_7\) are proportional.\\
+\((2,3)\)&\(J_4\)&either&\(M_6\) fails \eqref{eq:escapecol}.\\
+\((2,3)\)&\(I_3\)&\(J_4\)&\(M_7\) fails \eqref{eq:escapecol}.\\
+\((2,3)\)&\(I_3\)&\(I_4\)&Equations \eqref{eq:sevenwords}--\eqref{eq:sevenfacts}.\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-In the last two rows there remain the possibilities of curvature,
-generic nonexactness and divisorial rank loss. At three the
-coefficient \(p-4\) in the convergence estimate in
-Section~\ref{sec:tensor} is negative. The estimate gives no
-convergence proof there. At five, even exactness would leave two
-distinct questions, concerning replacement and multiplication.
+For the first three rows, \(C I_{\le3}\subset K I_1\) implies
+\(C^2 I_4\in K I_1,\ C^3 I_4=0\) whenever \(I_4\) is adjoined.
+If it is sixth, \(P I_4\in V\) by \eqref{eq:threeearly} and
+\(QP I_4=0\). If the sixth label is \(J_3\), then \(B^2 J_3=0\)
+and \(Q J_3\) must escape \(K I_1\) by \eqref{eq:escapecol} for
+\(M\). Hence \(\ker(Q|J_{\le3})=V\), again forcing \(P I_4\in V\)
+if \(I_4\) comes next. These are the first two contradictions
+for \(N\).
 
-\subsection*{The derivative test at five}
+If \(J_4\) follows \(J_3\), then \(QB J_4=CQ J_4\in K I_1\)
+forces the \(J_3\)-component of \(B J_4\) to vanish, since
+\(Q J_3\notin K I_1\). Thus \(B^2 J_4=0\). Now \(B^3\) kills
+both \(J_3,J_4\), so \(Q J_3,Q J_4\) lie in
+\(\ker(P|I_{\le3})\), a plane containing \(I_1\) since this
+restriction of \(P\) has rank one. Their projections modulo
+\(K I_1\) span at most a line. Use the two columns together.
+Include the first output coordinate of \(M\), compress the first
+five positions to one projected line, and positions six and seven
+to one more since \(B^2 J_3=B^2 J_4=0\). Keeping the last seven
+costs at most \(1+1+1+7=10\), contrary to
+Lemma~\ref{lem:coordbound}.
 
-\begin{remark}
-Under one-bit exactness at five, \(A^3=0\) suffices for the
-replacement criterion. Indeed \(H(A)=0\) by
-Proposition~\ref{prop:smallF}, and the proof of
-Corollary~\ref{cor:labels} through the identification of \(H'\)
-applies. When only \(A^4=0\), the return vanishes but the
-derivative still contains \(-A^3b\). If the criterion holds in
-this case, \(H'\) and \(H(F)\) have the same graded dimensions.
-The cone sequence and freeness over \(\Lambda(s)\) express the
-Hilbert series of \(\mathcal H\) as \(1+t^3\) times either series,
-so this follows by cancellation over the integers. This argument
-alone does not identify the \(S\)-modules.
-\end{remark}
+For the last three rows, whenever \(J_4\) is sixth or seventh
+we have \(B^2 J_4\in V,\ B^3 J_4=0\) by the first cut.
+If \(J_4\) is sixth, \(PQ J_4=0\) gives \(Q J_4\in K I_1\),
+contrary to \eqref{eq:escapecol} for \(M\). If \(I_3\) is sixth,
+then \(C^2 I_3\in K I_1\), so \eqref{eq:escapecol} for \(N\)
+requires \(P I_3\notin V\). Now \(\ker(P|I_{\le3})=K I_1\)
+and the same contradiction excludes \(J_4\) in position seven.
+This leaves \(I_4\). Since \(PC I_4=BP I_4\in V\), the coefficient
+of \(I_3\) in \(C I_4\) vanishes. This proves \eqref{eq:sevenfacts}.
+\end{proof}
 
-\begin{example}[Failure of the derivative test over a field]\label{ex:derivative}
-Work over \(\F_5\) with basis \(u_i,h_i\) for \(0\le i\le3\),
-with \(u_i\) even and \(h_i\) odd. Here \(h_i\) denotes a basis
-vector and \(v b\) denotes \(v\otimes b(1)\).
-Let \(A\) increment the subscript, killing terminal
-vectors. Set \(\delta u_i=c h_{i+3},\ \delta h_i=u_{i+2}\), with out-of-range
-vectors zero, \(c\ne0\). These commute, \(\delta^2=0\), and the two homology
-classes are \(u_1,h_2\), killed on homology by \(A\). The unwedged and wedged
-copies of these classes give four classes in \(L\), correcting the two wedged
-representatives to
-\[
-  u_1 b-h_0,\qquad h_2 b+c^{-1}u_0 .
-\]
-Indeed \(A^4=0\), and the cone exact sequence gives a basis with the two
-unwedged classes. The derivative on the unwedged representatives vanishes. On
-the corrected wedged representatives it gives \(u_1-h_3 b,\ -h_2-c^{-1} u_3
-b\), respectively, with the label-first tensor signs. The boundaries \(L(u_0
-b)=c h_3 b+u_1\), \(L(h_0 b)=u_2 b-h_1\) and \(L(h_1 b)=u_3 b-h_2\) show that
-the two coefficients are \(1+c^{-1},-1-c^{-1}\).
-At \(c=-1\) both vanish, so \(\sigma\) acts by zero on
-four-dimensional homology despite \(A^4=0\) and \(H(A)=0\).
-This example tests the implication over a field. It does not
-realize a free action.
-\end{example}
+\subsection*{The two middle columns}
 
-\subsection*{A conditional product calculation}
+\begin{theorem}[Exclusion of totals twelve and fourteen]\label{thm:threefinal}
+In characteristic three the cyclic family of
+Proposition~\ref{prop:family} cannot have six or seven labels
+in each parity, irrespective of the two curvatures.
+\end{theorem}
 
-\begin{remark}[Hypotheses at five]
-For the rest of this section suppose the replacement
-\eqref{eq:new} exists at five with a strict unit, that it admits
-the extensions and weight normalization \eqref{eq:normal}, and
-that the comparison \eqref{eq:tensoreqs} for the actual coproduct
-gives a closed binary map with both unit homotopies at the
-special translations. Use the same homogeneous contractions
-and normalized recursions as in Sections~\ref{sec:restore}
-and~\ref{sec:tensor}. These assumptions are additional to the
-conclusions of Theorem~\ref{thm:short}. In particular the
-nilpotence argument for a spectator at seven used the identification
-of the minimal labels.
-\end{remark}
-
-Under these assumptions the following calculation gives Leibniz
-through index sum three. At \(j=0\) keep the numerical drops
-of Section~\ref{sec:tensor} separate for the five coordinates.
-The primitive substitution is the sum of the two copies of each
-coordinate, and the Koszul homotopy divides by a coordinate and
-inserts the wedge of that same coordinate. Since spectator
-translations are zero, each spectator output count equals its
-total input count. Thus a term with no spectator output at
-\(j=0\) uses only cyclic letters. The same applies to transfer on
-the specialized Hom complex.
-
-At \(j=0\) a higher projected source term with no spectators would
-require \(k'=1+3n,\ B_*=5n+b'\le k'\) with \(n\ge1\), impossible.
-At \(j>0\), \(n\ge j-\lfloor j/5\rfloor\ge1\), and
-\eqref{eq:gain} gives weight at least
-\(2+n+3j-6\lfloor j/5\rfloor\ge6\). The two convergence slopes
-are \(1,22/5\), both positive. Thus the source components with
-no spectator are
-\[
- d_{\rm in}=d\otimes1+1\otimes d,\qquad
- B_{\rm in}=B\otimes1+1\otimes B
-\]
-up to corrections of weight at least six. In the Hom differential
-higher terms raise weight by at least \(2+n\) because
-\(K=1+3n,\ B_*-b'=5n\). As before the only weight-one part
-is the ordinary resolution differential on Hom.
-
-Remove negative weights of the binary cycle as in
-Proposition~\ref{prop:filtered}. Its weight-zero components with
-letters are \(d_1\)-cycles because the first differential preserves
-letters. They raise index, so the same positive-target lifts
-remove them without changing the polynomial component of weight
-zero. In particular the single cyclic-letter component now has
-nonnegative \emph{drop}. For the unit restrictions, a primitive
-of the difference from identity can be taken of weight at least
-\(-1\). Any lower first term is a \(d_1\)-cycle raising index and
-can be removed by another boundary. Higher terms on this primitive
-have weight at least two, so on \(R_0\) the polynomial difference
-is a \(d\)-boundary. This gives both units on homology.
-
-For a higher Hom term with polynomial output the count now gives
-\(5n\le 2+3n\), hence \(n=1\), and all four twists and the map
-carry the cyclic letter. Each twist drops at least one. Thus the
-defect has drop at least four. Writing \(\mu_{s,0}\) for the
-single-letter coefficient of drop zero, the higher contribution
-to the no-letter equation at drop four is
-\begin{equation}\label{eq:four}
-           -\sum_{r+j=4} B_1^r\,\mu_{s,0}\,(B_{1,\rm in})^j .
+\begin{proof}
+Proposition~\ref{prop:firstfive} excludes six. At seven the first
+half of the order has four \(I\)'s and three \(J\)'s. Apply
+Lemma~\ref{lem:firstseven} to the reversed transpose. The last
+half has four labels of the final parity, which must therefore
+be \(J\). The first four of that parity in reverse order are
+\(J_7,J_6,J_5,J_4\), at positions \(1,4,6,7\) or \(1,5,6,7\).
+Thus \(J_4,J_5\) occupy positions eight and nine in the original
+order. Apply the inclusion for \(C\) in \eqref{eq:sevenfacts}
+to the reversed transpose of \(B\). In its first four by four
+block the last two rows vanish. Transposing back and using strict
+triangularity gives
+\begin{equation}\label{eq:middleB}
+                          B J_4,B J_5\in J_{\le3}.
 \end{equation}
-To check the sign, suspend the source down by \(p\) in the cone of
-the comparison. With label operators first, its no-letter and
-cyclic-letter matrices are
+Consequently, for \(j=4,5\),
 \[
- D_c=\begin{pmatrix}d&\mu\\0&-d_{\rm in}\end{pmatrix},
- \qquad M_c=\begin{pmatrix}B&-\mu_s\\0&B_{\rm in}\end{pmatrix}.
+      B^2 J_j\in V,\qquad B^3 J_j=0,\qquad PQ J_j=0,\qquad
+      Q J_j\in I_{\le4},
 \]
-The minus on \(\mu_s\) compensates for the suspended input parity.
-In the single-coordinate recursion the no-letter curvature is
-\(D_c^2+M_c^p\) by the shift calculation in \eqref{eq:cyc},
-which holds before imposing the equations. Its upper right
-higher term gives \eqref{eq:four}. The same recursion computes
-a transferred Hom differential by taking terms linear in its
-off-diagonal entry. In fact the off-diagonal recursion is
-\(f=i x-hT f\) for the Hom perturbation \(T\), which is exactly
-the inclusion used in Section~\ref{sec:s11}.
+where the last inclusion uses their positions. The rank of \(P\)
+on \(I_{\le4}\) is at least two and \(P I_1=0\). Thus \(Q J_4\)
+and \(Q J_5\) span at most a line modulo \(K I_1\).
 
-For a fixed input of index zero the term with \(j=4\) can still
-act on the other input of index four. For the last-column trace
-the possible error is on \((4,4)\), and an output twist would
-already put it below index four. The mixed coefficients
-\(4,6,4\) in the input fourth power are nonzero at five. Thus
-neither use of the full index-four identity has been justified.
+We now give a polynomial list for \(M\). Include the unwedged
+coordinate \(I_1\) and erase its entry from all columns. By
+\eqref{eq:sevenfacts} the first five residual columns lie in the
+wedged \(J\)-space, where the primitive part \(v\) of \(P I_2\)
+generates them over \(S\). Include \((0,v)\) and retain columns
+six and seven. For columns eight and nine the lower components
+\(-\epsilon B^2 J_j\) are polynomial multiples of \(v\).
+Subtract the corresponding multiples of \((0,v)\). The two
+residuals have zero lower component, zero \(I_1\)-entry and
+joint rank at most one. Include their primitive generator if
+nonzero. Finally retain the last five columns. Every new vector
+is killed by \(N\) by Lemma~\ref{lem:bitgens}. In particular we
+subtracted polynomial multiples before the final primitive
+division, which takes place in a coordinate space.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source of sections&Maximum cost\\
+\midrule
+First coordinate and projected first five columns&2\\
+Positions six and seven&2\\
+Positions eight and nine after subtraction&1\\
+Positions ten through fourteen&5\\
+\midrule
+Total&10\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row of \(M\) is zero. Lemma~\ref{lem:coordbound} requires
+at least \(7+1+3=11\) sections in this list since it includes
+\(I_1\). This contradiction proves the theorem.
+\end{proof}
 
-\subsection*{A conditional contradiction at the vertex}
-
-\begin{remark}[The extra algebra hypothesis]
-In addition to the comparison hypotheses just stated, assume
-that the resolved module with the resulting product is
-\((S/I)\otimes\Lambda(y)\) for a regular sequence of four
-positive-degree elements generating \(I\), with \(y\) odd.
-Then the vertex already gives a contradiction at either total
-at five, without identifying the minimal polynomial labels.
-We give the details to isolate the missing algebra hypothesis.
-\end{remark}
-
-Reduce modulo \(\fm\). The resolution has index dimensions
-\(2,8,12,8,2\). By the resolution comparison in
-Section~\ref{sec:filtered}, now restricted to index sums at most
-three, the index-graded product through index three is exterior
-on \(y\) and four odd symbols \(\theta_i\) of index one.
-All ordered products through index three are cycles, since the
-generators are cycles and the defect drops at least four.
-The leading terms form a basis, so the actual \(\bar d\) kills
-\(W=\bar R_{\le3}\). Also \(\bar\mu(y,y)=0\) since there is
-no lower index.
-
-The single cyclic letter in the binary equation, on pairs of
-index sum at most three, gives
-\[
- \bar B\bar\mu(v,w)=\bar\mu(\bar Bv,w)+\bar\mu(v,\bar Bw).
-\]
-Indeed a higher Hom term would require \(5n+1\le2+3n\) with
-\(n\ge1\) by the separate spectator counts. Source corrections
-have drop at least five for these components. Terms with the
-single-letter component of the map involve \(\bar d\) on \(W\)
-because that component has nonnegative drop. The displayed
-sign is positive since \(B\) is even.
-
-Now \(\bar B\) kills index zero, and sends the four odd index-one symbols into
-the odd line \(k y\). If this linear map is nonzero take a homogeneous basis
-of their span in which only \(\theta_1\) has nonzero image. Such a change is
-possible since \(\bar B\) has degree two. Use left-associated products for a
-basis of \(W\), with \(\theta_1\) first when present, \(y\) immediately after
-it when present, then the remaining symbols in order. Without \(\theta_1\),
-place \(y\) first if present. These products are a basis by their leading
-exterior monomials. The displayed identity kills all products without
-\(\theta_1\) and all products containing both \(\theta_1,y\), in the latter
-case by the initial pair. A product with \(\theta_1\) alone among those two
-maps to a scalar times the product with \(y\) in its place. The count is
-\(1+3+3=7\), and \(\bar B^2|_W=0\). If the linear map was zero all these
-product vectors are killed. This argument does not require associativity of
-the filtered multiplication.
-
-Only two dimensions remain outside \(W\), and \(\bar B\) drops index. Thus
-\(\rk \bar B\le9\), \(\bar B^3=0\) and \(\rk \bar d\le2\). In particular the
-return \(\bar B^4 b\) vanishes here. At the vertex the new bit
-differential has rank at most \(2\cdot2+9=13\) on 64 dimensions. Its homology
-has dimension at least \(64-26=38\). Evaluation of the cyclic homotopy
-identities at \(z=\alpha=0\) preserves them, and the old bit differential
-evaluates to zero on \(4m\le28\) dimensions. This is impossible. The argument
-only uses evaluation of \emph{homotopies}, so does not need flat base change
-of homology.
-
-The unresolved issue is obtaining the comparison and the
-exterior algebra description from the actual action. The
-pointwise examples and this conditional argument leave all
-five pairs open.
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:C}]
+Section~\ref{sec:filtered} proves the bound for \(p\ge7\).
+Corollary~\ref{cor:smallbounds} proves it at five and reduces a
+counterexample at three to total twelve or fourteen by parity.
+Theorem~\ref{thm:threefinal} excludes both. VandeBogert's
+theorem \cite[Corollaries~B--C]{VB} supplies characteristic two,
+giving Corollary~\ref{cor:allprimes} for every prime.
+\end{proof}
 
 \section{Scope of the finite calculations}\label{sec:checks}
 
 The accompanying \nolinkurl{verify_carlsson_modp_r4.py} computes
 finite examples and checks identities with integers and prime-field
-arithmetic. The general proofs above, including the existence of the
-marked comparison, do not rely on extrapolation from these tests.
+arithmetic. Its four sections cover the foundations, the cyclic
+direction family, short strings and the exclusions at three and five.
+The general proofs, including the existence of the marked comparison,
+do not rely on extrapolation from these tests.
 
 For Example~\ref{ex:higher}, separate the base differential \(d_0\)
 from the four new terms \(d_1\). On the exterior algebra of dimension
@@ -5993,7 +6555,7 @@ the \(4{,}468\) lists. The maximal lengths for zero, one and two
 allowed changes are \(6,11,12\), and the maximal cost is \(22\).
 
 The script also checks the following finite calculations for the
-cyclic family and the remaining pairs.
+cyclic family and the reductions at the small primes.
 
 \begin{enumerate}
 \item For \(p=3,5,7,11,13\) it compares the carry on residue
@@ -6048,9 +6610,10 @@ they include \(729\) quadratic pairs, \(153\) commuting square-zero
 pairs among the \(729\) triangular pairs of size three, \(6{,}561\)
 two-by-two pencils and cyclic restrictions on the \(81\)-dimensional
 group algebra. Two sets of three directions each give the
-power ranks \(81,54,27,0\). At five they include all four nonzero coefficients
-of Example~\ref{ex:derivative} and all \(625\) coefficient vectors
-for the exterior derivation in the conditional vertex argument.
+power ranks \(81,54,27,0\). Auxiliary tests at five compute
+the ranks of an induced derivative for four nonzero scalars and
+of exterior contraction for all \(625\) coefficient vectors.
+The small-prime proofs use neither calculation.
 \item The tensor weight window includes \(0\le n\le12,\ 0\le j\le15\)
 at \(3,5,7,11,13\). For \(p\ge7\) the lower bound
 \eqref{eq:gain} and the ceiling \(8+5\) bound any visible higher
@@ -6059,21 +6622,60 @@ every such possibility. The tests also count exterior monomials,
 signed factorizations and the possible four-step placements.
 \end{enumerate}
 
-The two computational modes share test instances, diagnostic predicates and
-serialization. They require \(58+56+60=174\) named negative controls
-(combining algebraic mutation tests of computed objects with parameter-boundary
-checks), each with its exact exception class and diagnostic substring. One
-changes logarithm coefficients at seven while preserving degree
-and symmetry, and another omits the Frobenius correction in the
-two-coordinate untruncated Hom contraction. The canonical sorted-key JSON byte strings agree.
-The SHA-256 digest of this common payload is
+\subsection*{Polynomial generators and the two cuts}
+
+The fourth section, \nolinkurl{small_primes_closure}, tests
+Sections~\ref{sec:compress5} and~\ref{sec:p3final}. It uses
+blocks of type \((p+1,1)\) at \(p=3,5\). It checks both bit
+products and reversal on field examples, and the three compression
+counts on representative arrows using the \(p(p+1)+1\) invariant
+flags of such a block over \(\F_p\). The tests for one-bit
+exactness enumerate the orders starting even and ending odd with
+six or seven labels of each parity. For the two-entry hyperplane
+rule the script uses every ordered basis of binary linear forms
+and every projective linear common factor, giving \(192\) and
+\(2{,}880\) cases, respectively. Polynomial gcds and common
+projective roots give the same factors.
+
+For Section~\ref{sec:p3final} the script checks the coefficients
+of \eqref{eq:threepotential}, exactness modulo \(z^3\), the two
+homology dimensions and reversal on field examples. It tests
+graded splitting matrices and determinant permutations for one
+through seven lines. Enumeration of zero positions and prefix
+ranks in \eqref{eq:prefixupper}--\eqref{eq:synccuts} leaves no
+pair at six and only \((a,b)=(4,4)\) at seven. Over \(\F_3\)
+one calculation attaches a label by the curvature and commutation
+equations and the other uses the two bit products. Normalizing each
+nonzero extension column projectively gives \(486\) and \(972\)
+surviving prefixes for the two words in \eqref{eq:sevenwords}.
+Of the \(1{,}716\) balanced words of length fourteen starting
+with \(I\), four pass the cuts at both ends. In each, \(J_4,J_5\)
+are in positions eight and nine.
+
+The script reconstructs the column lists with formal coefficients
+after the stipulated rank-one factorizations. In a homogeneous
+four-variable example it checks a factorization \(M=EV\) with
+ten columns in \(E\), including the first coordinate, and \(NE=0\).
+The two calculations of \(V\) use explicit formulas and polynomial
+division at pivot entries. At the \(81\) points over \(\F_3\) both
+bit ranks are seven at \(52\) points, two at \(24\) and zero at
+five. Thus the example illustrates the polynomial operations and
+fails the constant-rank hypothesis on \(U\).
+
+The two computational modes share test instances, diagnostic
+predicates and serialization. They require \(58+56+60+133=307\)
+distinct named negative controls, each with its exact exception
+class and diagnostic substring. These include changing logarithm
+coefficients at seven while preserving degree and symmetry, omitting
+the Frobenius correction in the untruncated Hom contraction, and
+altering a coefficient of the middle-column subtraction. The
+canonical sorted-key JSON bytes agree and have SHA-256 digest
 \begin{center}
-\small\texttt{842d10dc17435d6614e22ecf1ac0fc7da7acbf85244d9e6f3db0d9d73360cc7f}
+\small\texttt{76b51f41cea2f8fc11dcafc251e29e242822a902f59a7ed28524bf48d4b92ce8}
 \end{center}
-The enumerations test finite instances. The bundle, comparison,
-convergence and transgression arguments are analytic. In particular
-the calculations do not enumerate arbitrary polynomial families,
-perfect complexes or spaces.
+The bundle, comparison, convergence and transgression arguments
+are analytic. In particular the enumerations do not classify
+arbitrary polynomial families, perfect complexes or spaces.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.

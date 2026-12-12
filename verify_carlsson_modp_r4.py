@@ -1,6 +1,6 @@
 """Exact finite calculations for the rank-four bounds (Python 3.9+).
 
-The three sections use the same control protocol and canonical encoding.
+The four sections use the same control protocol and canonical encoding.
 In each calculation a false mode flag selects the primary algorithm and
 a true flag selects the cross-check. Matrices act on columns.
 """
@@ -3865,17 +3865,1692 @@ def short_strings(other):
     return data
 
 
+# Small primes: polynomial generators, bit arrows and ordered label cuts.
+
+
+def flag_equal(actual, expected, message):
+    require(actual == expected, message)
+
+
+def flag_freeze(rows):
+    return tuple(tuple(row) for row in rows)
+
+
+def flag_make(n, m, function):
+    return tuple(tuple(function(i, j) for j in range(m)) for i in range(n))
+
+
+def flag_zero(n, m):
+    return ((0,) * m,) * n
+
+
+def flag_eye(n):
+    return flag_make(n, n, lambda i, j: int(i == j))
+
+
+def flag_shift(n, length=None):
+    k = n if length is None else length
+    return flag_make(n, n, lambda i, j: int(i + 1 == j and j < k))
+
+
+def flag_tr(a):
+    return tuple(zip(*a))
+
+
+def flag_reverse_tr(a):
+    return tuple(row[::-1] for row in flag_tr(a)[::-1])
+
+
+def flag_block(a, b, c, d):
+    require(len(a) == len(b) and len(c) == len(d), "block heights")
+    require(len(a[0]) == len(c[0]) and len(b[0]) == len(d[0]), "block widths")
+    return tuple(x + y for x, y in zip(a + c, b + d))
+
+
+def flag_join(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def flag_entries(n, m, data, p):
+    a = [[0] * m for i in range(n)]
+    for i, j, v in data:
+        a[i][j] = (a[i][j] + v) % p
+    return flag_freeze(a)
+
+
+def flag_mon(n, i, j, v, p):
+    return flag_entries(n, n, [(i, j, v)], p)
+
+
+def flag_weighted(a, k, p):
+    return tuple(tuple(k * x % p for x in row) for row in a)
+
+
+def flag_add(a, b, p):
+    require(len(a) == len(b) and len(a[0]) == len(b[0]), "sum shape")
+    return tuple(tuple((x + y) % p for x, y in zip(u, v)) for u, v in zip(a, b))
+
+
+class FlagRows:
+    """Row reduction, repeated multiplication and explicit flag inverses."""
+
+    @staticmethod
+    def mul(a, b, p):
+        require(len(a[0]) == len(b), "product shape")
+        rows = []
+        for row in a:
+            res = [0] * len(b[0])
+            for i, x in enumerate(row):
+                if x:
+                    for j, y in enumerate(b[i]):
+                        res[j] += x * y
+            rows.append(tuple(v % p for v in res))
+        return tuple(rows)
+
+    @classmethod
+    def power(cls, a, j, p):
+        r = flag_eye(len(a))
+        for i in range(j):
+            r = cls.mul(r, a, p)
+        return r
+
+    @staticmethod
+    def reduce(a, p):
+        rows = [list(row) for row in a]
+        pivots = []
+        for j in range(len(a[0])):
+            i = len(pivots)
+            for k in range(i, len(rows)):
+                if rows[k][j]:
+                    break
+            else:
+                continue
+            rows[i], rows[k] = rows[k], rows[i]
+            scale = pow(rows[i][j], p - 2, p)
+            rows[i] = [v * scale % p for v in rows[i]]
+            for k, row in enumerate(rows):
+                if k != i and row[j]:
+                    rows[k] = [(v - row[j] * t) % p for v, t in zip(row, rows[i])]
+            pivots.append(j)
+        return rows, pivots
+
+    @classmethod
+    def rank(cls, a, p):
+        return len(cls.reduce(a, p)[1])
+
+    @classmethod
+    def kernel(cls, a, p):
+        rows, pivots = cls.reduce(a, p)
+        basis = []
+        for j in range(len(a[0])):
+            if j not in pivots:
+                vec = [0] * len(a[0])
+                vec[j] = 1
+                for i, h in enumerate(pivots):
+                    vec[h] = -rows[i][j] % p
+                basis.append(vec)
+        return flag_tr(basis) if basis else flag_zero(len(a[0]), 0)
+
+
+class FlagColumns:
+    """Column relations, binary powers and elimination for flag inverses."""
+
+    @staticmethod
+    def mul(a, b, p):
+        require(len(a[0]) == len(b), "product shape")
+        cols = [tuple((i, value) for i, value in enumerate(col) if value)
+                for col in flag_tr(b)]
+        return tuple(tuple(sum(row[i] * v for i, v in col) % p if col else 0
+                           for col in cols) for row in a)
+
+    @classmethod
+    def power(cls, a, j, p):
+        if not j:
+            return flag_eye(len(a))
+        if j == 1:
+            return a
+        h = cls.power(a, j // 2, p)
+        square = cls.mul(h, h, p)
+        return cls.mul(square, a, p) if j % 2 else square
+
+    @staticmethod
+    def relations(a, p, tracking):
+        piv = {}
+        basis = []
+        n = len(a[0])
+        for j, col in enumerate(flag_tr(a)):
+            v = list(col)
+            u = [int(i == j) for i in range(n)] if tracking else []
+            for i in range(len(v) - 1, -1, -1):
+                if not v[i]:
+                    continue
+                if i not in piv:
+                    piv[i] = (v, u)
+                    break
+                w, z = piv[i]
+                value = v[i]
+                v = [(x * w[i] - value * y) % p for x, y in zip(v, w)]
+                if tracking:
+                    u = [(x * w[i] - value * y) % p for x, y in zip(u, z)]
+            else:
+                if tracking:
+                    basis.append(u)
+        return len(piv), flag_tr(basis) if basis else flag_zero(n, 0)
+
+    @classmethod
+    def rank(cls, a, p):
+        return cls.relations(a, p, False)[0]
+
+    @classmethod
+    def kernel(cls, a, p):
+        return cls.relations(a, p, True)[1]
+
+
+def flag_bit(alg, p, c, b, forward, back, sign=1):
+    n = len(c)
+    if alg is FlagRows:
+        return flag_block(back, flag_weighted(c, sign, p),
+                          flag_weighted(alg.power(b, p - 1, p), -sign, p), forward)
+    cols = []
+    returns = alg.power(b, p - 1, p)
+    for j in range(2 * n):
+        if j < n:
+            cols.append(tuple(row[j] for row in back) +
+                        tuple(-sign * row[j] % p for row in returns))
+        else:
+            cols.append(tuple(sign * row[j - n] % p for row in c) +
+                        tuple(row[j - n] for row in forward))
+    return flag_tr(cols)
+
+
+def flag_examine(alg, p, c, b, f, q):
+    n = len(c)
+    mul = lambda a, z: alg.mul(a, z, p)
+    rk = lambda a: alg.rank(a, p)
+    power = lambda a, t: alg.power(a, t, p)
+    flag_equal(mul(q, f), flag_weighted(power(c, p), -1, p), "QP curvature")
+    flag_equal(mul(f, q), flag_weighted(power(b, p), -1, p), "PQ curvature")
+    flag_equal(mul(b, f), mul(f, c), "BP intertwining")
+    flag_equal(mul(c, q), mul(q, b), "CQ intertwining")
+    a = flag_bit(alg, p, c, b, f, q)
+    z = flag_bit(alg, p, b, c, q, f, -1)
+    flag_equal(mul(a, z), flag_zero(2 * n, 2 * n), "bit square I")
+    flag_equal(mul(z, a), flag_zero(2 * n, 2 * n), "bit square J")
+    rc, rb, rf, rq = map(flag_reverse_tr, (c, b, f, q))
+    flag_equal(flag_bit(alg, p, rc, rb, rq, rf), flag_reverse_tr(a), "reversed first bit")
+    flag_equal(flag_bit(alg, p, rb, rc, rf, rq, -1), flag_reverse_tr(z), "reversed opposite bit")
+    if rk(a) == rk(z) == n:
+        for x, left, right in ((f, c, b), (q, b, c)):
+            for exponent in (1, p - 1):
+                t, w = power(left, exponent), power(right, exponent)
+                if alg is FlagRows:
+                    source = n - rk(x + t)
+                    target = n - rk(flag_join(x, w))
+                else:
+                    source = n - rk(x) - rk(mul(t, alg.kernel(x, p)))
+                    target = n - rk(x) - rk(mul(flag_tr(w), alg.kernel(flag_tr(x), p)))
+                flag_equal(source, target, "kernel and cokernel truncation")
+    return [rk(f), rk(q), rk(power(c, p)), rk(power(b, p)), rk(a), rk(z)]
+
+
+def flag_fields(alg, p, controls):
+    """Pointwise models for the three cases of double curvature."""
+    n = p + 1
+    m = n + 1
+    long = flag_shift(m, n)
+    power = lambda a, i: alg.power(a, i, p)
+    times = lambda a, b: alg.mul(a, b, p)
+    rk = lambda a: alg.rank(a, p)
+    neg = lambda a: flag_weighted(a, -1, p)
+    tag = "p" + str(p) + "."
+    result = []
+    both = flag_entries(m, m, [(n, n - 1, 1), (0, n, -1)], p)
+    profile = flag_examine(alg, p, long, long, both, both)
+    flag_equal(profile, [2, 2, 1, 1, m, m], "two spare crossings")
+    result.append(profile)
+    controls.test(tag + "spare composite sign", times(both, both),
+                  neg(power(long, p)), times(neg(both), both))
+    controls.test(tag + "curved versus square zero", rk(power(long, p)), 1,
+                  rk(power(flag_shift(m, p), p)))
+    controls.test(tag + "spare bit exactness", profile[-1], m,
+                  rk(flag_bit(alg, p, long, flag_shift(m, p), flag_zero(m, m), flag_zero(m, m))))
+    controls.test(tag + "common lowering of the spare", rk(times(long, both)),
+                  0, rk(times(long, flag_tr(both))))
+    controls.test(tag + "return length", rk(power(long, p - 1)), 2,
+                  rk(power(long, p)))
+    reg = flag_shift(m)
+    f = flag_entries(m, m, [(0, p, -1), (1, p + 1, -1), (n, p + 1, 1)], p)
+    q = flag_make(m, m, lambda i, j: int(i == j and i < n))
+    regular = flag_examine(alg, p, reg, long, f, q)
+    flag_equal(regular, [2, n, 2, 1, m, m], "regular and spare")
+    result.append(regular)
+    controls.test(tag + "regular kernel size", m - rk(f), p, m - rk(q))
+    controls.test(tag + "regular quotient direction", times(q, f), neg(power(reg, p)),
+                  times(f, q))
+    controls.test(tag + "regular commuting arrow", times(long, f), times(f, reg),
+                  times(reg, f))
+    controls.test(tag + "regular opposite intertwiner", times(reg, q), times(q, long),
+                  times(q, reg))
+    stripped = flag_add(f, flag_mon(m, n, p + 1, -1, p), p)
+    controls.test(tag + "regular attachment survives", regular[-2], m,
+                  rk(flag_bit(alg, p, reg, long, stripped, q)))
+    regular_bit = flag_bit(alg, p, reg, long, f, q)
+    controls.test(tag + "regular restricted two columns", rk(tuple((row[p - 1], row[m + p])
+                  for row in regular_bit[p - 1:])), 1,
+                  rk(tuple((row[p - 1], row[m + p + 1]) for row in regular_bit[p - 1:])))
+    controls.test(tag + "regular zero prefix", rk(tuple(row[:p - 1] for row in regular_bit[p - 1:])),
+                  0, rk(tuple(row[:p] for row in regular_bit[p - 1:])))
+    controls.test(tag + "reverse both bit positions", flag_reverse_tr(regular_bit),
+                  flag_bit(alg, p, flag_reverse_tr(reg), flag_reverse_tr(long), flag_reverse_tr(q), flag_reverse_tr(f)),
+                  flag_tr(regular_bit))
+    examples = []
+    for a in range(1, p):
+        for c in range(p):
+            f = flag_add(power(long, a), flag_mon(m, n, n, 1, p), p)
+            q = flag_add(neg(power(long, p - a)), flag_weighted(power(long, p - a + 1), c, p), p)
+            v = flag_examine(alg, p, long, long, f, q)
+            flag_equal(v, [m - a, a + 1, 1, 1, m - int(c == 0), m - int(c == 0)],
+                  "long residual valuation")
+            examples.append(v)
+    controls.test(tag + "upper next coefficient", examples[1][-1], m, examples[0][-1])
+    controls.test(tag + "short unit contributes one", examples[1][0] + examples[1][1],
+                  m + 1, rk(power(long, 1)) + rk(power(long, p - 1)))
+    controls.test(tag + "upper rank minimum", min(examples[-1][:2]), 3,
+                  rk(power(long, p)))
+    result.append(examples)
+    lower = []
+    for a in range(1, p):
+        for c in range(1, p):
+            mixed = flag_entries(m, m, [(0, n, 1), (n, n-1, 1)], p)
+            f = flag_add(power(long, a), mixed, p)
+            q = flag_add(flag_weighted(power(long, p-a), c, p), flag_weighted(mixed, -1-c, p), p)
+            data = flag_examine(alg, p, long, long, f, q)
+            flag_equal(data[0] + data[1], m, "lower field rank sum")
+            if c == 1:
+                flag_equal(data[-2:], [m, m], "lower crossed ranks")
+            lower.append(data)
+    result.append(lower)
+    full = flag_shift(p)
+    z = flag_zero(p, p)
+    flat = flag_examine(alg, p, full, full, z, z)
+    flag_equal(flat, [0, 0, 0, 0, p, p], "full strings zero odd arrows")
+    controls.test(tag + "full string no return", flat[-1], p, rk(full))
+    result.append(flat)
+    j = flag_shift(n)
+    partial = []
+    for a in range(1, p):
+        v = flag_examine(alg, p, j, j, power(j, a), neg(power(j, p - a)))
+        flag_equal(v[-2:], [p, p], "incomplete ordinary shifts")
+        partial.append(v)
+    result.append(partial)
+    f = flag_make(n, n, lambda i, j: int(j == i + 1))
+    q = flag_entries(n, n, [(0, p - 1, -1), (0, p, 1)], p)
+    single = flag_examine(alg, p, flag_shift(n), flag_shift(n, p), f, q)
+    flag_equal(single, [p, 1, 1, 0, n, n], "one curvature model")
+    controls.test(tag + "single curved exact fiber", single[-2], n, partial[0][-2])
+    result.append(single)
+    chart = []
+    de = tuple(2 * i for i in range(n)) + (2,)
+    do = tuple(2 * i + 1 for i in range(n)) + (1,)
+
+    def homogeneous(matrix, source, target, delta, x):
+        def entry(i, j):
+            if not matrix[i][j]:
+                return 0
+            gap = p * (source[j] - target[i]) + delta
+            require(gap > 0 and gap % 2 == 0, "homogeneous exponent")
+            if alg is FlagRows:
+                return matrix[i][j] * pow(x, gap // 2, p) % p
+            t = matrix[i][j]
+            for k in range(0, gap, 2):
+                t = (t * x) % p
+            return t
+        return flag_make(m, m, entry)
+
+    for x in range(p):
+        v = flag_examine(alg, p, homogeneous(long, de, de, 2, x), homogeneous(long, do, do, 2, x),
+                    homogeneous(both, de, do, p, x), homogeneous(both, do, de, p, x))
+        flag_equal(v, profile if x else [0] * 6, "strict homogeneous chart")
+        chart.append(v)
+    controls.test(tag + "hyperplane collapse", chart[0][-1], 0, chart[1][-1])
+    controls.test(tag + "lower arrow rank sum fails", sum(profile[:2]) < m, True,
+                  sum(regular[:2]) < m)
+    result.append(chart)
+    return result
+
+
+def invariant_flags(alg, p):
+    n = p + 1
+    m = n + 1
+    e = flag_eye(m)
+    matrix = flag_shift(m, n)
+    answers = []
+    # First departure from the standard long flag, including no departure.
+    for d in range(1, m + 1):
+        for c in range(p if d < m else 1):
+            cols = list(e)
+            if d < m:
+                extra = tuple((x + c * y) % p for x, y in zip(e[n], e[d - 1]))
+                cols = cols[:d - 1] + [extra] + cols[d - 1:n]
+            change = flag_tr(cols)
+            if alg is FlagRows:
+                back = list(e)
+                if d < m:
+                    back = list(e[:d - 1]) + [e[n]] + list(e[d - 1:n])
+                    back[d] = tuple((x - c * y) % p for x, y in zip(e[d - 1], e[n]))
+                inv = tuple(back)
+            else:
+                aug = flag_join(change, e)
+                for k in range(m):
+                    j = next(i for i in range(k, m) if aug[i][k])
+                    rows = list(aug)
+                    rows[k], rows[j] = rows[j], rows[k]
+                    rows[k] = tuple(t * pow(rows[k][k], p - 2, p) % p for t in rows[k])
+                    aug = tuple(row if i == k else tuple((x - row[k] * y) % p
+                                for x, y in zip(row, rows[k])) for i, row in enumerate(rows))
+                inv = tuple(row[m:] for row in aug)
+            flag_equal(alg.mul(inv, change, p), e, "flag inverse")
+            a = alg.mul(inv, alg.mul(matrix, change, p), p)
+            require(all(not any(row[:i + 1]) for i, row in enumerate(a)), "strict Jordan flag")
+            for r in range(2, p + 1):
+                prefix = tuple(row[:r] for row in change)
+                require(not any(any(row) for row in prefix[r:n]), "prefix height")
+                flag_equal(alg.rank(flag_join(prefix, tuple(row[:r - 1] for row in e)), p), r,
+                      "common long subspace")
+                lower = not any(change[n][:r - 1])
+                upper = not any(any(row[:r + 1]) for row in change[r:n])
+                if alg is FlagRows:
+                    require(lower or upper, "lower rank-sum orientation")
+                else:
+                    flag_equal(lower, d >= r, "initial long positions")
+                    flag_equal(upper, d <= r or (d == r + 1 and c == 0), "dual long positions")
+            answers.append((d, c, change, inv, a))
+    flag_equal(len(answers), p * (p + 1) + 1, "complete invariant flags")
+    return answers
+
+
+def arrow_profiles(alg, p, ctl):
+    """Test the column reductions on every pair of invariant flags of the sample blocks."""
+    n = p + 1
+    m = n + 1
+    flags = invariant_flags(alg, p)
+    require(p - 1 + 4 == m + 1, "regular generator obstruction")
+    require(all((r-1) + 2 + (m-r) == m+1 for r in range(2, p+1)),
+            "lower rank sum generator obstruction")
+    mult = lambda a, b: alg.mul(a, b, p)
+    power = lambda a, t: alg.power(a, t, p)
+    long = flag_shift(m, n)
+    results = []
+    reg_p = flag_entries(m, m, [(0, p, -1), (1, p+1, -1), (n, p+1, 1)], p)
+    reg_q = flag_make(m, m, lambda i, j: int(i == j and i < n))
+    for _, _, uj, vj, right in flags:
+        flat = flag_bit(alg, p, flag_shift(m), right, mult(vj, reg_p), mult(reg_q, uj))[p-1:]
+        require(all(not any(row[:p-1]) and not any(row[m:m+p]) for row in flat),
+                "regular projected zero columns")
+        pair = tuple((row[p-1], row[m+p]) for row in flat)
+        flag_equal(alg.rank(pair, p), 1, "regular pair compression")
+    lower_counts = []
+    cross = flag_entries(m, m, [(0, n, 1), (n, n-1, 1)], p)
+    for exponent in range(1, p):
+        f = flag_add(power(long, exponent), cross, p)
+        q = flag_add(power(long, p-exponent), flag_weighted(cross, -2, p), p)
+        count = [0, 0, 0, 0]
+        for di, _, ui, vi, c in flags:
+            for _, _, uj, vj, b in flags:
+                left, right = c, b
+                forward, back = mult(vj, mult(f, ui)), mult(vi, mult(q, uj))
+                r = exponent + 1
+                turn = (di < r) if alg is FlagColumns else any(ui[n][:r-1])
+                if turn:
+                    left, right = flag_reverse_tr(c), flag_reverse_tr(b)
+                    forward, back = flag_reverse_tr(back), flag_reverse_tr(forward)
+                    r = m - r
+                mat = flag_bit(alg, p, left, right, forward, back)[r-1:]
+                require(all(not any(row[m:m+r-1]) for row in mat), "lower deleted prefix")
+                selected = tuple(row[:m] + (row[m+r-1],) for row in mat)
+                initial = not any(any(row[:-1]) for row in power(right, p))
+                if initial:
+                    group = tuple(row[:m-1] + row[-1:] for row in selected)
+                else:
+                    group = selected[:m-r+1] + selected[m-r+2:]
+                    require(all(not row[-1] for row in group), "lower coordinate wedge")
+                require(alg.rank(group, p) <= 1, "lower pure line reduction")
+                require(alg.rank(selected, p) <= 2, "lower two columns remain")
+                count[2*int(turn) + int(initial)] += 1
+        flag_equal(sum(count), len(flags)**2, "all lower flags")
+        lower_counts.append(count)
+    for r in range(2, p + 1):
+        s = m + 1 - r
+        f = flag_add(power(long, r - 1), flag_mon(m, n, n, 1, p), p)
+        q = flag_add(flag_weighted(power(long, s - 2), -1, p), power(long, s - 1), p)
+        tally = {}
+        for di, ci, ui, vi, c in flags:
+            for dj, cj, uj, vj, b in flags:
+                forward = mult(vj, mult(f, ui))
+                back = mult(vi, mult(q, uj))
+                t = next(j + 1 for j, col in enumerate(flag_tr(forward)) if any(col))
+                last = max(i + 1 for i, row in enumerate(forward) if any(row))
+                h, g = r - t + 1, last - s + 1
+                require(h >= 1 and g >= 1, "positive lengths")
+                if alg is FlagColumns:
+                    flag_equal(h, r - min(r, di) + 1, "row support by departure")
+                    flag_equal(g, max(s, dj + int(cj != 0)) - s + 1, "image support by departure")
+                if h > 1 and g > 1:
+                    require(forward[last - 1][t - 1] != 0, "spare pivot")
+                    reached = not any(any(row[:last]) for row in back[t - 1:])
+                    if h + g > r:
+                        require(not reached, "strict chronology obstruction")
+                    if not reached:
+                        key = "order"
+                    else:
+                        require(min(h, g) <= 2, "short hyperplane")
+                        key = "two"
+                else:
+                    key = "one"
+                if key != "order":
+                    if h > g:
+                        forward, back = flag_reverse_tr(forward), flag_reverse_tr(back)
+                        left, right = flag_reverse_tr(b), flag_reverse_tr(c)
+                        h, g = g, h
+                    else:
+                        left, right = c, b
+                    if h == 2:
+                        require(s - 1 + g <= m - 2, "last generator retained")
+                        require(not any(any(row[:-1]) for row in power(right, p)),
+                                "hyperplane is the power kernel")
+                    pc = mult(forward, left)
+                    if any(any(row[:r + 1]) for row in pc):
+                        require(not any(any(row) for row in back[r:]), "initial long image")
+                        require(h == 1 and not any(any(row[:s - 2]) for row in back),
+                                "upper forced initial counts")
+                        require(r - 1 + min(s - 1, p - 1) + 1 > m - 2, "split overflow")
+                        key = "split"
+                    else:
+                        flag_equal(mult(right, forward), pc, "upper image killed")
+                        flag_equal(alg.rank(tuple(row[:r] for row in forward), p), 1, "one row")
+                        require(r - 1 + 2 + m - r - 1 + 1 < m + 2, "upper compression cost")
+                tally[key] = tally.get(key, 0) + 1
+        results.append(tally)
+    ctl.test("flags" + str(p) + ".regular.length", alg.rank(power(long, p + 1), p), 0,
+             alg.rank(power(flag_shift(m), p + 1), p))
+    ctl.test("flags" + str(p) + ".power.kernel", alg.rank(power(long, p), p), 1,
+             alg.rank(power(long, p - 1), p))
+    return [results, lower_counts]
+
+
+def one_bit_cuts(alg, m):
+    """Count the order alternatives by positions or by running parity totals."""
+    pairs = [(m - 2, 2)]
+    if m == 7:
+        pairs.append((4, 3))
+    result = {}
+    for a, b in pairs:
+        count = [0, 0, 0]
+        for positions in itertools.combinations(range(2 * m), m):
+            word = tuple(int(i not in positions) for i in range(2 * m))
+            if word[0] or not word[-1]:
+                continue
+            if alg is FlagRows:
+                odds = [i for i, v in enumerate(word) if v]
+                if b == 2:
+                    for j in range(2, a - 1):
+                        t = sum(1 for i in odds if i < positions[j - 1])
+                        if t < 3:
+                            count[0] += 1
+                        else:
+                            require(j - 1 + m - t < a + 2, "prefix compression")
+                            count[1] += 1
+                elif positions[3] < odds[3]:
+                    count[0] += 1
+                else:
+                    count[1] += 1
+            else:
+                used = [0, 0]
+                for i in word:
+                    used[i] += 1
+                    if b == 2 and i == 0 and 2 <= used[0] <= a - 2:
+                        count[int(used[1] >= 3)] += 1
+                    if b == 3 and used[i] == 4:
+                        count[i] += 1
+                        break
+            count[2] += 1
+        flag_equal(count[0] + count[1], count[2] * (a - 3 if b == 2 else 1),
+              "all first nonzero positions")
+        if b == 2:
+            require(all(j-1 + m-t < a+2 for j in range(2, a-1) for t in range(3, m+1)),
+                    "one-bit coordinate saving")
+        else:
+            require(1 + m-4 < b+2 and 1 + m-3 < a+2 and 2 + m-4 < a+2,
+                    "one-bit four-three cuts")
+        result[str(a)] = count
+    return result
+
+
+def primitive_sections(p, alg, checks):
+    """Binary forms inside S. Entries are indexed by the exponent of the second variable."""
+    linear = list(itertools.product(range(p), repeat=2))
+    lines = [(a, 1) for a in range(p)] + [(1, 0)]
+    tag = "p" + str(p) + "."
+
+    def multiply(f, g):
+        if alg is FlagRows:
+            out = [0] * (len(f) + len(g) - 1)
+            for i, a in enumerate(f):
+                for j, b in enumerate(g):
+                    out[i+j] = (out[i+j] + a*b) % p
+            return tuple(out)
+        return tuple(sum(f[j]*g[i-j] for j in range(len(f)) if 0 <= i-j < len(g)) % p
+                     for i in range(len(f)+len(g)-1))
+
+    def annihilates(row, col):
+        left, right = (multiply(a, b) for a, b in zip(row, col))
+        return all((a+b) % p == 0 for a, b in zip(left, right))
+
+    def common_factor(col):
+        if alg is FlagRows:
+            # Set x = 1 and restore the common power of x from the degree loss.
+            a, b = col
+            degree = max(i for f in col for i, v in enumerate(f) if v)
+            gcd = pgcd(a, b, p)
+            return tuple(gcd) + (0,) * (2-degree)
+        # The two quadrics have exactly one common projective root.
+        roots = [d for d in lines if all(
+            (f[0]*d[1]**2 - f[1]*d[0]*d[1] + f[2]*d[0]**2) % p == 0 for f in col)]
+        require(len(roots) == 1, "unique common linear factor")
+        return roots[0]
+
+    tested = 0
+    for u, v in itertools.product(linear, repeat=2):
+        if (u[0]*v[1] - u[1]*v[0]) % p == 0:
+            continue
+        primitive = (tuple(-a % p for a in v), u)
+        require(annihilates((u, v), primitive), "two-support syzygy")
+        # Kernel in degree two has dimension two. Its basis consists of
+        # the x and y multiples of the primitive syzygy.
+        basis = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+        coeffs = tuple(multiply(f, e) for f in (u, v) for e in basis)
+        require(alg.rank(coeffs, p) == 4, "quadratic hyperplane kernel")
+        columns = {tuple(multiply(w, d) for w in primitive): d for d in linear}
+        require(len(columns) == p*p, "primitive multiples are distinct")
+        for d in lines:
+            col = tuple(multiply(w, d) for w in primitive)
+            factor = common_factor(col)
+            require(factor == d and columns[col] == factor, "recover removed polynomial factor")
+            row = (multiply(u, d), multiply(v, d))
+            require(annihilates(row, primitive), "two-support hyperplane compression")
+            tested += 1
+    require(tested == (p*p-1)*(p*p-p)*(p+1), "all ordered bases and common factors")
+    x, y = (1, 0), (0, 1)
+    checks.control(tag + "perpendicular.sign", ((0, p-1), x), (y, x),
+                   lambda col: annihilates((x, y), col))
+    checks.control(tag + "primitive.common.factor", ((1, 1, 0), (0, 1, 1)),
+                   ((1, 0, 0), (0, 1, 0)), lambda col: common_factor(col) == (1, 1))
+    checks.control(tag + "primitive.line.at.origin", (0, 0), (0, 1),
+                   lambda v: alg.rank((v,), p) == 0)
+    return tested
+
+
+class SmallPrimeChecks:
+    """The two modes share test instances and the rejection protocol."""
+
+    def __init__(self, independent):
+        self.independent = independent
+        self.controls = []
+
+    def control(self, tag, valid, mutant, test):
+        name = "closure." + tag
+        require(valid != mutant and test(valid), "invalid witness for " + name)
+        reject_control(self.controls, name, tag, lambda: require(test(mutant), tag))
+
+    def test(self, tag, original, expected, mutant):
+        self.control(tag, original, mutant, lambda value: value == expected)
+
+    def zeros(self, n, m):
+        return [[0] * m for _ in range(n)]
+
+    def eye(self, n):
+        out = self.zeros(n, n)
+        for i in range(n):
+            out[i][i] = 1
+        return out
+
+    def transpose(self, a):
+        return [list(c) for c in zip(*a)]
+
+    def sub(self, a, rows, cols):
+        return [[a[i][j] for j in cols] for i in rows]
+
+    def augment(self, a, b):
+        return [r + s for r, s in zip(a, b)]
+
+    def block(self, a, b, c, d):
+        return self.augment(a, b) + self.augment(c, d)
+
+    def plus(self, a, b, scale=1):
+        return [[(u + scale * v) % 3 for u, v in zip(r, s)] for r, s in zip(a, b)]
+
+    def product(self, a, b):
+        if not self.independent:
+            out = self.zeros(len(a), len(b[0]))
+            for i, row in enumerate(a):
+                for j, v in enumerate(row):
+                    if v:
+                        for l, w in enumerate(b[j]):
+                            out[i][l] += v * w
+            return [[v % 3 for v in row] for row in out]
+        cols = [[(j, u) for j, u in enumerate(col) if u] for col in zip(*b)]
+        return [[sum(row[j] * v for j, v in col) % 3 for col in cols] for row in a]
+
+    def mv(self, a, x):
+        return [sum(v * w for v, w in zip(row, x)) % 3 for row in a]
+
+    def iszero(self, a):
+        return not any(any(row) for row in a)
+
+    def echelon(self, a):
+        """RREF and free variables, or successive column insertions with relations."""
+        if not a:
+            return 0, []
+        m = len(a[0])
+        if not self.independent:
+            r = [row[:] for row in a]
+            piv = []
+            for j in range(m):
+                k = len(piv)
+                i = next((i for i in range(k, len(r)) if r[i][j]), None)
+                if i is None:
+                    continue
+                r[k], r[i] = r[i], r[k]
+                inv = r[k][j]
+                r[k] = [(v * inv) % 3 for v in r[k]]
+                for l, row in enumerate(r):
+                    if l != k and row[j]:
+                        r[l] = [(u - row[j] * v) % 3 for u, v in zip(row, r[k])]
+                piv.append(j)
+            basis = []
+            for j in range(m):
+                if j not in piv:
+                    v = [0] * m
+                    v[j] = 1
+                    for i, p in enumerate(piv):
+                        v[p] = (-r[i][j]) % 3
+                    basis.append(v)
+            return len(piv), basis
+        store = {}
+        basis = []
+        for j, col in enumerate(zip(*a)):
+            v = list(col) + [int(i == j) for i in range(m)]
+            for i in range(len(a) - 1, -1, -1):
+                if not v[i]:
+                    continue
+                if i in store:
+                    v = [(u - v[i] * w) % 3 for u, w in zip(v, store[i])]
+                else:
+                    store[i] = [u * v[i] % 3 for u in v]
+                    break
+            else:
+                basis.append(v[len(a):])
+        return len(store), basis
+
+    def rank(self, a):
+        return self.echelon(a)[0]
+
+    def project(self, v):
+        first = next((c for c in v if c), 0)
+        return tuple((c * first) % 3 for c in v) if first else ()
+
+    def projective_kernel(self, a):
+        """One vector of first nonzero coefficient 1 for each kernel line."""
+        basis = self.echelon(a)[1]
+        for k in range(len(basis)):
+            for tail in itertools.product(range(3), repeat=len(basis) - k - 1):
+                x = basis[k][:]
+                for c, y in zip(tail, basis[k + 1:]):
+                    if c:
+                        x = [(u + c * v) % 3 for u, v in zip(x, y)]
+                yield self.project(x)
+
+    def bits(self, word, a, delta, sign=1):
+        """Columns in common order, with the first parity called I."""
+        n = len(word)
+        aa = self.product(a, a)
+        if not self.independent:
+            m = self.zeros(n, n)
+            opp = self.zeros(n, n)
+            for i in range(n):
+                for j in range(n):
+                    vi, vj = (a[i][j], aa[i][j]) if word[j] == "I" else (-aa[i][j], -a[i][j])
+                    m[i][j] = (delta[i][j] + sign * vi) % 3
+                    opp[i][j] = (delta[i][j] + sign * vj) % 3
+            return m, opp
+        ix = [[i for i, c in enumerate(word) if c == l] for l in "IJ"]
+        ans = []
+        for b in range(2):
+            mat = [row[:] for row in delta]
+            for t, inds in enumerate(ix):
+                part = a if t == b else aa
+                for i in inds:
+                    for j in inds:
+                        mat[i][j] = ((1 - 2 * t) * sign * part[i][j]) % 3
+            ans.append(mat)
+        return tuple(ans)
+
+    def stages(self, a, delta, word, c, m, opp):
+        """Linear equations for attaching one new ordered label of parity c."""
+        n = len(word)
+        same = [w == c for w in word]
+        if not self.independent:
+            aa = self.product(a, a)
+            eqs = self.zeros(n, n)
+            for i in range(n):
+                for j in range(n):
+                    if same[i]:
+                        value = aa[i][j] if same[j] else delta[i][j]
+                    else:
+                        value = delta[i][j] if same[j] else -a[i][j]
+                    eqs[i][j] = value % 3
+        else:
+            # Each basis choice for the new column gives two product columns MN, NM.
+            eqs = []
+            for j, u in enumerate(self.eye(n)):
+                if same[j]:
+                    v = [row[j] for row in a]
+                    if c == "I":
+                        left, right = u, v
+                    else:
+                        left, right = [(-x) % 3 for x in v], [(-x) % 3 for x in u]
+                else:
+                    left, right = u, u
+                eqs.append(self.mv(m, right) + self.mv(opp, left))
+            eqs = self.transpose(eqs)
+        for vec in self.projective_kernel(eqs):
+            ac = [v if t else 0 for v, t in zip(vec, same)]
+            dc = [0 if t else v for v, t in zip(vec, same)]
+            ac2 = self.mv(a, ac)
+            lc, rc = (ac, ac2) if c == "I" else (ac2, ac)
+            s = 1 if c == "I" else -1
+            mc = [(u + s * v) % 3 for u, v in zip(dc, lc)]
+            nc = [(u + s * v) % 3 for u, v in zip(dc, rc)]
+            require(not any(self.mv(m, nc) + self.mv(opp, mc)), "flag bit products")
+            yield ac, dc, mc, nc
+
+    def attach(self, a, v):
+        return [row + [x] for row, x in zip(a, v)] + [[0] * (len(v) + 1)]
+
+    def directions(self, mat, size):
+        return [self.project(col) for col in zip(*mat[1:size])]
+
+    def prefix_claim(self, word, a, d, m, opp):
+        ii = [i for i, w in enumerate(word) if w == "I"]
+        jj = [i for i, w in enumerate(word) if w == "J"]
+        require(word[:3] == "IJJ", "first three positions")
+        require(a[1][2] == 0 and d[0][1] and d[0][2], "early return")
+        require(word[:5] in ("IJJII", "IJJIJ", "IJJJI"), "first cut")
+        v = self.project([row[ii[1]] for row in d[1:]])
+        require(v and all(u in ((), v) for u in self.directions(m, len(word))[:5] +
+                          self.directions(opp, len(word))[:5]), "early common projected line")
+        if len(word) == 7:
+            require(word in ("IJJIJII", "IJJJIII"), "seven positions")
+            require(self.rank(self.sub(d, jj, ii[1:3])) == 2, "two P columns")
+            require(self.iszero(self.sub(a, ii[2:], ii)), "C four to two")
+            require(self.rank(self.augment(self.sub(a, jj, jj), self.sub(d, jj, ii[1:2]))) == 1, "B in P line")
+            require(self.iszero(self.sub(self.product(a, a), jj, jj)), "square of B on three")
+
+    def flag_census(self):
+        """Enumerate normalized nonzero extension columns through the seventh label."""
+        counts = {}
+        visited = [0] * 7
+        cuts = [0] * 4
+
+        def visit(word, a, d, m, opp):
+            n = len(word)
+            counts[word] = counts.get(word, 0) + 1
+            if n >= 5:
+                self.prefix_claim(word, a, d, m, opp)
+            if n == 7:
+                return
+            for c in "IJ":
+                for ac, dc, mc, nc in self.stages(a, d, word, c, m, opp):
+                    visited[n] += 1
+                    if not any(mc) or not any(nc):
+                        cuts[0] += 1
+                        continue
+                    nm = self.attach(m, mc)
+                    no = self.attach(opp, nc)
+                    if n == 4:
+                        if any(self.rank(x[1:]) != 1 or self.rank(x) != 2 for x in (nm, no)):
+                            cuts[1] += 1
+                            continue
+                    if n >= 5:
+                        lines = [self.directions(x, n + 1) for x in (nm, no)]
+                        if any(not l[n] or l[n] in l[:5] for l in lines):
+                            cuts[2] += 1
+                            continue
+                        if n == 6 and any(l[5] == l[6] for l in lines):
+                            cuts[3] += 1
+                            continue
+                    na = self.attach(a, ac)
+                    nd = self.attach(d, dc)
+                    visit(word + c, na, nd, nm, no)
+
+        visit("I", [[0]], [[0]], [[0]], [[0]])
+        return [counts, visited, cuts]
+
+    def list_cost(self, n, t, z, d):
+        # Pay z coordinate sections and d residuals on t columns for d <= 1.
+        return (n - t) + z + d
+
+    def allowable(self, m, y, g, coordinate):
+        return g >= m + y + 2 + int(coordinate)
+
+    def cuts_for_size(self, m):
+        n = 2 * m
+        # A rank m matrix with first column and last row zero has 1 <= x,y <= m.
+        bounds = []
+        for y in range(1, m + 1):
+            k = m - 2 - y
+            if not self.independent:
+                ok = self.allowable(m, y, self.list_cost(n, 2, 1, 0), True)
+                for z in range(1, m + 1):
+                    ok = ok and self.allowable(m, y, self.list_cost(n, z + 3, z, 1), True)
+            else:
+                ok = k > 2
+            require(ok == (k >= 3), "one and two column cuts")
+            if ok:
+                bounds.append((k, y))
+        # Positions are one-based. Check both deletion counts including reversal.
+        masks = []
+        for _, x in bounds:
+            for tail in itertools.combinations(range(2, n + 1), x - 1):
+                zeros_at = (1,) + tail
+                support = [i for i in range(1, n + 1) if i not in zeros_at]
+                require(support[0] <= 3, "support of first nonzero")
+                masks.append(support)
+        stages_seen = [0] * 5
+        results = []
+        for (a, ym), (b, yn) in itertools.product(bounds, repeat=2):
+            for sm, sn in itertools.product(masks, repeat=2):
+                stages_seen[0] += 1
+                require(sum(x < sm[0] for x in sn) <= 1 and sum(x < sn[0] for x in sm) <= 1,
+                        "first column cannot use an active coordinate")
+                if self.independent:
+                    i = next(t for t in range(1, n) if sum(j <= t for j in sn) == a)
+                    j = next(t for t in range(1, n) if sum(h <= t for h in sm) == b)
+                else:
+                    i, j = sn[a - 1], sm[b - 1]
+                for t, count, y in ((i, a, ym), (j, b, yn)):
+                    for when in (t, t + 1):
+                        active = count - int(when == t)
+                        deleted = when - 1 - active
+                        require(deleted >= 1, "first coordinate present")
+                        for d in (0, 1):
+                            invalid = not self.allowable(m, y, self.list_cost(n, when, deleted, d), True)
+                            require(invalid == (d < 1 + int(when > t)), "projected rank lower bound")
+                # Enumerate prefix ranks using the projected rank inequalities. At a forced cut a newly
+                # required projection also loses the first nonzero direction.
+                possible = False
+                for rn, rm in itertools.product(range(1, a + 1), range(1, b + 1)):
+                    if self.independent:
+                        if rn > a - 2 or rm > b - 2:
+                            continue
+                        if i < j and rm < 3 or j < i and rn < 3:
+                            continue
+                        if i == j and min(rm, rn) < 2:
+                            continue
+                    else:
+                        if min(a - rn, b - rm) < 2:
+                            continue
+                        if any(t <= stop and value - 1 < want
+                               for t, stop, value, want in ((i, j, rm, 1), (i+1, j, rm, 2),
+                                                            (j, i, rn, 1), (j+1, i, rn, 2))):
+                            continue
+                    require((rn, rm) == (2, 2), "prefix ranks two")
+                    possible = True
+                if possible:
+                    stages_seen[4] += 1
+                    results.append([a, b, i, j, n-len(sm), n-len(sn)])
+                else:
+                    stages_seen[1 + int(i >= j) + int(i == j)] += 1
+        require(all(x[:2] == [4, 4] and x[2] == x[3] for x in results), "only fourth together")
+        # The same test on the reversed transpose sets both x's to one.
+        final = [x for x in results if x[-2:] == [1, 1]]
+        require(all(x[:4] == [4, 4, 5, 5] for x in final), "fourth at five after reversal")
+        require((m == 7) == bool(final), "size verdict")
+        return [bounds, len(masks), stages_seen, final]
+
+    def other_word(self, word):
+        return "".join("J" if c == "I" else "I" for c in word)
+
+    def from_last(self, word):
+        w = word[::-1]
+        return w if w[0] == "I" else self.other_word(w)
+
+    def all_words(self, m):
+        n = m + m
+        if not self.independent:
+            for ii in itertools.combinations(range(1, n), m - 1):
+                yield "I" + "".join("I" if j in ii else "J" for j in range(1, n))
+        else:
+            for tail in itertools.product("IJ", repeat=n - 1):
+                if tail.count("J") == m:
+                    yield "I" + "".join(tail)
+
+    def word_cuts(self, counts):
+        first = sorted(w for w in counts if len(w) == 7)
+        require(first == ["IJJIJII", "IJJJIII"], "census words")
+        histogram = [0] * 6
+        both = []
+        for w in self.all_words(7):
+            checks = (w[:3] == "IJJ", w[:5] in ("IJJII", "IJJIJ", "IJJJI"),
+                      w[:6] in ("IJJIIJ", "IJJIJI", "IJJJII"), w[:7] in first,
+                      self.from_last(w)[:7] in first)
+            histogram[0] += 1
+            for i, ok in enumerate(checks):
+                if not ok:
+                    break
+                histogram[i + 1] += 1
+            if all(checks):
+                ji = [i for i, q in enumerate(w, 1) if q == "J"]
+                require(w[-1] == "J" and ji[3:5] == [8, 9], "order at the seam")
+                require(ji[::-1][2:4] == [9, 8], "reverse rows become columns")
+                both.append(w)
+        require(len(both) == 4 and histogram[0] == 1716, "balanced words")
+        require(sum(1 for w in self.all_words(6)) == 462, "six balanced")
+        return [histogram, sorted(both)]
+
+    def check_cuts(self):
+        """Apply both prefix cuts and test all balanced words with the first parity named I."""
+        small, large = self.cuts_for_size(6), self.cuts_for_size(7)
+        flags = self.flag_census()
+        expected = {"I": 1, "IJ": 1, "IJJ": 1, "IJJI": 3, "IJJJ": 3,
+                    "IJJII": 9, "IJJIJ": 9, "IJJJI": 18, "IJJIIJ": 81,
+                    "IJJIJI": 81, "IJJJII": 162, "IJJIJII": 486, "IJJJIII": 972}
+        require(flags == [expected, [0, 2, 2, 8, 84, 936, 8424], [1279, 33, 4860, 1458]],
+                "normalized flag histogram")
+        words = self.word_cuts(flags[0])
+        self.control("line-remainder", 2, 1, lambda r: r >= 2)
+        self.control("Euler-length", (9, 9), (9, 8), lambda p: 3 * (p[0] - p[1]) == 0)
+        self.control("dual-rank-two", (7, 1, 10), (7, 2, 10),
+                lambda p: self.allowable(*p, False))
+        self.control("coordinate-section", 11, 10, lambda g: self.allowable(7, 1, g, True))
+        self.control("savings-six", 3, 2, lambda k: not self.allowable(6, 1, 12-k, True))
+        self.control("savings-seven", 4, 3, lambda k: not self.allowable(7, 1, 14-k, True))
+        self.control("kernel-after-projection", (4, 2), (4, 3), lambda p: p[0] - p[1] >= 2)
+        self.control("rank-one-replacement", 1, 2, lambda d: self.list_cost(14, 6, 1, d) <= 10)
+        self.control("third-column-cut", 1, 0, lambda d: self.allowable(7, 1, self.list_cost(14, 5, 1, d), True))
+        self.control("fourth-column-cut", 2, 1, lambda d: d > 1 or self.allowable(7, 1, self.list_cost(14, 6, 1, d), True))
+        self.control("early-nonzero-support", [1, 2], [1, 2, 3], lambda z: min(i for i in range(1, 6) if i not in z) <= 3)
+        self.control("synchronous-cuts", (5, 5), (5, 6), lambda p: p[0] == p[1])
+        self.control("reverse-zero-count", 1, 2, lambda x: 7-2-x >= 4)
+        self.control("word-initial", "IJJ", "IJI", lambda w: w in flags[0])
+        self.control("word-five", "IJJJI", "IJJJJ", lambda w: w in flags[0])
+        self.control("word-six", "IJJIIJ", "IJJIII", lambda w: w in flags[0])
+        self.control("word-seven", "IJJIJII", "IJJIIJJ", lambda w: w in flags[0])
+        self.control("end-parity", "J", "I", lambda c: 4 + (3 if c == "J" else 4) == 7)
+        self.control("suffix-constraint", words[1][0], "IJJIJIIJJJJIII", lambda w: self.from_last(w)[:7] in flags[0])
+        self.control("middle-indices", (8, 9), (8, 10), lambda p: all(tuple(i for i, x in enumerate(w, 1)
+                if x == "J")[3:5] == p for w in words[1]))
+        self.control("tail-budget", [1, 1, 2, 1, 5], [1, 1, 2, 2, 5],
+                lambda parts: not self.allowable(7, 1, sum(parts), True))
+        return [small, large, flags, words]
+
+    def power(self, t, k):
+        p = self.eye(len(t))
+        if self.independent:
+            while k:
+                if k % 2:
+                    p = self.product(p, t)
+                k //= 2
+                if k:
+                    t = self.product(t, t)
+        else:
+            for _ in range(k):
+                p = self.product(p, t)
+        return p
+
+    def shift(self, lengths):
+        out = self.zeros(sum(lengths), sum(lengths))
+        j = 0
+        for size in lengths:
+            for i in range(j + 1, j + size):
+                out[i-1][i] = 1
+            j += size
+        return out
+
+    def change(self, a, i, j):
+        out = [row[:] for row in a]
+        out[i][j] = (out[i][j] + 1) % 3
+        return out
+
+    def place(self, mat, rows, cols, vals):
+        for i, r in zip(rows, vals):
+            for j, v in zip(cols, r):
+                mat[i][j] = v
+
+    def positions(self, word):
+        return [[i for i, c in enumerate(word) if c == t] for t in "IJ"]
+
+    def split(self, word, a, d):
+        ii, jj = self.positions(word)
+        return self.sub(a, ii, ii), self.sub(a, jj, jj), self.sub(d, jj, ii), self.sub(d, ii, jj)
+
+    def merge(self, word, c, b, p, q):
+        ii, jj = self.positions(word)
+        a = self.zeros(len(word), len(word))
+        d = self.zeros(len(word), len(word))
+        for mat, rows, cols, vals in ((a, ii, ii, c), (a, jj, jj, b), (d, jj, ii, p), (d, ii, jj, q)):
+            self.place(mat, rows, cols, vals)
+        return a, d
+
+    def equations(self, c, b, p, q):
+        return (self.iszero(self.plus(self.product(q, p), self.power(c, 3))),
+                self.iszero(self.plus(self.product(p, q), self.power(b, 3))),
+                self.product(p, c) == self.product(b, p), self.product(q, b) == self.product(c, q))
+
+    def module_dims(self, t, other, arrow):
+        # The independent cokernel test uses its dual as a kernel.
+        out = []
+        for i in (1, 2, 3):
+            x, y = self.power(t, i), self.power(other, i)
+            if self.independent:
+                pair = []
+                for mat, op in ((arrow, x), (self.transpose(arrow), self.transpose(y))):
+                    basis = self.echelon(mat)[1]
+                    pair.append(len(basis) - self.rank([self.mv(op, v) for v in basis]))
+                h, k = pair
+            else:
+                h = len(t) - self.rank(arrow + x)
+                k = len(other) - self.rank(self.augment(arrow, y))
+            out.append((h, k))
+        return out
+
+    def same_type(self, dims):
+        return all(x == y for x, y in dims)
+
+    def derivative_data(self, word, a, m, opp, sign):
+        n = len(word)
+        zero = self.zeros(n, n)
+        top = self.zeros(n, n)
+        low = self.zeros(n, n)
+        wedge = self.zeros(n, n)
+        lower = self.zeros(n, n)
+        for j, c in enumerate(word):
+            if c == "I":
+                top[j][j] = sign % 3
+                lower[j][j] = sign % 3
+                for i in range(n):
+                    low[i][j] = (-sign*a[i][j]) % 3
+            else:
+                low[j][j] = (-sign) % 3
+                wedge[j][j] = (-sign) % 3
+                for i in range(n):
+                    top[i][j] = sign*a[i][j] % 3
+        return (self.block(zero, m, opp, zero), self.block(zero, top, low, zero),
+                self.block(zero, wedge, lower, zero))
+
+    def coefficient_tests(self, l, sig, b):
+        return (self.iszero(self.product(l, l)),
+                self.iszero(self.plus(self.product(l, sig), self.product(sig, l))),
+                self.iszero(self.plus(self.product(sig, sig), self.plus(self.product(l, b), self.product(b, l)))),
+                self.plus(self.product(sig, b), self.product(b, sig)) == self.eye(len(l)),
+                self.iszero(self.product(b, b)))
+
+    def lifted(self, l, sig, b):
+        n = len(l)
+        if self.independent:
+            out = self.zeros(3*n, 3*n)
+            for k in range(3):
+                for j in range(k+1):
+                    self.place(out, range(k*n, (k+1)*n), range(j*n, (j+1)*n), (l, sig, b)[k-j])
+            return out
+        return ([row + [0]*(2*n) for row in l] +
+                [row + [0]*n for row in self.augment(sig, l)] +
+                self.augment(self.augment(b, sig), l))
+
+    def field_case(self, word, a, d, sign, expected=None):
+        n = len(word)
+        c, b, p, q = self.split(word, a, d)
+        require(all(self.equations(c, b, p, q)), "curvature equations")
+        m, opp = self.bits(word, a, d, sign)
+        require(self.iszero(self.product(m, opp)) and self.iszero(self.product(opp, m)), "both bit products")
+        rr = [self.rank(m), self.rank(opp)]
+        if expected is not None:
+            require(rr == expected, "witness ranks")
+        dims = [self.module_dims(c, b, p), self.module_dims(b, c, q)]
+        if rr == [n//2, n//2]:
+            for (dom, cod, arrow), sizes in zip(((c, b, p), (b, c, q)), dims):
+                require(self.same_type(sizes) and sizes[-1][0] == len(dom)-self.rank(arrow), "kernel and cokernel truncation")
+                for i in (1, 2):
+                    # Project to the codomain, comparing the lost dimension on both sides.
+                    require(self.rank(self.augment(arrow, self.power(cod, i))) + sizes[i-1][0] == len(dom),
+                            "two projection identities")
+        l, sig, w = self.derivative_data(word, a, m, opp, sign)
+        require(all(self.coefficient_tests(l, sig, w)), "z potential")
+        require(self.rank(self.lifted(l, sig, w)) == 3*n, "exact over truncated z")
+        r, cycles = self.echelon(l)
+        sigcycles = [self.mv(sig, x) for x in cycles]
+        image = self.rank(self.transpose(l) + sigcycles) - r
+        require(2 * image == len(cycles)-r, "induced derivative exact")
+        # Each bit homology is computed as cycles modulo the opposite image.
+        h0 = len(self.echelon(opp)[1]) - rr[0]
+        h1 = len(self.echelon(m)[1]) - rr[1]
+        require(3 * (h0-h1) == 0 and h0 == image, "Euler dimension")
+        require(self.bits(word[::-1], [row[::-1] for row in self.transpose(a)[::-1]],
+                     [row[::-1] for row in self.transpose(d)[::-1]], sign) ==
+                tuple([row[::-1] for row in self.transpose(x)[::-1]] for x in (m, opp)), "bit reversal")
+        return [rr, [self.rank(q), self.rank(p)], dims]
+
+    def field_samples(self):
+        t = self.shift([3, 3, 1])
+        spare = self.zeros(7, 7)
+        spare[6][6] = 1
+        zero = self.zeros(7, 7)
+        narrow = [(t, t, zero, zero), (t, t, spare, zero), (t, t, self.eye(7), zero),
+                  (t, t, self.plus(t, spare), self.plus(zero, self.power(t, 2), -1))]
+        c = self.shift([4, 3])
+        b = self.shift([3, 1, 3])
+        p = self.zeros(7, 7)
+        q = self.zeros(7, 7)
+        for i in range(3):
+            p[i][i+1] = 1
+        q[0][2], q[0][3] = 2, 1
+        narrow.append((c, b, p, q))
+        for size in (6, 7):
+            reg = self.shift([size])
+            narrow.append((reg, reg, reg, self.plus(self.power(reg, size-1), self.power(reg, 2), -1)))
+        return narrow
+
+    def check_fields(self):
+        samples = self.field_samples()
+        results = []
+        for example, want in zip(samples, (6, 7, 7, 5, 7, 6, 7)):
+            n = len(example[0])
+            word = "I"*n + "J"*n
+            a, d = self.merge(word, *example)
+            r = [self.field_case(word, a, d, sign, [want, want]) for sign in (1, -1)]
+            require(r[0] == r[1], "both parity signs")
+            results.append(r[0])
+        c, b, p, q = samples[-1]
+        word = "I"*7 + "J"*7
+        a, d = self.merge(word, c, b, p, q)
+        m, opp = self.bits(word, a, d)
+        l, sig, w = self.derivative_data(word, a, m, opp, 1)
+        self.control("I-cube", q, self.change(q, 0, 0), lambda x: self.equations(c, b, p, x)[0])
+        self.control("J-cube", q, self.change(q, 1, 1), lambda x: self.equations(c, b, p, x)[1])
+        self.control("P-intertwines", p, self.change(p, 0, 0), lambda x: self.product(b, x) == self.product(x, c))
+        self.control("Q-intertwines", q, self.change(q, 6, 6), lambda x: self.product(c, x) == self.product(x, b))
+        self.control("MN-vanishes", opp, self.change(opp, 1, 0), lambda x: self.iszero(self.product(m, x)))
+        self.control("NM-vanishes", m, self.change(m, 1, 0), lambda x: self.iszero(self.product(opp, x)))
+        self.control("bit-M-full", m, self.plus(m, m, -1), lambda x: self.rank(x) == 7)
+        self.control("bit-N-full", opp, self.plus(opp, opp, -1), lambda x: self.rank(x) == 7)
+        self.control("potential-constant", l, self.change(l, 0, 0), lambda x: self.iszero(self.product(x, x)))
+        self.control("potential-linear", sig, self.change(sig, 0, 0), lambda x: self.coefficient_tests(l, x, w)[1])
+        self.control("potential-quadratic", w, self.change(w, 0, 0), lambda x: self.coefficient_tests(l, sig, x)[2])
+        self.control("potential-cubic", sig, self.plus(sig, sig), lambda x: self.coefficient_tests(l, x, w)[3])
+        self.control("potential-quartic", w, self.change(w, 1, 1), lambda x: self.iszero(self.product(x, x)))
+        z = self.zeros(28, 28)
+        _, at_vertex, _ = self.derivative_data(word, self.zeros(14, 14), m, opp, 1)
+        lift_ok = self.lifted(z, at_vertex, w)
+        self.control("truncated-modulus", lift_ok, self.lifted(z, at_vertex, z), lambda x: self.rank(x) == 42)
+        t, _, e, null = samples[1]
+        field_m, field_n = self.bits(word, *self.merge(word, t, t, e, null))
+        self.control("spare-map", e, null, lambda x: self.rank(self.bits(word, *self.merge(word, t, t, x, null))[0]) == 7)
+        self.control("primitive-rank-floor", (e, null), (null, null), lambda z: sum(self.rank(x) for x in z) >= 1)
+        self.control("kernel-cokernel-P", t, self.shift([2, 2, 2, 1]), lambda x: self.same_type(self.module_dims(t, x, e)))
+        self.control("kernel-cokernel-Q", t, self.shift([3, 2, 2]), lambda x: self.same_type(self.module_dims(x, t, null)))
+        self.control("J3-projection", self.power(t, 2), t, lambda x: self.rank(self.augment(e, x)) + 4 == 7)
+        self.control("mixed-return", field_m, field_n, lambda x: x == self.bits(word, *self.merge(word, t, t, e, null))[0])
+        return results
+
+
+    # Sparse homogeneous polynomials over F3, indexed by four exponents.
+    UNIT = {(0, 0, 0, 0): 1}
+
+    def variables(self):
+        return [{tuple(row): 1} for row in self.eye(4)]
+
+    def pplus(self, *terms):
+        out = {}
+        for f in terms:
+            for u, v in f.items():
+                out[u] = (out.get(u, 0) + v) % 3
+        return {u: v for u, v in out.items() if v}
+
+    def minus(self, f):
+        return {u: 3-v for u, v in f.items()}
+
+    def mul2(self, f, g):
+        if not f or not g:
+            return {}
+        if not self.independent:
+            out = {}
+            for u, v in f.items():
+                for x, y in g.items():
+                    key = tuple(i+j for i, j in zip(u, x))
+                    out[key] = (out.get(key, 0) + v*y) % 3
+            return {u: v for u, v in out.items() if v}
+        products = [(tuple(u[i]+x[i] for i in range(4)), v*y)
+                    for x, y in g.items() for u, v in f.items()]
+        out = {}
+        for key, group in itertools.groupby(sorted(products), lambda z: z[0]):
+            value = sum(t[1] for t in group) % 3
+            if value:
+                out[key] = value
+        return out
+
+    def times(self, *terms):
+        out = self.UNIT
+        for f in terms:
+            out = self.mul2(out, f)
+        return out
+
+    def pzeros(self, n, m):
+        return [[{} for _ in range(m)] for _ in range(n)]
+
+    def pmul(self, a, b):
+        if self.independent:
+            return [[self.pplus(*(self.mul2(u, v) for u, v in zip(row, col)))
+                     for col in zip(*b)] for row in a]
+        out = self.pzeros(len(a), len(b[0]))
+        for i, r in enumerate(a):
+            for k, f in enumerate(r):
+                if f:
+                    for j, g in enumerate(b[k]):
+                        if g:
+                            out[i][j] = self.pplus(out[i][j], self.mul2(f, g))
+        return out
+
+    def pscale(self, a, f):
+        return [[self.mul2(u, f) for u in row] for row in a]
+
+    def popposite(self, a):
+        return [[self.minus(u) for u in row] for row in a]
+
+    def pfield(self, a, point):
+        if self.independent:
+            def value(poly):
+                total = 0
+                for e, coeff in poly.items():
+                    for x, k in zip(point, e):
+                        coeff = coeff * pow(x, k, 3) % 3
+                    total += coeff
+                return total % 3
+        else:
+            def value(poly):
+                return sum(v * point[0]**e[0] * point[1]**e[1] * point[2]**e[2]
+                           * point[3]**e[3] for e, v in poly.items()) % 3
+        return [[value(f) for f in row] for row in a]
+
+    def psample(self):
+        # A chart with the two prescribed end flags. Consecutive block sizes 1,3,3,3,3,1.
+        a, b, c, d = self.variables()
+        d2 = self.times(d, d)
+        q = [[a, b, c]]
+        v = [[b], [self.minus(a)], [{}]]
+        w = [[c], [self.minus(b)], [a]]
+        h = [[b, c, {}], [self.minus(a), {}, c], [{}, self.minus(a), self.minus(b)]]
+        t = [[{}, self.minus(a), self.minus(b)], [{}, {}, {}], [{}, {}, {}]]
+        u = [[{}, {}, b], [{}, {}, self.minus(a)], [{}, {}, {}]]
+        r = [[{}, {}, {}], [a, b, {}], [{}, {}, {}]]
+        require(self.iszero(self.pmul(h, w)) and self.iszero(self.pmul(q, h)), "two null lines")
+        require(self.pmul(h, t) == self.pmul(u, h) and self.iszero(self.pmul(r, v)), "small intertwiners")
+        aa, dd = self.pzeros(14, 14), self.pzeros(14, 14)
+        r1, r2, r3, r4 = [list(range(i, i+3)) for i in (1, 4, 7, 10)]
+        for ix in (r1, r3):
+            self.place(aa, ix, ix, u)
+        for ix in (r2, r4):
+            self.place(aa, ix, ix, t)
+        self.place(aa, r1, r3, self.pscale(self.pmul(h, r), d2))
+        self.place(aa, r2, r4, self.pscale(self.pmul(r, h), d2))
+        self.place(dd, [0], r1, self.pscale(q, d2))
+        self.place(dd, r1, r2, self.pscale(h, d2))
+        self.place(dd, r2, r3, self.pscale(self.pmul(w, q), d))
+        self.place(dd, r3, r4, self.pscale(h, d2))
+        self.place(dd, r4, [13], self.pscale(w, d2))
+        return "IJJJIIIJJJIIIJ", aa, dd, v, w
+
+    def pbits(self, word, a, delta):
+        if self.independent:
+            # Assemble the two matrices from their parity blocks.
+            c, b, p, q = self.split(word, a, delta)
+            ii, jj = self.positions(word)
+            m, opp = self.pzeros(14, 14), self.pzeros(14, 14)
+            for f in (m, opp):
+                self.place(f, ii, jj, q)
+                self.place(f, jj, ii, p)
+            self.place(m, ii, ii, c)
+            self.place(m, jj, jj, self.popposite(self.pmul(b, b)))
+            self.place(opp, ii, ii, self.pmul(c, c))
+            self.place(opp, jj, jj, self.popposite(b))
+            return m, opp
+        sq = self.pmul(a, a)
+        m, opp = self.pzeros(14, 14), self.pzeros(14, 14)
+        for j, w in enumerate(word):
+            for i in range(14):
+                s, t = (a[i][j], sq[i][j]) if w == "I" else (self.minus(sq[i][j]), self.minus(a[i][j]))
+                m[i][j] = self.pplus(delta[i][j], s)
+                opp[i][j] = self.pplus(delta[i][j], t)
+        return m, opp
+
+    def compression(self, m, v, w):
+        # E contains e1, primitive v, columns 6 and 7, primitive w, columns 10..14.
+        a, b, c, d = self.variables()
+        e, factors = self.pzeros(14, 10), self.pzeros(10, 14)
+        e[0][0] = self.UNIT
+        self.place(e, [1, 2, 3], [1], v)
+        self.place(e, [4, 5, 6], [4], w)
+        for i, j in ((2, 5), (3, 6), (5, 9), (6, 10), (7, 11), (8, 12), (9, 13)):
+            for k in range(14):
+                e[k][i] = m[k][j]
+            factors[i][j] = self.UNIT
+        if self.independent:
+            # Recover the coefficients from pivot entries on three disjoint supports.
+            for row, index in ((0, 0), (1, 1), (4, 4)):
+                ((exponents, unit),) = e[row][index].items()
+                for j in (*range(5), 7, 8):
+                    for powers, coefficient in m[row][j].items():
+                        rest = tuple(i-k for i, k in zip(powers, exponents))
+                        require(min(rest) >= 0, "polynomial pivot division")
+                        factors[index][j][rest] = coefficient * pow(unit, -1, 3) % 3
+            return e, factors
+        for i, f in enumerate((a, b, c), 1):
+            factors[0][i] = self.times(d, d, f)
+        factors[1][4] = self.times(d, d)
+        for i, f in enumerate((a, b), 7):
+            factors[1][i] = self.times(a, d, d, f)
+            factors[4][i] = self.times(d, f)
+        return e, factors
+
+    def pchange(self, mat, i, j, f):
+        ans = [r[:] for r in mat]
+        ans[i][j] = self.pplus(ans[i][j], f)
+        return ans
+
+    def homogeneous(self, mat, source, target, degree):
+        for i, row in enumerate(mat):
+            for j, poly in enumerate(row):
+                if any(sum(key)*2 != source[j] + degree - target[i] for key in poly):
+                    return False
+        return True
+
+    def triangular(self, mat):
+        return all(not any(row[:i+1]) for i, row in enumerate(mat))
+
+    def check_chart(self):
+        """A homogeneous example with a polynomial ten-column presentation and rank loss on U."""
+        word, a, d, v, w = self.psample()
+        m, opp = self.pbits(word, a, d)
+        e, factors = self.compression(m, v, w)
+        sq = self.pmul(a, a)
+        require(self.iszero(self.pmul(a, sq)) and self.iszero(self.pmul(d, d)), "chart zero cubes")
+        require(self.pmul(a, d) == self.pmul(d, a), "chart intertwining")
+        require(self.iszero(self.pmul(m, opp)) and self.iszero(self.pmul(opp, m)), "chart bit products")
+        require(self.pmul(e, factors) == m and self.iszero(self.pmul(opp, e)), "chart compression")
+        degrees = [0] + [3]*3 + [6]*3 + [9]*3 + [12]*3 + [15]
+        src = [v0+int(t == "J") for v0, t in zip(degrees, word)]
+        target = [v0+int(t == "I") for v0, t in zip(degrees, word)]
+        gen = [1, 5, 9, 9, 9, 13, 15, 15, 15, 19]
+        require(self.homogeneous(a, degrees, degrees, 2) and self.homogeneous(d, degrees, degrees, 3), "input shifts")
+        require(self.homogeneous(m, src, target, 3) and self.homogeneous(opp, target, src, 3), "bit shifts")
+        require(self.homogeneous(e, gen, target, 0) and self.homogeneous(factors, src, gen, 3), "section shifts")
+        for mat in (a, d, m, opp):
+            require(self.triangular(mat) and self.iszero(self.pfield(mat, (0, 0, 0, 0))), "chart minimal triangular")
+        for mat in (m, opp):
+            require([i for i, col in enumerate(zip(*mat)) if not any(col)] == [0], "zero column")
+            require([i for i, row in enumerate(mat) if not any(row)] == [13], "zero row")
+        hist = {}
+        for pt in itertools.product(range(3), repeat=4):
+            av, dv = self.pfield(a, pt), self.pfield(d, pt)
+            fv, nv = self.bits(word, av, dv)
+            require(fv == self.pfield(m, pt) and nv == self.pfield(opp, pt), "specialized bits")
+            require(self.product(self.pfield(e, pt), self.pfield(factors, pt)) == fv, "specialized lift")
+            r = self.field_case(word, av, dv, 1)
+            key = str(r[:2])
+            hist[key] = hist.get(key, 0) + 1
+        a0, b0, c0, d0 = self.variables()
+        test = (1, 1, 1, 1)
+        at = self.pfield(a, test)
+        dt = self.pfield(d, test)
+        sample = self.field_case(word, at, dt, 1, [7, 7])
+        require(sample[1] == [3, 4], "generic exact chart")
+        require(self.rank(self.pfield(m, (1, 0, 0, 0))) < 7, "punctured-space failure")
+        require(hist == {"[[0, 0], [0, 0]]": 5, "[[7, 7], [3, 4]]": 52,
+                         "[[2, 2], [0, 0]]": 24}, "chart counts over F3")
+        require([self.rank(self.pfield(mat, (1, 0, 0, 0))) for mat in (m, opp)] == [2, 2], "drop on chart")
+        field_m, field_n = self.bits(word, at, dt)
+        for mat in (field_m, field_n):
+            require(self.rank([r[:5] for r in mat]) == 2 and self.rank([r[:5] for r in mat[1:]]) == 1,
+                    "chart five-position cut")
+            require(self.rank([r[:6] for r in mat[1:]]) == 2 and self.rank([r[5:7] for r in mat[1:]]) == 2,
+                    "chart escapes and pair")
+        require(all(not m[i][j] for i in range(14) for j in range(14) if i >= j), "strict bit order")
+        self.control("prefix-column-two", dt, self.change(self.change(dt, 0, 1), 0, 1), lambda x: x[0][1] != 0)
+        self.control("ordered-B-bottom", at, self.change(at, 1, 2), lambda x: not x[1][2])
+        self.control("first-five-rank", field_m, self.change(field_m, 3, 3),
+                lambda x: self.rank([r[:5] for r in x]) == 2)
+        self.control("opposite-projected-five", field_n, self.change(field_n, 4, 4),
+                lambda x: self.rank([r[:5] for r in x[1:]]) == 1)
+        self.control("independent-six-seven", field_m, [r[:6] + [r[5]] + r[7:] for r in field_m],
+                lambda x: self.rank([r[5:7] for r in x[1:]]) == 2)
+        self.control("I-two-three-pivots", dt, [r[:5] + [r[4]] + r[6:] for r in dt],
+                lambda x: self.rank(self.sub(x, (1, 2, 3), (4, 5))) == 2)
+        self.control("I-four-bound", at, self.change(at, 5, 6), lambda x: not x[5][6])
+        self.control("B-first-line", at, self.change(at, 2, 3),
+                lambda x: self.rank(self.augment(self.sub(x, (1, 2, 3), (1, 2, 3)), self.sub(dt, (1, 2, 3), [4]))) == 1)
+        self.control("B-first-square", at, self.change(at, 1, 2), lambda x: self.iszero(self.sub(self.product(x, x), (1, 2, 3), (1, 2, 3))))
+        self.control("middle-Q-kernel", dt, self.change(dt, 4, 7), lambda x: self.iszero(self.sub(self.product(x, x), [1, 2, 3], [7, 8])))
+        self.control("middle-Q-span", dt, self.change(dt, 5, 7), lambda x: self.rank(self.sub(x, range(4, 7), [7, 8])) <= 1)
+        self.control("middle-B-return", self.product(at, at), self.change(self.product(at, at), 3, 7),
+                lambda x: self.rank(self.augment(self.sub(x, [1, 2, 3], [7, 8]), self.sub(dt, [1, 2, 3], [4]))) == 1)
+        self.control("opposite-image-section", opp, self.pchange(opp, 0, 0, a0), lambda x: self.iszero(self.pmul(x, e)))
+        self.control("upper-order", a, self.pchange(a, 4, 4, a0), self.triangular)
+        self.control("A-weight", a, self.pchange(a, 1, 3, self.times(b0, d0)), lambda x: self.homogeneous(x, degrees, degrees, 2))
+        self.control("delta-weight", d, self.pchange(d, 0, 1, a0), lambda x: self.homogeneous(x, degrees, degrees, 3))
+        self.control("bit-source-shift", src, target, lambda x: self.homogeneous(m, x, target, 3))
+        self.control("bit-target-shift", target, src, lambda x: self.homogeneous(opp, x, src, 3))
+        self.control("generator-shift", gen, [3]+gen[1:], lambda x: self.homogeneous(e, x, target, 0))
+        self.control("factor-shift", gen, gen[:4]+[7]+gen[5:], lambda x: self.homogeneous(factors, src, x, 3))
+        self.control("chart-cube", a, self.pchange(a, 3, 4, a0), lambda x: self.iszero(self.pmul(self.pmul(x, x), x)))
+        self.control("chart-crossing", d, self.pchange(d, 0, 1, a0), lambda x: self.pmul(a, x) == self.pmul(x, a))
+        self.control("minimal-polynomial", m, self.pchange(m, 0, 1, self.UNIT), lambda x: self.iszero(self.pfield(x, (0, 0, 0, 0))))
+        self.control("single-zero-row", m, self.pchange(m, 13, 13, b0), lambda x: sum(not any(r) for r in x) == 1)
+        self.control("single-zero-column", opp, self.pchange(opp, 0, 0, c0),
+                lambda x: sum(not any(r) for r in zip(*x)) == 1)
+        self.control("section-cycle", e, self.pchange(e, 1, 0, d0), lambda x: self.iszero(self.pmul(opp, x)))
+        self.control("coordinate-retained", e, self.pchange(e, 0, 0, self.minus(self.UNIT)), lambda x: x[0][0] == self.UNIT)
+        self.control("early-line", e, self.pchange(e, 2, 1, a0), lambda x: self.pmul(x, factors) == m)
+        self.control("early-gcd", factors, self.pchange(factors, 1, 4, self.times(d0, d0)), lambda x: self.pmul(e, x) == m)
+        self.control("B-square-subtraction", factors, self.pchange(factors, 1, 7, factors[1][7]),
+                lambda x: self.pmul(e, x) == m)
+        self.control("middle-line", e, self.pchange(e, 5, 4, b0), lambda x: self.pmul(x, factors) == m)
+        self.control("middle-coordinate", factors, self.pchange(factors, 4, 8, self.times(d0, b0)),
+                lambda x: self.pmul(e, x) == m)
+        self.control("undeleted-tail", factors, self.pchange(factors, 9, 13, self.minus(self.UNIT)), lambda x: self.pmul(e, x) == m)
+        self.control("reverse-flag", a, self.pchange(a, 7, 8, a0), lambda x: self.iszero(self.sub(x, range(7, 14), (7, 8))))
+        self.control("loss-away-from-vertex", test, (1, 0, 0, 0), lambda x: self.rank(self.pfield(m, x)) == 7)
+        self.control("primitive-can-vanish", (0, 0, 1, 0), test, lambda x: self.iszero(self.pfield(v, x)))
+        # Converting the reverse four-label condition back to the original coordinates.
+        _, jj = self.positions(word)
+        rev_b = [row[::-1] for row in self.transpose(self.sub(a, jj, jj))[::-1]]
+        require(self.iszero(self.sub(rev_b, [2, 3], range(4))) and
+                self.iszero(self.sub(a, jj[3:], jj[3:5])), "reversed rows and middle columns")
+        entries = [[i, j, sorted(poly.items())] for i, row in enumerate(factors)
+                   for j, poly in enumerate(row) if poly]
+        return [hist, sample, gen, entries]
+
+    def formal_list(self, n, coordinates, singles, groups):
+        """Check universal column reconstruction after the asserted scalar factorizations.
+
+        'singles' are supported on the deleted coordinates alone. A group uses
+        the indicated residual directions in addition. Other columns are retained.
+        Formal indeterminates X_i are encoded by exponents (1,i,i*i,0). For products
+        of at most two, count, sum and sum of squares recover the entire multiset.
+        """
+        counter = 0
+
+        def symbols(count):
+            nonlocal counter
+            counter += count
+            return list(range(counter-count+1, counter+1))
+
+        def term(i):
+            return {(1, i, i*i, 0): 1}
+
+        def pair(i, j):
+            return {(2, i+j, i*i+j*j, 0): 1}
+
+        rules = {j: () for j in singles}
+        for cols, use in groups:
+            for j in cols:
+                require(j not in rules, "overlap of input groups")
+                rules[j] = use
+        dirs = max([0] + [max(use) for cols, use in groups])
+        left = self.pzeros(n, len(coordinates)+dirs+n-len(rules))
+        right = self.pzeros(len(left[0]), n)
+        direct = self.pzeros(n, n)
+        for h, i in enumerate(coordinates):
+            left[i][h] = self.UNIT
+        vectors = [symbols(n) for _ in range(dirs)]
+        for i in range(n):
+            if i not in coordinates:
+                for h, v in enumerate(vectors):
+                    left[i][len(coordinates)+h] = term(v[i])
+        nextcol = len(coordinates)+dirs
+        for j in range(n):
+            if j not in rules:
+                for i, s in enumerate(symbols(n)):
+                    left[i][nextcol] = term(s)
+                    direct[i][j] = term(s)
+                right[nextcol][j] = self.UNIT
+                nextcol += 1
+                continue
+            for h, i in enumerate(coordinates):
+                x = symbols(1)[0]
+                direct[i][j] = term(x)
+                right[h][j] = term(x)
+            for line in rules[j]:
+                k = symbols(1)[0]
+                right[len(coordinates)+line-1][j] = term(k)
+                for i in range(n):
+                    if i not in coordinates:
+                        direct[i][j] = self.pplus(direct[i][j], pair(vectors[line-1][i], k))
+        require(self.pmul(left, right) == direct, "universal column reconstruction")
+        require(nextcol == len(right), "line count")
+        return nextcol
+
+    def formal_checks(self):
+        data = []
+        for n in (12, 14):
+            for z in range(1, n//2 + 1):
+                for c in range(5):
+                    t = c + z + 1
+                    for d in range(min(1, c)+1):
+                        # Relabel the deleted coordinates first.
+                        rows = list(range(z))
+                        pure = [] if d else list(range(t))
+                        groups = [(range(t), (1,))] if d else []
+                        count = self.formal_list(n, rows, pure, groups)
+                        require(count == self.list_cost(n, t, z, d), "prefix reconstruction")
+                        data.append(count)
+        extra = [self.formal_list(14, [0], [], [([0, 1, 2, 3, 4, k], (1,))]) for k in range(5, 14)]
+        paired = self.formal_list(14, [0], [], [(range(5), (1,)), ([5, 6], (2,))])
+        middle = [self.formal_list(14, [0], [], [(range(5), (1,)), ([7, 8], use)])
+                  for use in ((1,), (1, 2))]
+        require(extra == [10]*9 and paired == 10 and middle == [9, 10], "all final list sizes")
+        # For up to m zero rows, every off-diagonal determinant term would
+        # require a strict drop all around a permutation cycle.
+        perm_counts = []
+        for y in range(1, 8):
+            number = 0
+            for perm in itertools.permutations(range(y)):
+                if self.independent:
+                    possible = sum(max(0, i-j) for i, j in enumerate(perm)) == 0
+                else:
+                    possible = all(j == i or i < j for i, j in enumerate(perm))
+                if possible:
+                    require(perm == tuple(range(y)), "only identity in determinant")
+                number += 1
+            perm_counts.append(number)
+        require(perm_counts == [1, 2, 6, 24, 120, 720, 5040], "split determinant range")
+        return [len(data), sum(data), extra, paired, middle, perm_counts]
+
+    def splitting_matrices(self):
+        """Graded examples of the simultaneous splitting for one to seven zero rows."""
+        x, y, z, _ = self.variables()
+
+        def determinant(a):
+            if self.independent:
+                # With the lines ordered by degree, only diagonal products can survive.
+                require(all(not any(row[:i]) for i, row in enumerate(a)), "ordered line degrees")
+                return self.times(*(row[i] for i, row in enumerate(a)))
+            total = {}
+            for perm in itertools.permutations(range(len(a))):
+                if any(not a[i][j] for i, j in enumerate(perm)):
+                    continue
+                inv = sum(t > u for i, t in enumerate(perm) for u in perm[i+1:])
+                term = self.times(*(a[i][j] for i, j in enumerate(perm)))
+                total = self.pplus(total, self.minus(term) if inv % 2 else term)
+            return total
+
+        sizes = []
+        for n in range(1, 8):
+            degrees = [2*i for i in range(n)]
+            identity = self.pzeros(n, n)
+            lifts, sections = self.pzeros(n, n), self.pzeros(n, n)
+            for i in range(n):
+                identity[i][i] = self.UNIT
+                for j in range(i, n):
+                    lifts[i][j] = self.times(*([x]*(j-i)))
+                    if j > i:
+                        sections[i][j] = self.times(y, *([z]*(j-i-1)))
+            error = self.pmul(lifts, sections)
+            matrix = [[self.pplus(a, b) for a, b in zip(r, s)] for r, s in zip(identity, error)]
+            require(self.pfield(matrix, (0, 0, 0, 0)) == self.eye(n), "splitting modulo the vertex")
+            require(self.homogeneous(matrix, degrees, degrees, 0), "graded splitting matrix")
+            require(determinant(matrix) == self.UNIT, "simultaneous splitting determinant")
+            sizes.append([n, sum(bool(f) for row in error for f in row)])
+        self.control("splitting-constant", matrix, self.pchange(matrix, 2, 2, self.UNIT),
+                     lambda a: determinant(a) == self.UNIT)
+        self.control("splitting-homogeneity", matrix, self.pchange(matrix, 1, 1, x),
+                     lambda a: self.homogeneous(a, degrees, degrees, 0))
+        self.control("splitting-vertex", matrix, self.pchange(matrix, 0, 1, self.UNIT),
+                     lambda a: self.pfield(a, (0, 0, 0, 0)) == self.eye(7))
+        return sizes
+
+
+def small_primes_closure(independent):
+    checks = SmallPrimeChecks(independent)
+    alg = FlagColumns if independent else FlagRows
+    data = {}
+    for p in (3, 5):
+        data[str(p)] = {
+            "bit_models": flag_fields(alg, p, checks),
+            "invariant_flags": arrow_profiles(alg, p, checks),
+            "primitive_sections": primitive_sections(p, alg, checks),
+        }
+    data["one_bit"] = [one_bit_cuts(alg, m) for m in (6, 7)]
+    checks.control("one-bit-two-odd", (3, 3), (3, 2),
+                   lambda jt: jt[0]-1 + 7-jt[1] < 7)
+    checks.control("one-bit-four-three", (2, 3), (3, 3), lambda costs: sum(costs) < 4+2)
+    checks.control("rank-m-presentation", (7, 8), (7, 9), lambda pair: pair[1] < pair[0]+2)
+    data.update({"cuts": checks.check_cuts(), "potential": checks.check_fields(),
+                 "polynomial_chart": checks.check_chart(), "lists": checks.formal_checks(),
+                 "splittings": checks.splitting_matrices(), "controls": checks.controls})
+    return data
+
+
 def report(independent):
     parts = {"foundations": foundations(independent),
              "cyclic_directions": cyclic_directions(independent),
-             "short_strings": short_strings(independent)}
+             "short_strings": short_strings(independent),
+             "small_primes_closure": small_primes_closure(independent)}
     inventory = []
     for section, count in (("foundations", 58), ("cyclic_directions", 56),
-                           ("short_strings", 60)):
+                           ("short_strings", 60), ("small_primes_closure", 133)):
         records = parts[section]["controls"]
         require(len(records) == count, "control count in " + section)
         inventory.extend(name for name, _ in records)
-    require(len(set(inventory)) == 174, "duplicate or missing control name")
+    require(len(set(inventory)) == len(inventory), "duplicate or missing control name")
     return canonical(parts)
 
 
