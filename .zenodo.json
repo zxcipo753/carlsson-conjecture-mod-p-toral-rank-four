@@ -1,0 +1,29 @@
+{
+  "title": "The Mod-p Toral Rank Conjecture and Carlsson's Conjecture in Rank Four",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-13",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "Let k be a field of characteristic different from two. If a nonempty space with a continuous action of the four-torus has finite total Borel cohomology over k, its ordinary cohomology over k has dimension at least 16. The bound also holds for the homotopy fiber of any map to the classifying space of the four-torus from a nonempty space of finite total cohomology over k. For a free action of the rank-four elementary abelian p-group on a nonempty finite CW complex, the total mod-p Betti number is at least 16 for every prime p at least 17, without a dimension bound or a restriction on the action on cohomology. For odd primes the same conclusion holds if 3l - 2 < p, where l is the sum of the Loewy lengths of the cohomology groups. A separate transfer criterion applies when the four degree-one classifying classes on the quotient lift modulo p squared and have nonzero product modulo p. The common algebraic estimate gives a sharp rank bound of 16 for minimal nonnegatively graded finite free differential modules over a polynomial ring on four degree-two variables with finite nonzero cohomology and a binary chain map inducing a unital product. Duality over high powers of the variables determines the adjoint on the unit. For finite groups a deformation of the periodic diagonal and a count of paths in the cohomology filtration control the higher terms in the transfer of multiplication.",
+  "keywords": [
+    "toral rank conjecture",
+    "Carlsson's conjecture",
+    "elementary abelian group actions",
+    "equivariant cohomology",
+    "differential modules",
+    "vector bundles"
+  ],
+  "language": "eng"
+}

@@ -1,0 +1,3433 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Mod-p Toral Rank Conjecture and Carlsson's Conjecture in Rank Four},
+  pdfauthor={Qian Peng and Peiwei Wu}}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\HU}{H_U}
+\newcommand{\Cech}{\v{C}ech}
+\newcommand{\CT}{\mathcal C_T}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cD}{\mathcal D}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\soc}{soc}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\End}{End}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\title{The Mod-\(p\) Toral Rank Conjecture and Carlsson's Conjecture in Rank Four}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(k\) have characteristic different from two. If a nonempty space
+with an action of the four-torus has finite-dimensional Borel cohomology
+over \(k\), its ordinary cohomology has total dimension at least \(16\).
+The same bound holds for the homotopy fiber of any map to the classifying
+space of the four-torus from a nonempty space of finite total cohomology.
+For free actions of \((\Z/p)^4\) on nonempty finite CW complexes we prove
+Carlsson's mod-\(p\) inequality for every prime \(p\ge17\), with no
+restriction on dimension or on the action on cohomology.
+The common algebraic result gives a sharp rank bound for minimal free
+differential modules over a polynomial ring on four degree-two variables.
+A binary chain map with a unit on cohomology suffices. Duality over
+high powers of the variables replaces an associativity homotopy.
+For finite groups we compare the two inputs of the cup product on a
+single resolution and bound the higher terms by the lengths and parities
+of paths in a filtration of the cohomology.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:s1}
+
+For a field \(k\) write \(b_k(X)=\sum_j\dim_k H^j(X;k)\), using singular
+cohomology. Two conjectures predict the lower bound \(2^r\) for this
+number from a group action of rank \(r\). Halperin's 1985 toral rank
+conjecture \cite[Problem~1.4]{Hal} concerns rational cohomology and
+almost free torus actions, that is, actions with finite stabilizers.
+His 1987 algebraic formulation \cite[\S8]{Hal87} asks for a bound after
+adjoining exterior primitives to a commutative differential graded
+algebra. Carlsson's conjecture concerns free actions of elementary
+abelian groups and coefficients in the defining characteristic.
+Carlsson's papers of 1983 and 1986 \cite{Carl83,Carl86} treat \(2\)-groups. For the
+odd-prime formulation see Allday and Puppe \cite{AP} and Iyengar and
+Walker \cite[Remark~3.3]{IW}.
+
+In rank four the rational theorem of Peng and Wu \cite{PW} has an
+immediate consequence at every prime for almost free actions on finite
+CW complexes. The universal coefficient theorem gives
+\(b_{\F_p}(X)\ge b_{\Q}(X)\). Two questions remain. Can finiteness of
+Borel cohomology over the given field alone force the bound? Can one
+obtain the same inequality for free actions of the rank-four elementary
+abelian group? The rational comparison gives very little information
+in the second problem. In Section~\ref{sec:s20} we construct a finite
+free complex of rational total dimension two for every finite group.
+Moreover the inclusion \(G=(\Z/p)^4\subset T=(S^1)^4\) leads to the
+fiber \(T\times_G X\), whose Betti number can be \(16b_k(X)\).
+
+\subsection*{A common algebraic estimate}
+
+Throughout Parts I and II let \(k\) be a field with \(\operatorname{char}k\ne2\).
+Set
+\[
+ S=k[t_1,t_2,t_3,t_4],\quad |t_i|=2,\quad
+ \fm=(t_1,t_2,t_3,t_4),\quad dS=0.
+\]
+A differential \(S\)-module is a graded \(S\)-module with a square-zero
+\(S\)-linear differential \(\delta\) of degree one. It is minimal if
+\(\delta F\subset\fm F\). Its fiber means \(F/\fm F\).
+Consider the Koszul module
+\[
+ K=(S\otimes_k\Lambda(e_1,e_2,e_3,e_4),d),\qquad
+ |e_i|=1,\qquad de_i=t_i .
+\]
+
+\begin{mainthm}[Algebraic rank bound]\label{thm:A}
+Let \(F\) be a nonnegatively graded minimal finite free differential
+\(S\)-module with \(0<\dim_k H(F)<\infty\). Suppose there is a
+degree-zero \(S\)-bilinear chain map
+\(m:F\otimes_S F\longrightarrow F\) inducing a product with a
+two-sided unit in \(H^0(F)\). Then
+\[
+                         \rk_S F\ge16 .
+\]
+It also suffices to have a cycle \(u\in F^0\) such that
+\(\tfrac12(m(u,-)+m(-,u))\) is invertible modulo \(\fm\).
+Neither homotopy commutativity nor homotopy associativity of \(m\)
+is assumed. Equality holds for \(F=K\).
+\end{mainthm}
+
+The second unit condition is useful when multiplication comes from a
+comparison of resolutions. We can recognize the diagonal entries of
+the two unit actions on the fiber even when the comparison gives little
+control over their other entries.
+
+\begin{mainthm}[Toral rank in rank four]\label{thm:B}
+Let \(T=(S^1)^4\) act continuously on a nonempty space \(X\). Then
+\[
+              b_k(ET\times_T X)<\infty
+                 \quad\Longrightarrow\quad b_k(X)\ge16 .
+\]
+More generally, if \(E\ne\varnothing\) and \(b_k(E)<\infty\), the
+homotopy fiber of every map \(E\to BT\) has total cohomology dimension
+at least \(16\) over \(k\). These assertions require no finiteness
+hypothesis over \(\Q\).
+
+For every almost free action of \(T\) on a nonempty finite CW complex
+\(X\), one has \(b_{\F_p}(X)\ge16\) for every prime \(p\), including
+\(2\) and the primes dividing stabilizer orders.
+\end{mainthm}
+
+Translation on \(T\) attains the bound. The last assertion follows
+from \cite{PW} and the coefficient comparison above. The direct
+argument for the first two assertions works over \(k\) throughout.
+It includes the mod-\(p\) Borel formulation at every odd prime.
+
+\subsection*{Elementary abelian actions}
+
+Let \(p\) be an odd prime, \(G=(\Z/p)^4\), \(Q=\F_p G\), and \(J\) the
+augmentation ideal. For a graded \(Q\)-module \(H\) of finite total
+dimension define
+\[
+ l(H)=\sum_d \min\{a\ge0:J^a H^d=0\}.
+\]
+A zero group contributes zero. We write \(l=l(H)\) and
+\(N=\dim_{\F_p}H\). For an action we take \(H=H^*(X;\F_p)\) with
+its given \(G\)-action.
+
+\begin{mainthm}[Carlsson's conjecture in a range of primes]\label{thm:C}
+If \(G\) acts freely and continuously on a nonempty finite CW complex
+\(X\), then
+\[
+                 b_{\F_p}(X)\ge16
+      \qquad\text{whenever}\qquad 3l-2<p .
+\]
+The inequality holds unconditionally for every prime \(p\ge17\).
+There is no bound on \(\dim X\) and no assumption on the action
+on cohomology, formality or Poincar\'e duality.
+\end{mainthm}
+
+The product of four odd spheres with the four cyclic groups acting by
+scalar rotations gives equality. Hanke \cite[Theorem~1.3]{Hanke}
+bounds the rank of a freely acting elementary abelian group by the
+number of odd-dimensional sphere factors for products of spheres in
+the stable range \(p>3\dim X\). In Theorem~\ref{thm:C} the restriction
+on \(p\) comes from the size of a hypothetical counterexample to the
+Betti bound. The unrestricted cases \(p=3,5,7,11,13\) remain open here.
+
+\begin{proposition}[A criterion at every odd prime]\label{prop:criterion}
+Let \(s_1,\ldots,s_4\in H^1(X/G;\F_p)\) classify the coordinate covers.
+If all four classes lift to \(H^1(X/G;\Z/p^2)\) and
+\(s_1s_2s_3s_4\ne0\), then \(H^*(X;\F_p)\) contains an exterior
+algebra on four degree-one classes. In particular \(N\ge16\).
+\end{proposition}
+
+\begin{proposition}[Bounds without multiplication]\label{prop:lower}
+For a nonacyclic bounded complex of finite free \(Q\)-modules, take
+\(H\) to be its cohomology. Then
+\[
+            N\ge\max\{6,\min\{12,p+1\}\},\qquad
+            l<p\ \Longrightarrow\ N\ge12.
+\]
+The same estimates hold for the free actions in Theorem~\ref{thm:C}.
+\end{proposition}
+
+We prove Proposition~\ref{prop:criterion} in Section~\ref{sec:s18}
+and Proposition~\ref{prop:lower} in Sections~\ref{sec:s20}
+and~\ref{sec:s22}. The latter section also recovers the
+sum-of-Loewy-lengths bound \(l\ge r+1\) in rank \(r\). In particular
+the test \(3l-2<p\) has no instances in rank four at \(p\le13\).
+
+\subsection*{The passage from a resolution to a differential module}
+
+The bounds of Allday and Puppe \cite{APbounds,AP} and Puppe
+\cite{Puppe} illustrate the importance of the coefficients. In rank
+four the rational torus estimate \(2(r+1)\) of
+\cite[Theorem~1.1(a)]{Puppe} gives ten. Part~(c) of the same theorem
+gives \(r+1=5\) for odd elementary abelian groups. In characteristic
+two VandeBogert \cite[Theorem~A and Corollaries~B--C]{VB} proves
+a codimension bound for differential modules with a projective flag
+and obtains the elementary abelian \(2\)-group inequality in every rank.
+
+A free flag on a differential module need not be a resolution
+\cite{ABI}. For example, filtering \(F\otimes_S K\) by exterior
+degree leads to \(\Tor^S_*(H(F),k)\). Walker's theorem
+\cite{Walker}, applied at \(\fm\) to a nonzero finite-length module
+over the polynomial ring, bounds the total dimension of this page
+below by \(16\). Later differentials can reduce it. In ranks at least
+eight Iyengar and Walker \cite[Corollaries~3.2 and~4.7]{IW} construct
+counterexamples in odd characteristic to algebraic bounds without
+multiplication, both for free complexes over group rings and for
+semifree polynomial differential modules. R\"uping and Stephan
+\cite{RS} use multiplication in the augmentation filtration to
+exclude topological realizations of the relevant complexes.
+
+\begin{example}[A higher differential]\label{ex:higher}
+Consider the example of \cite[Example~1.3]{PW} over \(k\). Let
+\(A=\Lambda(x_0,x_1,x_2,x_3,y)\) on degree-one letters, with
+\(dx_i=0\) and \(dy=x_0x_1\). The triple Massey product
+\(\langle[x_0],[x_0],[x_1]\rangle\) contains \(\pm[x_0y]\).
+Neither boundaries nor the indeterminacy
+\([x_0]H^1(A)+H^1(A)[x_1]\) have a \(y\)-term, so this product
+excludes zero. Adjoin four exterior letters of degree one with
+\(de_{ij}=x_i x_j\) for \(ij=02,03,12,13\). Then
+\[
+ d(x_0e_{12}e_{13}+yx_2e_{13}-yx_3e_{12})=-2yx_1x_2x_3 .
+\]
+In the filtration by the new letters the terms with one such letter
+cancel. The right side survives in
+\(H^4(A)/\sum_{ij}[x_i x_j]H^2(A)\). Indeed the \(y\)-part of a
+degree-two cycle lies in the span of \(yx_0,yx_1\), and none of the
+four forms produces the indicated monomial from these terms.
+Boundaries in \(A\) have no \(y\)-part. This detects a nonzero
+\(d_2\) in every characteristic different from two. For \(p=3\)
+the dimensions of \(E_1,E_2\) and the abutment are \(384,244,224\).
+For \(p=5,7,11\) they are \(384,244,220\)
+(Section~\ref{sec:s22}).
+\end{example}
+
+\subsection*{How the three proofs fit together}
+
+Part I adapts the bundle argument of \cite[\S\S2--7]{PW}. Under a
+rank deficit, the two extreme basis degrees force a plane summand
+in a cycle bundle on punctured affine four-space. Its determinant
+and the trace identity give a perfect product pairing. The main new
+point is how to use the adjoint of even multiplication without
+reassociating products. Reduction by sufficiently high powers of the
+four variables pairs the first and last filtration quotients perfectly.
+This determines the adjoint on the unit. The odd cycle bundle is then
+a symplectic plane on which the self-adjoint average acts by scalars.
+Cyclicity and a complete intersection follow. Only at this stage do
+we obtain the algebra generators that force collapse of the Tor page.
+
+Part II constructs a polynomial differential directly on singular
+cochains. The homotopy Gerstenhaber algebra comparisons of Franz
+\cite{Franz20,Franz21a,Franz21b} provide related models for
+classifying spaces. We give a relative symmetry homotopy by working
+on universal torus simplices. The construction divides only by powers
+of two.
+
+Part III begins with the short filtration of a \(G\)-complex by
+trivial cohomology layers. The first possible higher term for one
+resolution has arity \(p\). With \(l<p\) we can pass to a triangular
+module over \(\Ext_Q(k,k)\) and remove the exterior variables.
+Transporting a product is harder because either input and the output
+can each traverse the filtration. Counting all three paths at once
+suffices for \(p\ge37\). To reach \(17\) we first compare the two
+inputs on a common resolution. A deformation of the cyclic diagonal
+handles one coordinate exactly. We then keep track of the original
+exponents through the extension to several coordinates and count the
+terms in the remaining unary Hom differential. Part IV gives the
+additional bounds and examples, including the obstruction to replacing
+group cochains by their cohomology algebra in general.
+
+\part{The algebraic rank bound in characteristic different from two}
+
+\subsection*{Products and filtrations}
+
+Write \(V[c]^j=V^{j-c}\) for a shift of the underlying graded space,
+and \(L_c=S[c]\). For homogeneous maps we use
+\[
+ \begin{aligned}
+ \partial f&=d_{\rm out}f-(-1)^{|f|}f d_{\rm in},\\
+ (f\otimes g)(u\otimes v)&=(-1)^{|g||u|}fu\otimes gv .
+ \end{aligned}
+\]
+The interchange \(\sigma\) includes the sign \((-1)^{|u||v|}\).
+In Part I tensor products of differential \(S\)-modules are taken over
+\(S\) unless indicated otherwise.
+
+\begin{lemma}\label{lem:average}
+Under either unit hypothesis of Theorem~\ref{thm:A} one may use a
+strictly graded symmetric binary chain map with a unit on cohomology.
+Under the second hypothesis the unit can be made strict.
+\end{lemma}
+
+\begin{proof}
+The average \(\mu=(m+m\sigma)/2\) is a chain map, is strictly graded symmetric
+since \(\sigma^2=1\), and preserves a two-sided unit on cohomology. Under the
+second hypothesis, \(A=\mu(u,-)\) is a degree-zero chain automorphism. Indeed
+its cokernel vanishes by graded Nakayama (a nonzero bounded-below cokernel would
+have a lowest degree), and equal free ranks give injectivity. Replace \(\mu\) by
+\(A^{-1}\mu\). This gives a strictly symmetric map with strict unit \(u\).
+\end{proof}
+
+If the original product admits both homotopies, the averaging step
+also preserves homotopy associativity. Indeed suppose
+\(m\sigma-m=\partial h\) and
+\(m(m\otimes1)-m(1\otimes m)=\partial a\).
+For \(b=h/2\) we have \(\mu-m=\partial b\), and
+\[
+ \begin{aligned}
+ &\mu(\mu\otimes1)-\mu(1\otimes\mu)\\
+ &\quad=\partial\bigl\{a+b(\mu\otimes1)-b(1\otimes\mu)\\
+ &\hspace{42mm}{}+m(b\otimes1)-m(1\otimes b)\bigr\}.
+ \end{aligned}
+\]
+The Hom Leibniz rule gives the formula since the products inside \(b\)
+are cycles. In particular \(1\otimes b\) carries the tensor sign.
+The calculation works for any change of product by \(\partial b\).
+Commutativity on cohomology alone does not supply \(h\), as we shall
+see in Section~\ref{sec:s19}.
+
+The coefficient of a basis vector of degree \(j\) in the differential of one of
+degree \(i\) has degree \(i+1-j\ge2\) if nonzero. Thus the differential strictly
+lowers basis degree. Filtering by basis degree gives a finite filtration with
+free zero-differential subquotients. Tensoring with \(F\) preserves
+quasi-isomorphisms, by applying this filtration to the tensor with an acyclic
+cone. The same argument works with sums of basis degrees for tensor powers, with
+Hom out of these powers, and with exterior degree for Koszul complexes. The
+tensor over \(k\) of the four elementary resolutions \(S_i\otimes\Lambda(e_i)\to
+k\), \(S_i=k[t_i]\), resolves \(k\). Hence
+\[
+ F\otimes K\longrightarrow F/\fm F
+\]
+is a quasi-isomorphism to a zero-differential complex.
+
+More generally let
+\[
+ \begin{gathered}
+ R_n=S/(t_1^n,\ldots,t_4^n),\\
+ K_n=(S\otimes_k\Lambda(e_1,\ldots,e_4),\,de_i=t_i^n),
+ \qquad |e_i|=2n-1 .
+ \end{gathered}
+\]
+For \(n\ge1\) this resolves \(R_n\) by the same one-variable argument.
+Thus \(F\otimes K_n\to F\otimes R_n\) is a quasi-isomorphism.
+With the signed product
+\[
+ (u\otimes a)(v\otimes b)=(-1)^{|a||v|}\mu(u,v)\otimes ab.
+\]
+the tensor differential is a derivation. After the displayed sign
+is removed, the terms from \(\delta u,\delta v,da,db\), in output
+order, have signs
+\[
+           1,\quad(-1)^{|u|},\quad(-1)^{|u|+|v|},\quad
+                       (-1)^{|u|+|v|+|a|}.
+\]
+These agree with the two Leibniz summands after the interchanges.
+Augmentation preserves this product.
+
+\begin{lemma}\label{lem:pages}
+The increasing filtration \(P_q\) by at most \(q\) exterior letters
+in \(F\otimes K_n\) gives a spectral sequence with
+\(E_1=H(F)\otimes_k\Lambda(e_1,\ldots,e_4)\).
+On every page the product is well defined and \(d_r\) is a derivation
+of total degree one lowering the exterior count by \(r\).
+Associativity on \(E_1\), when it holds, passes to all later pages.
+\end{lemma}
+
+\begin{proof}
+Take \(P_q=0\) for \(q<0\) and \(P_q=P_4\) for \(q>4\).
+Then \(P_qP_b\subset P_{q+b}\), and the differential on the
+associated graded is \(\delta\). With total degrees understood, put
+\[
+ \begin{gathered}
+ Z_q^0=P_q,\qquad Z_q^r=P_q\cap d^{-1}P_{q-r},\\
+ E_q^r=Z_q^r/(Z_{q-1}^{r-1}+dZ_{q+r-1}^{r-1})\qquad(r\ge1).
+ \end{gathered}
+\]
+For \(v\in Z_b^r\), multiplication by \(v\) sends the first denominator
+summand into \(Z_{q+b-1}^{r-1}\). For \(c\in Z_{q+r-1}^{r-1}\) write
+\[
+              (dc)v=d(cv)-(-1)^{|c|}c\,dv .
+\]
+The first term belongs to the second denominator summand. The other
+belongs to the first, since \(c\,dv\in P_{q+b-1}\) and
+\(dc\,dv\in P_{q+b-r}\). The same calculation works in the other slot.
+Taking the class of a product is therefore well defined and the
+differential of representatives gives the page Leibniz rule.
+Taking cycles modulo boundaries gives the next page, so any associative
+identity there follows from the preceding page. For \(r>4\) this
+description gives the associated graded of cohomology. The construction
+of the page products uses only two inputs.
+\end{proof}
+
+\section{Bundles on punctured affine four-space}\label{sec:s2}
+
+The cycle modules of \(F\) may fail to be free at the origin.
+Their restrictions away from that point are bundles, and the
+intermediate cohomology of those bundles will measure the failure of
+exactness at the origin. We give the needed duality and splitting
+arguments over an arbitrary field.
+
+Put \(U=\Spec S\setminus\{\fm\}\). We use the \Cech{} complex for the four
+standard principal opens, with alternating incidence signs, retaining internal
+degrees. Denote its cohomology by \(\HU^j\) and its sections by \(\Gamma\).
+Split bundles are sums of the graded lines \(L_c\) restricted to \(U\).
+Determinants here are ordinary exterior powers, even on a bundle of odd internal
+parity.
+
+\subsection*{Lines and sections}
+
+For a Laurent exponent vector \(a\), its monomial occurs exactly on the nonempty
+index sets containing \(B=\{i:a_i<0\}\). For \(\varnothing\ne B\ne[4]\), delete
+a fixed index outside \(B\) when present with sign \((-1)^{\#\{\text{smaller
+indices present}\}}\), and give zero otherwise. In the anticommutator with the
+coboundary the other insertions cancel and the fixed insertion gives the
+identity. Empty support gives a simplex, and full support gives a single last
+term. Thus
+\[
+ \begin{gathered}
+ \Gamma L_c=S[c],\qquad \HU^1(L_c)=\HU^2(L_c)=0,\\
+ \HU^3(L_c)=\bigoplus_{a_i<0\ \forall i} k\,t^a[c].
+ \end{gathered}
+\]
+The coefficient of \(t_1^{-1}\cdots t_4^{-1}\) on the unshifted line is the
+residue in degree \(-8\). For the augmented complex starting with \(S\) in
+column zero only column four has cohomology.
+
+Localizing at a variable inserts a member covering the entire localized space.
+Insertion of that member contracts the augmented complex. Hence sections recover
+the bundle on localization, and higher groups localize to zero. Sections of
+kernels of maps of split bundles are finite by left exactness and Noetherianity.
+Finiteness passes to summands and extensions by lines, using the image in the
+free section module of the quotient.
+
+For a finite graded module \(V\), its dual restricted to \(U\) has sections
+\(\Hom_S(V,S)\), by a finite presentation and the line computation. Accordingly
+the dual of a bundle with finite sections has this description with \(V=\Gamma
+E\). Applying the observation twice to the top exterior power of its sections
+covers determinants, since double dualization is an isomorphism locally there.
+
+\begin{lemma}\label{lem:line}
+Any graded line on \(U\) with finite section module is a shift \(L_c\).
+\end{lemma}
+\begin{proof}
+In a rational basis given by a nonzero homogeneous section its sections form a
+fractional ideal. This ideal is the intersection of its height-one
+localizations. Indeed on any principal trivializing open a rational coefficient
+with no height-one pole is regular by unique factorization in the localized
+polynomial ring. All height-one points lie in \(U\). The order of the fractional
+ideal at a prime element is the minimum of the orders of a finite set of nonzero
+generators, zero except at finitely many primes. The product of those prime
+elements to the indicated integral powers generates the intersection by unique
+factorization. Its module is free of rank one without grading. Lift a
+homogeneous basis modulo \(\fm\) to generate by graded Nakayama.
+Torsion-freeness makes this a graded basis.
+\end{proof}
+
+\subsection*{Resolution length and local splitting}
+
+Every finite graded module has a graded free resolution of length at most four.
+Repeatedly lift a basis modulo \(\fm\) of each syzygy. The resulting free
+resolution has zero differential after reduction, and computes Tor with \(k\).
+Resolving \(k\) instead by the four-variable Koszul resolution (exterior symbols
+of homological degree one and internal degree two) gives zero above four. The
+computations agree by taking homology in the two orders of the first-quadrant
+tensor double complex. The assertion follows by graded Nakayama.
+
+In particular, in a periodic complex of finite free modules exact on \(U\), the
+kernels are locally projective there. Four dimension shifts identify their
+\(\Ext^1\) at each such point with \(\Ext^5\) of another localized kernel, zero
+by the resolution just proved. Thus the sequences split locally and stay exact
+on fibers.
+
+\begin{lemma}[Duality and Horrocks splitting]\label{lem:split}
+For the bundles with finite sections under consideration, evaluation and the
+\Cech{} cup product give perfect pairings
+\begin{equation}\label{eq:duality}
+ \HU^j(E)_v\times \HU^{3-j}(E^*)_{-8-v}\longrightarrow k.
+\end{equation}
+They are natural for homogeneous maps with the corresponding shifts.
+If \(\HU^1(E)=\HU^2(E)=0\), then \(E\) is split.
+\end{lemma}
+
+\begin{proof}
+For an unshifted line the partner of \(t^a\), \(a\ge0\), is exactly
+\(t^{-\mathbf1-a}\). Restrict a finite free resolution of \(\Gamma E\) to \(U\).
+Its successive quotients are bundles, starting at \(E\), by local splitting. For
+\(0\to W\to P\to E\to0\) in this resolution compare the exact sequence in
+cohomology with the dual of that of \(0\to E^*\to P^*\to W^*\to0\). Cochains
+lift on the affine intersections, where locally free quotients are projective,
+and the homogeneous component of the required degree suffices.
+
+For lifts \(a,b\) of cocycles of degrees \(j,2-j\) in \(E,W^*\), the evaluated
+coboundary of \(a\smile b\) has zero residue. Expanding it gives the two
+connecting maps as transposes up to \((-1)^{j+1}\). The cup product uses the
+first and last index strings sharing their endpoint, so the coboundary formula
+follows by separating the omitted indices at that endpoint. The other maps are
+transposes by evaluation. Exactness, or the five lemma after adjusting the
+connecting signs, proves \eqref{eq:duality} for \(E\) from \(W,P\), including
+finiteness per degree. Induction starts with split bundles. This proves
+naturality also for homogeneous maps into shifts.
+
+For the splitting assertion, in that first sequence \(\Gamma P\to\Gamma E\) is
+onto by construction, so \(\HU^1(W)=\HU^2(W)=0\) and \(\Gamma W\) is the next
+syzygy. By induction on resolution length \(W\) splits. Then \(\HU^1(E^*\otimes
+W)=0\) by \eqref{eq:duality}. Differences of local degree-zero splittings give a
+cocycle in this group. Subtracting a coboundary glues the splittings. Thus
+\(\Gamma E\) is graded projective. A free cover lifting a basis modulo \(\fm\)
+splits and its kernel vanishes by reduction and graded Nakayama. This proves the
+form of the Horrocks criterion \cite{Horrocks} used here.
+\end{proof}
+
+\section{The two cycle bundles and the trace identity}\label{sec:s3}
+
+Use subscripts 0 and 1 for the even and odd parts, retaining all integer
+degrees. Put \(Z_i=\ker(\delta|_{F_i})\), \(H_0=M\), \(H_1=N\) for the
+respective cohomologies. The unit gives \(M\ne0\). In Part I only, \(N\) denotes
+the odd module. We return to the numerical meaning of \(N\) in Part III. A power
+of \(\fm\) kills cohomology by degree. On \(U\) we have
+\[
+ 0\longrightarrow Z_i\longrightarrow F_i\xrightarrow{\delta}Z_{1-i}[-1]\longrightarrow0 .
+\]
+In particular \(\rk F_0=\rk F_1=m=a+b\) with \(a,b\) the ranks of \(Z_0,Z_1\).
+The cokernel on sections is \(H_{1-i}[-1]\) since sections recover the
+polynomial kernels. The two intermediate vanishings for lines now give
+\begin{equation}\label{eq:cycles}
+ \HU^1(Z_i)_j=H_{1-i}^{j+1},\qquad \HU^2(Z_i)_j=H_i^{j+2}.
+\end{equation}
+Both identifications commute with even chain maps of any even degree by the
+connecting maps. Since \(M\) contains the nonzero unit, neither kernel splits.
+
+We argue by contradiction through Section~\ref{sec:s5}. Assume
+\(\rk_S F<16\), so \(m\le7\). Let \(D\) be the largest basis
+degree of \(F\).
+
+\begin{lemma}\label{lem:extreme}
+If \(i\equiv D\pmod2\), then \(L_0\) splits off \(Z_0\) and
+\(L_{D+1}\) splits off \(Z_{1-i}\). When \(i=1\) the two splittings
+can be made simultaneously.
+\end{lemma}
+\begin{proof}
+The degree-zero unit representative splits off \(L_0\) from \(Z_0\) by
+coefficient projection. All degree-zero elements are cycles and none is a
+nonzero boundary. For a top basis element \(w\) of degree \(D\) and parity
+\(i\), its coefficient projection on \(F_i\) kills boundaries by strict
+lowering. Hence it kills \(Z_i\) on \(U\), and factors through the quotient to
+give \(p:Z_{1-i}\to L_{D+1}\), split by the section \(s\) with value \(\delta
+w\). If both lines occur in \(Z_0\), write \(j_0,p_0\) for the first splitting.
+Then \(p j_0=0\) since \(D+1>0\), and \(s-j_0p_0s\) gives the second compatible
+splitting.
+\end{proof}
+
+Remove these lines and then split off lines until neither remainder admits one.
+The two remaining ranks are each at least two by nonsplitting and the line
+lemma, with sum at most five. Thus one kernel is \(T\oplus R\), with \(T\) of
+rank two and \(R\) split. Its ordinary determinant is \(L_c\) for even \(c\),
+since every local degree in that kernel has the same parity. Wedge identifies
+\(T\simeq T^*[c]\). Consequently \(\HU^1(T)_v\) pairs perfectly with
+\(\HU^2(T)_{c-8-v}\). The complement contributes to neither group. Combining
+\eqref{eq:duality} and \eqref{eq:cycles} gives a perfect, \(S\)-balanced pairing
+\[
+ P:M^j\times N^{\ell-j}\to k,\qquad \ell=c-5 .
+\]
+Indeed the degrees add to \((v+1)+(c-8-v+2)\), and multiplication by a
+polynomial moves across the wedge before residue. If needed reorder the
+arguments to place the even one first. The pairing is extended by zero in other
+degrees. Nonnegativity and the unit show that the odd number \(\ell\) is the
+largest cohomology degree.
+
+\begin{proposition}\label{prop:product}
+There is a functional \(\lambda:H(F)\to k\) supported in degree
+\(\ell\) such that \((u,v)\mapsto\lambda(uv)\) is perfect.
+\end{proposition}
+
+\begin{proof}
+For homogeneous \(x\in M\), take an even representing cycle \(z\) and
+\(L_x=\mu(z,-)\). This even chain map acts by \(x\) on both cohomologies.
+Compress it to \(T\) by inclusion and projection. Since the split complement
+contributes neither intermediate group, its induced actions are still
+multiplication by \(x\). Its trace \(p_x\) is a global homogeneous polynomial of
+degree \(|x|\).
+
+For a two-by-two matrix \(B\), expansion of the coefficient of \(s\) in
+\(\det(1+sB)\) yields
+\[
+ Bv\wedge w+v\wedge Bw=(\tr B)v\wedge w .
+\]
+Apply this on each intersection in the cup product to obtain
+\[
+ P(xm',n)+P(m',xn)=P(p_xm',n).
+\]
+Set \(\lambda(n)=P(1,n)\) on \(N\) and \(\lambda|_M=0\).
+Define \(J_0:M\to M\) by
+\[
+                      P(J_0x,n)=\lambda(xn) .
+\]
+The trace identity with \(m'=1\) gives \(J_0x=p_x1-x\). On the
+other hand, balancing and the unit give
+\[
+ P(J_0(s1),n)=P(1,sn)=P(s1,n)\qquad(s\in S).
+\]
+Thus \(J_0\) is the identity on \(S1\) and induces minus the identity
+on \(M/S1\). In particular it is invertible. The product pairing is
+therefore perfect on \(M\times N\), and symmetry gives the result
+on \(N\times M\). Only opposite parities pair.
+\end{proof}
+
+\section{Two fiber pairings and the adjoint on the unit}\label{sec:s4}
+
+\subsection*{The ordinary fiber}
+
+Take \(n=1\) in Lemma~\ref{lem:pages}. On \(E_1=H(F)\otimes_k\Lambda(e_i)\)
+apply \(\lambda\) to the coefficient of \(e_1e_2e_3e_4\). The product pairing is
+perfect by exterior duality, of total degree \(\ell+4\) and complementary
+filtrations summing to four. No differential enters filtration four, and the top
+corner has no outgoing differential since total degree increases. Thus the
+functional kills boundaries. On each page its pairing satisfies
+\[
+ (d_r u,v)+(-1)^{|u|}(u,d_r v)=0
+\]
+by the derivation rule. Boundaries annihilate cycles. By rank-nullity the
+dimension of boundaries is the codimension of cycles, so the annihilator of
+cycles equals the boundaries. This proves perfection on the next page, including
+the complementary bidegrees. The top corner survives and is the entire
+associated graded in top degree.
+
+For a nonzero homogeneous abutment class take its least filtration and lift a
+complementary partner from the final page. Their product evaluates nontrivially
+because its filtration-four image does. Hence the fiber pairing on \(F/\fm F\)
+is perfect and
+\[
+ D=\ell+4\quad\text{is odd}.
+\]
+Both extreme lines now lie in \(Z_0\). Its nonsplit remainder has rank at least
+two, hence \(a\ge4\).
+
+\subsection*{An alternating form on the odd cycles}
+
+Lift the fiber functional to \(\tau:F\to L_D\) by its values on degree-\(D\)
+basis vectors and zero on all others. Strict lowering gives \(\tau\delta=0\).
+The form
+\begin{equation}\label{eq:form}
+ \begin{gathered}
+ \langle u,v\rangle=\tau\mu(u,v),\\
+ \langle\delta u,v\rangle+(-1)^{|u|}\langle u,\delta v\rangle=0
+ \end{gathered}
+\end{equation}
+is graded symmetric and perfect over \(S\). Its map to \(\Hom_S(F,L_D)\) is an
+isomorphism modulo \(\fm\), and graded Nakayama and equal ranks apply. It pairs
+opposite parities.
+
+On \(U\) set
+\[
+ \omega(\delta u,\delta v)=\langle u,\delta v\rangle,\qquad u,v\in F_0 ,
+\]
+reading the value in \(L_D[1]\). Local lifts exist and \eqref{eq:form} makes the
+expression independent of the first lift. The second lift enters only through
+its differential. By \eqref{eq:form} and symmetry interchanging the lifts
+negates the result. Since two is invertible this is alternating.
+
+On each fiber the radical in \(F_0\) consists exactly of those \(u\) with
+\(\langle\delta u,v\rangle=0\) for all even \(v\), hence is \(Z_0\). Local
+splitting ensures the fiber quotient is the asserted odd image. Thus \(Z_1\) is
+symplectic with line-valued form. Its rank is even (an odd-size skew matrix has
+zero determinant), at least two and at most \(7-4=3\). Therefore \(b=2\).
+
+Let \(L_x^\dagger\) be the adjoint for \eqref{eq:form}, of the same even degree.
+Moving the differential across both sides of \(\langle L_xu,v\rangle=\langle
+u,L_x^\dagger v\rangle\) gives \(\delta L_x^\dagger=L_x^\dagger\delta\).
+Symmetry gives \((L_x^\dagger)^\dagger=L_x\).
+
+If both homotopies of Section~\ref{sec:s1} are available, one can
+go further. For the averaged product of Section~\ref{sec:s1}, the maps
+\(\tau\mu(\mu(z,u),v)\) and \(\tau\mu(u,\mu(z,v))\) are homotopic by symmetry in
+\(z,u\) and associativity up to homotopy with the even cycle inserted. Write a
+homotopy as \(G(u,v)=\langle Hu,v\rangle\), using perfection. Its degree
+\(|x|-1\) is odd, so the difference equals
+\[
+ G(\delta u,v)+(-1)^{|u|}G(u,\delta v)
+ =\langle(H\delta+\delta H)u,v\rangle .
+\]
+Thus \(L_x-L_x^\dagger=\delta H+H\delta\).
+For our purpose it suffices to compute the effect of the adjoint on
+one class. We do this by using a second fiber with a much larger gap
+between filtration degrees.
+
+\begin{lemma}[The adjoint on the unit]\label{lem:unit}
+For every homogeneous \(x\in M\) we have
+\begin{equation}\label{eq:unit}
+ H(L_x^\dagger)(1)=x.
+\end{equation}
+The identity holds under the binary product hypothesis alone.
+\end{lemma}
+
+\begin{proof}
+Choose \(n\) with \(2n-1>\ell\) and use \(K_n\). A page differential decreasing
+exterior count by \(r\ge1\) increases the coefficient degree by
+\(1+r(2n-1)>\ell\). The spectral sequence of \(F\otimes K_n\) therefore
+collapses on the first page.
+
+Write \(W=H(F\otimes R_n)\), with filtration transported by augmentation.
+Filtration zero is canonically \(H(F)\), and the fourth quotient is
+\(H(F)e_1e_2e_3e_4\). The product of a class of filtration zero and one in the
+fourth quotient is the original binary product with the exterior factor
+appended. All the indicated chain maps on \(F\) act on both pieces by their
+original cohomology actions, by naturality. In particular these statements do
+not require any choice of compatible splitting.
+
+Compose the reduction of \eqref{eq:form} with the functional extracting the
+coefficient of \(t_1^{n-1}\cdots t_4^{n-1}\) in the value line. This is perfect
+over \(k\) on cochains because complementary monomials pair in \(R_n\) and
+\eqref{eq:form} remains an isomorphism after base change. It descends to a
+perfect pairing on \(W\) by \eqref{eq:form} and the same annihilator argument.
+Its degree is
+\[
+ D+8(n-1)=\ell+4(2n-1).
+\]
+It evaluates products against a functional on this top degree, since the lifted
+\(\tau\) kills differentials. The whole top degree belongs to the fourth
+quotient, hence this functional is given there by some \(\varphi:H^\ell(F)\to
+k\), extended by zero in other degrees.
+
+Pairing a bottom class \(a'\) with a lift of a fourth-quotient class
+\(b'e_1e_2e_3e_4\) gives exactly \(\varphi(a'b')\). Lower filtration in the
+second slot gives zero, since it cannot reach the top degree after
+multiplication by a bottom class. Perfection on \(W\) now gives injectivity from
+the bottom to the dual of the fourth quotient, hence bijectivity by equal
+dimensions.
+
+For every \(b'\) the adjoint identity on \(W\), with bottom unit and a
+fourth-quotient lift, yields
+\[
+ \varphi\big((H(L_x^\dagger)1)b'\big)=\varphi(1\,(xb'))=\varphi(xb').
+\]
+The first equality moves the adjoint across by symmetry. The second uses the
+unit. Perfection proves \eqref{eq:unit}.
+\end{proof}
+
+\begin{corollary}\label{cor:cyclic}
+The even cohomology is \(M=S1\simeq S/I\) for a homogeneous
+proper ideal \(I\) of finite colength.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:unit} the chain map
+\[
+            B_x=\tfrac12(L_x+L_x^\dagger)
+     \qquad\text{satisfies}\qquad H(B_x)(1)=x .
+\]
+It is self-adjoint on \(F\), hence also on the symplectic plane
+\(Z_1\), since
+\(\langle B_xu,\delta v\rangle=\langle u,\delta B_xv\rangle\).
+In a local basis the form is a unit multiple of \(J_2\) below. Writing
+\[
+ J_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}a'&b'\\c'&d'\end{pmatrix},
+ \qquad B^{\mathsf t}J_2=J_2B,
+\]
+we obtain \(2b'=2c'=0\) and \(a'=d'\). The scalar glues as
+\(q_x=\tr(B_x|_{Z_1})/2\in S^{|x|}\).
+By \eqref{eq:cycles} the action on \(\HU^1(Z_1)=M[-1]\) is scalar multiplication
+by \(q_x\). Applying it to the unit gives \(x=q_x1\).
+Finite dimension and the nonzero unit give the assertions about \(I\).
+Bilinearity and the unit make the product on \(M\) the usual quotient
+product.
+\end{proof}
+
+\section{Four equations and collapse of the exterior filtration}\label{sec:s5}
+
+The determinant now makes the first intermediate groups of both the
+odd kernel and its dual cyclic. We kill the two groups successively by
+extensions. This gives the number of equations defining \(M\).
+
+\begin{lemma}\label{lem:ci}
+The ideal \(I\) is generated by a homogeneous regular sequence
+\(f_1,\ldots,f_4\) of positive even degrees.
+\end{lemma}
+
+\begin{proof}
+Set \(T=Z_1\). The determinant identification \(T^*\simeq T[-c']\), where \(\det
+T=L_{c'}\), shows that both \(\HU^1(T)\) and \(\HU^1(T^*)\) are cyclic with
+annihilator \(I\). For a generator of the first in degree \(h=-1\) use its
+\Cech{} cocycle as the upper-right transition blocks on local sums \(T\oplus
+L_h\). Addition of the blocks on triple intersections is the cocycle condition.
+With sign chosen to give the stated generator as the image of the line generator
+under the connecting map, this yields
+\[
+ 0\to T\to P\to L_h\to0,\quad
+ \HU^1(P)=0,\quad\im(\Gamma P\to S[h])=I[h].
+\]
+The dual sequence gives \(\HU^1(P^*)\simeq \HU^1(T^*)\) by line vanishing, and
+\eqref{eq:duality} gives \(\HU^2(P^*)=0\).
+
+Using a generator of the former group in degree \(h'\) in the same construction gives
+\[
+             0\to P^*\to W'\to L_{h'}\to0 .
+\]
+Both intermediate groups of \(W'\) vanish by the long exact sequence. Hence
+\(W'\) splits and has rank four. The dual surjection onto \(P\) is onto on
+sections by \(\HU^1(L_{-h'})=0\). Its composite to \(S[h]\) supplies four
+homogeneous generators \(f_i\) of \(I\), allowing zero
+provisionally.
+
+On the homological Koszul complex of these four entries, wedging the
+corresponding symbol is a homotopy for each \(f_i\). Its homology thus vanishes
+upon inverting any variable. Apply the augmented \Cech{} complex
+\[
+ S\longrightarrow\bigoplus_i S_{t_i}
+ \longrightarrow\bigoplus_{i<j}S_{t_it_j}
+ \longrightarrow\bigoplus_{i<j<h}S_{t_it_jt_h}
+ \longrightarrow S_{t_1t_2t_3t_4}
+\]
+to the Koszul complex, using total degree \(p'-q\) for column \(p'\) and
+exterior count \(q\), with differential \(d_{\rm C}+(-1)^{p'}d_{\rm Kos}\).
+Koszul homology first leaves only column zero, with total degrees \(-q\).
+\Cech{} cohomology first leaves only column four, of total degrees at least
+zero. These finite filtrations imply vanishing of all positive Koszul homology.
+
+No entry can be zero, since a zero exterior factor would give a copy of \(S/I\)
+in homology one. The entries are of positive even degree by properness. In the
+sequence adjoining the last entry, its multiplication is onto on all positive
+homology of the shorter Koszul complex. These groups vanish by graded Nakayama.
+It also acts injectively on degree-zero homology by the same exact sequence.
+Iteration proves regularity.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:A}]
+Minimality of this resolution gives \(\dim\Tor^S_4(M,k)=1\). Resolving the field
+instead identifies the top group up to shift with \(\soc M=0:_M\fm\). The
+perfect pairing \(\lambda(m'n)\) is \(S\)-balanced, so
+\(\lambda(m'fn)=\lambda((fm')n)=0\) for \(f\in I\). Hence \(IN=0\) and the
+annihilator of \(\fm N\) in \(M\) is exactly \(\soc M\). Thus \(N/\fm N\) has
+dimension one. A homogeneous lift \(y\) generates \(N\) and gives \(M[|y|]\simeq
+N\) by dimension. The odd class \(y\) squares to zero by graded symmetry and
+invertibility of two. Since the product is \(S\)-bilinear and has a unit, this
+determines \emph{every} pairwise product, giving
+\[
+                    H(F)=(S/I)\otimes_k\Lambda(y) .
+\]
+In particular this product is now known to be associative.
+
+Return to \(K=K_1\). On \(E_1\) the differential is the Koszul differential with
+\(d_1(a\otimes e_i)=(-1)^{|a|}t_i a\). Thus as a differential bigraded algebra
+it is \((M\otimes K)\otimes_k\Lambda(y)\), with count zero for \(y\) and one for
+each \(e_i\). The interchange moving \(y\) past exterior symbols has the tensor
+sign.
+
+To identify the Tor \emph{product}, let \(K(f)\) be the commutative Koszul
+resolution with \(dw_i=f_i\). Use the two algebra augmentations
+\[
+ M\otimes K\ \longleftarrow\ K(f)\otimes K\ \longrightarrow\ K(f)\otimes k .
+\]
+Give both kinds of Koszul symbols count one, internal degree the degree of their
+differential, and total degree internal minus count. Both arrows are
+quasi-isomorphisms by the finite free filtrations, preserving internal degree
+and count. On the right the differential vanishes. Thus
+\[
+ \begin{gathered}
+ E_2=\Lambda_k(w_1,w_2,w_3,w_4)\otimes_k\Lambda_k(y),\\
+ (q,|\cdot|)(w_i)=(1,|f_i|-1),\qquad(q,|\cdot|)(y)=(0,|y|).
+ \end{gathered}
+\]
+For \(r\ge2\), \(d_r\) lowers count by \(r\), so kills these generators. The
+derivation rule of Lemma~\ref{lem:pages} kills every product, inductively on
+every page. There are no dimension extensions to compute. This forces
+\[
+ \rk F=\dim H(F\otimes K)=\dim E_\infty=32,
+\]
+contradicting \(2m\le14\). The Koszul module \(K\) itself has rank
+\(16\) and cohomology \(k\), giving equality.
+\end{proof}
+
+The comparison by two algebra augmentations determines the product
+on the Tor page without requiring a map from a strictly commutative
+model to \(F\).
+
+\part{A polynomial cochain model for torus actions and homotopy fibers}
+
+\section{Singular cochains and a principal bundle comparison}\label{sec:s6}
+
+We seek an \(S\)-free model with two simultaneous properties. Reduction
+at the origin should recover the cochains of the fiber, and the cup
+product should satisfy the Leibniz identity over \(S\). Primitive
+chains in the torus give both properties.
+
+\subsection*{Normalization and shuffles}
+
+We use normalized singular chains \(C_*(Y;k)\) in homological grading, with
+alternating faces, and cochains \(C^j=\Hom_k(C_j,k)\) with \(df(c)=f(\partial
+c)\). Tensor functionals on chains are evaluated without an extra sign in this
+convention.
+
+A degenerate simplex is set to zero. Equivalently, chains can be taken in the
+Moore summand \(\bigcap_{i>0}\ker d_i\) of unnormalized chains. Successively
+applying \(1-s_{i-1}d_i\) for \(i=n,n-1,\ldots,1\) kills the corresponding faces
+while preserving already killed ones. The operator kills degeneracies (move
+\(s_j\) past the factors for \(i>j+1\), then use \(d_{j+1}s_j=1\)) and is the
+identity modulo degeneracies. Both summands are subcomplexes.
+
+The degeneracy subcomplex is acyclic. In its filtration by images of \(s_i\) for
+\(i\le j\), a contraction of the \(j\)-th quotient is \((-1)^j s_j\) on the
+degenerate elements. Indeed the two middle faces of an inserted degeneracy
+cancel, the earlier terms modulo lower degeneracies vanish on \(s_j x\) except
+the term from \(s_jd_j s_j x\) in the anticommutator, and the later terms
+cancel. This proves the normalization assertion.
+
+The shuffle \(a\times b\) is the sum over lattice paths from \((0,0)\) to
+\((i,j)\) for simplices in dimensions \(i,j\). The two coordinate lists give the
+two simplicial operators by pullback, with sign \((-1)^{\#\{\text{vertical steps
+preceding horizontal steps}\}}\). The Alexander--Whitney diagonal is
+\[
+ \Delta x=\sum_{h=0}^n x[0,\ldots,h]\otimes x[h,\ldots,n].
+\]
+Both descend to normalization because a repeated coordinate of a degenerate
+input gives a repeated pair in a shuffle, or a repetition in one of the two
+faces of each cut.
+
+In the boundary of the shuffle, deletions at turns cancel in pairs by exchanging
+adjacent steps. Deletions within a run and at endpoints are precisely shuffles
+with one face deleted, with extra sign \((-1)^i\) for faces of the second input
+(move the deleted step past the other factor). The diagonal is a chain map by
+the face formula, the two terms deleting an endpoint at adjacent cuts
+cancelling. Two cuts give coassociativity. Three-letter paths prove strict
+shuffle associativity, and interchange replaces the inversion number by \(ij\)
+minus that number.
+
+Cutting a shuffle gives two independent shuffles, and the cross inversions are
+the number of vertical steps in the prefix times the number of horizontal steps
+in the suffix. Equivalently for a cut at \((h,l)\) their number is \(l(i-h)\).
+This proves compatibility of diagonal and shuffle with the middle interchange
+sign.
+
+\subsection*{Four contractions}
+
+For each circle choose the based loop \(\gamma_i(t)=\exp(2\pi\mathrm i t)\) in
+that coordinate, and put
+\[
+                 c_i=(\gamma_i-\operatorname{inv}_*\gamma_i)/2 ,
+\]
+where \(\operatorname{inv}\) inverts this circle. It represents the positive
+generator, has boundary zero and satisfies \(\Delta c_i=1\otimes
+c_i+c_i\otimes1\), with \(1\) the identity vertex. For a \(T\)-space \(Y\) write
+\(a_i x=\operatorname{act}_*(c_i\times x)\). The preceding identities, the group
+law and commutativity of the torus give
+\begin{equation}\label{eq:contractions}
+ \begin{gathered}
+ \partial a_i+a_i\partial=0,\qquad a_i a_j+a_j a_i=0,\qquad a_i^2=0,\\
+                \Delta a_i=(a_i\otimes1+1\otimes a_i)\Delta .
+ \end{gathered}
+\end{equation}
+The last tensor uses the graded sign on chains. Indeed cutting the single
+horizontal step puts it in exactly one of the two pieces, and the other torus
+piece is the identity vertex. Put \(I_i f=f a_i\) and
+\[
+ \CT(Y)=\left(S\otimes_k C^*(Y;k),\ D=d+\sum_i t_i I_i\right).
+\]
+Then \(D^2=0\). The product extended from the cup product dual to \(\Delta\) is
+strictly associative and \(S\)-bilinear, and \eqref{eq:contractions} makes
+\(I_i\) a derivation of degree \(-1\), so \(D\) obeys the Leibniz identity. The
+constant cochain is a unit.
+
+\begin{proposition}\label{prop:bundle}
+For a locally trivial principal \(T\)-bundle \(q:Y\to B\), pullback defines a
+quasi-isomorphism of differential algebras over \(k\)
+\begin{equation}\label{eq:bundle}
+ C^*(B;k)\longrightarrow\CT(Y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First, \(q_*a_i=0\) since the torus step projects to a degeneracy. We supply a
+local-to-global proof to avoid assumptions about convergence for a non-finite
+base.
+
+On a trivial bundle, the ordinary cohomology of \(T\times V\) is
+\(\Lambda(z_i)\otimes H^*(V)\) with \(I_i\) contracting the dual circle
+generators. One elementary verification is to cover a circle by two arcs with
+intersection two arcs. Mayer--Vietoris and interval contraction give in degree
+\(j\) a split copy of \(H^j(V)\) by projection and a copy of \(H^{j-1}(V)\) from
+the cokernel of the difference map onto the two components. The latter is the
+circle class times the pullback, since multiplication by a pulled-back cocycle
+commutes with the connecting map on lifting cochains. Evaluation on the
+fundamental loop gives \(I_i z_j=\delta_{ij}\), and \(I_i\) kills base
+pullbacks. Iteration and the derivation rule give the claim (the circle
+generator squares to zero by dimension).
+
+Filtering by powers of the variables, ordinary cohomology comes first and the
+next differential is \(\sum_i t_i I_i\). This is the Koszul resolution tensored
+with \(H^*(V)\), leaving just the pullback in polynomial degree zero. Each total
+degree has a finite filtration, so \eqref{eq:bundle} follows locally.
+
+For a trivializing cover, use the double complexes of products of cochains over
+all ordered finite intersections (strictly increasing indices), first on \(B\),
+then on the inverse images in \(Y\) with the polynomial differential. For fixed
+cochain and polynomial degrees the augmented horizontal complex with
+\emph{small} cochains at its start is exact. Here small chains are generated by
+simplices in some member. For each nondegenerate small simplex the row is the
+augmented cochain complex of the simplex on all members containing it,
+contracted by inserting one chosen member. Products of these contractions
+suffice even for infinite covers.
+
+Restricting to small cochains is a quasi-isomorphism. Recall the elementary
+subdivision argument on unnormalized chains. Barycentric subdivision is a chain
+map by cancellation on internal faces and is homotopic to the identity by a
+homotopy carried in each simplex. Recursively cone the cycle given by the
+difference of the two maps on the identity simplex minus the homotopy already
+assigned on its boundary to its barycenter, then push forward. Both operations
+preserve small chains. Each finite chain becomes small after enough iterations,
+by compactness of the standard simplices and the shrinking mesh of barycentric
+subdivision (mesh factor at most \(n/(n+1)\) in dimension \(n>0\)). Thus the
+quotient is acyclic. Normalization preserves the conclusion by the degeneracy
+contraction above, also valid on small chains. Dualization over a field is
+exact.
+
+The lifted cover is invariant, so \eqref{eq:contractions} preserves small
+chains, and the polynomial filtration proves the comparison also for \(D\). Thus
+the \Cech{} rows resolve the small cochains. Vertically \eqref{eq:bundle} is a
+quasi-isomorphism on each intersection by triviality. Both comparisons use
+first-quadrant double complexes, with sign \((-1)^{\text{\Cech{} degree}}\) on
+the vertical differential. This proves \eqref{eq:bundle}.
+\end{proof}
+
+Apply \eqref{eq:bundle} to \(ET\times X\to ET\times_T X\), taking consistent
+diagonal left actions. The universal bundle can be taken as a product of
+infinite unit spheres over complex projective spaces, locally trivial on
+coordinate charts. Local trivializations also trivialize its pullback to the
+Borel construction. Projection to \(X\) induces a quasi-isomorphism of the
+polynomial models by the polynomial filtration, since the projection is
+equivariant and an ordinary homotopy equivalence. Thus
+\[
+ H(\CT(X))\cong H^*(ET\times_T X;k)
+\]
+as unital algebras.
+
+More generally, pull back the universal bundle along any map to \(BT\). Its
+total space models the homotopy fiber since the universal total space is
+contractible and the bundle is a fibration. Indeed the contractible universal
+principal space gives a fibration replacement of the basepoint. This proves the
+same polynomial-model assertion for that total space by \eqref{eq:bundle}.
+
+\section{A symmetry homotopy over the polynomial ring}\label{sec:s7}
+
+The unit will suffice for the inequality. A relative symmetry homotopy
+is useful for understanding how much of the cochain product the
+polynomial model retains. Its construction involves one obstruction
+group in the top possible degree.
+
+\begin{proposition}\label{prop:symmetry}
+The cup product of \(\CT(Y)\) and its graded opposite are naturally
+homotopic by an \(S\)-bilinear homotopy. The construction uses division
+only by powers of two.
+\end{proposition}
+
+\begin{proof}
+Write \(b_i=a_i\otimes1+1\otimes a_i\) on output chains. For natural operations
+\(H:C_*(Y)\to C_*(Y)^{\otimes 2}\) of homological degree \(s\) set
+\[
+ D_0 H=\partial H-(-1)^s H\partial,\qquad
+ D_i H=b_iH-(-1)^s H a_i .
+\]
+These operators are odd and mutually anticommute, with square zero by
+\eqref{eq:contractions} and the signed tensor rule. Regard \(t_i\) as of
+homological degree \(-2\) in this formula. Both \(\Delta\) and \(\sigma\Delta\)
+are killed by every operator. We construct \(H_\alpha\) of degree
+\(2|\alpha|+1\) satisfying
+\begin{equation}\label{eq:symmetry}
+ \begin{aligned}
+ D_0 H_0&=\sigma\Delta-\Delta,\\
+ D_0 H_\alpha&=-\sum_{i:\alpha_i>0}D_iH_{\alpha-\mathbf e_i}
+                                            &&(|\alpha|>0).
+ \end{aligned}
+\end{equation}
+The right sides are cycles by anticommutation and induction.
+
+For \(I=\operatorname{supp}\alpha\), work on spaces with the subtorus \(T_I\)
+acting, ignoring any other coordinates. We impose the character \(\prod_{i\in
+I}\epsilon_i^{\alpha_i}\) under changing the action by coordinate inversions
+\(\epsilon_i\in\{1,-1\}\). The right side has this character since \(c_i\) is
+anti-invariant. An operation for smaller support is used by restriction.
+
+Put \(s=2|\alpha|\) and call the right side \(R\). To find \(H\) with
+\(D_0H=R\), first take the source to be unnormalized chains and precompose \(R\)
+with normalization. A singular \(n\)-simplex in a \(T_I\)-space corresponds to
+the unique equivariant map from \(T_I\times\Delta^n\) sending
+\(\xi_n:z\mapsto(1,z)\) to it. Set \(H(\xi_n)\) to any primitive of
+\[
+ R(\xi_n)-H(\partial\xi_n).
+\]
+This is a cycle by induction and \(D_0R=0\). Extend by these equivariant maps
+and linearity.
+
+The obstruction is in degree \(n+s\) of the tensor square of chains of
+\(T_I\times\Delta^n\). Over a field its homology is the tensor square of the
+homology, as seen by splitting cycles and boundaries. It vanishes above \(2|I|\)
+by the circle calculation. Thus for \(n>0\) no obstruction occurs. For
+\(n=0,\alpha=0\) the difference of the diagonals is zero. For \(n=0,
+|\alpha|>|I|\) the same dimension argument applies.
+
+In the remaining case \(\alpha_i=1\) on nonempty \(I\). The only possible group
+is top homology tensored with itself. Each inversion acts by \(+1\) there but
+the obstruction has eigenvalue \(-1\), by naturality applied to inversion from
+the regular action to its twist, which fixes the identity vertex. The
+obstruction therefore vanishes since \(2\ne0\).
+
+Restrict the resulting homotopy along the natural Moore section in
+Section~\ref{sec:s6}. To impose the character, average its values on the twisted
+actions against that character, dividing by \(2^{|I|}\). This preserves the
+right side. The recursion is explicit up to choices of linear sections of
+boundaries on the indicated universal spaces, which can be fixed once in each
+dimension.
+
+Transposing \eqref{eq:symmetry} gives the operation on cochains
+\[
+ (f,g)\longmapsto\sum_\alpha t^\alpha (f\otimes g)H_\alpha
+\]
+of degree \(-1\). Extend it \(S\)-bilinearly. It is finite on each pair because
+\(2|\alpha|+1\le |f|+|g|\) is necessary. In its Hom differential the output
+coboundary contributes precomposition by \(\partial+\sum t_i a_i\), and the
+input coboundaries contribute postcomposition on chains by \(\partial+\sum t_i
+b_i\), with the second-input sign \((-1)^{|f|}\). Thus \eqref{eq:symmetry} says
+exactly that the differential is the opposite cup product minus the cup product.
+The only averaging orders are powers of two. In particular the construction
+applies at \(p=3\) as well as at every \(p\ge5\).
+\end{proof}
+
+\subsection*{Absolute and relative symmetry}
+
+For comparison, Franz \cite[\S5, Theorem~5.3]{Franz21b} constructs
+the homotopy Gerstenhaber algebra (HGA) comparison for the torus
+using a divided-power coalgebra on the chain side. In the twisting
+resolution the bottom generator goes to a vertex. A positive pure
+divided power goes to a contraction applied to the image of its
+differential. Extension by the shuffle action of the exterior loop
+algebra and projection to the base give the chain map whose transpose
+is the HGA comparison.
+
+On the absolute reduced bar construction over the field the comparison
+respects the bar product, which is the shuffle on the polynomial side.
+It is a quasi-isomorphism by the word-length filtration, since its
+graded pieces are tensor powers of the reduced comparison and filtered
+unions are exact. Interchanging the two blocks shows that the shuffle
+is graded commutative. Thus multiplication and its opposite before
+comparison are homotopic over the field, by splitting acyclic cones of
+vector-space complexes. The deconcatenation coproduct plays a distinct
+role here.
+
+For two relative modules the homotopy must live in a different Hom
+complex. A monoidal equivalence alone need not respect the interchange.
+For example, on vector spaces graded by \((\Z/2)^2\) give the identity
+functor tensor constraint \((-1)^{a_1 b_2}\) in degrees \(a,b\).
+Bilinearity gives coherence, but the two basis degrees give opposite
+signs in the interchange square. This example concerns the categorical
+implication alone. For the additional structure in the HGA setting
+see \cite[Theorem~1.1]{Franz20} and the cup-two calculation with
+\(2\) invertible in \cite[\S9, Proposition~9.7]{Franz21a}.
+Proposition~\ref{prop:symmetry} constructs the required homotopy on
+the specific relative tensor product.
+
+There is also a distinction concerning Steenrod operations. The top
+reduced power of a degree-two class is its \(p\)-th power, compatible
+with ordinary multiplication. In a strict commutative algebra with
+operations induced by augmentation of a free resolution of the
+commutative operad, operations represented in positive chain degree
+vanish. This would conflict with the ordinary cochain operation \(P^0\)
+on positive-degree classes at an odd prime. We need no such
+strictification.
+
+\section{Minimalization, isotropy and change of coefficients}\label{sec:s8}
+
+\begin{lemma}\label{lem:minimal}
+If \(H(\CT(Y))\) is finite-dimensional, then so is \(H^*(Y;k)\).
+Whenever \(H^*(Y;k)\) is finite-dimensional, \(\CT(Y)\) retracts
+by a chain homotopy over \(S\) onto a finite minimal free module
+on \(H^*(Y;k)\).
+\end{lemma}
+
+\begin{proof}
+If the fiber has infinite cohomology the proposed lower bound is
+automatic. To prove the finiteness assertion, consider the augmentation
+\[
+                       \CT(Y)\otimes_S K\longrightarrow C^*(Y;k).
+\]
+Filter decreasingly by the sum of the polynomial exponent and the
+exterior count. The part of the differential preserving this sum
+consists of the ordinary cochain and Koszul differentials. Their joint
+cohomology is ordinary cohomology in weight zero. The filtration is
+finite in each degree, so augmentation is a quasi-isomorphism.
+Filtering instead by exterior count gives a first page of total
+dimension \(16\dim_k H(\CT(Y))\).
+
+Write \(C^*(Y)=V\oplus U'\oplus dU'\), choosing graded representatives \(V\) for
+ordinary cohomology, including the constant unit when \(Y\) is nonempty, and a
+complement \(U'\) to the cycles. In the polynomial model \(A\) let \(B=S
+U'\oplus D(S U')\). The projection of \(D|_{SU'}\) onto \(S dU'\) is an
+isomorphism of degree one. Composing with the inverse of \(d|_{U'}\) gives
+identity plus an operator lowering ordinary cochain degree by two, invertible by
+its finite geometric sum on each vector.
+
+Hence \(B\) is a direct summand complementary as graded module to \(SV\),
+contractible by inverting \(D\) on its second summand and using zero on the
+first. Denote that contraction by \(h_B\). The quotient \(p:A\to F=A/B\) is free
+on \(V\) and minimal by reduction.
+
+For a graded section \(s\) the error \(\partial s\) is a cycle into \(B\), so
+\(i=s-h_B\partial s\) is a chain section. With \(h=h_B(1-ip)\) one has
+\(\partial h=1-ip\).
+\end{proof}
+
+\begin{proof}[Proof of the Borel and homotopy fiber assertions of Theorem~\ref{thm:B}]
+Use \(Y=X\) for the action and the total space of the pulled-back
+principal bundle for a map to \(BT\). Section~\ref{sec:s6} and
+Lemma~\ref{lem:minimal} give \(F\) of rank \(b_k(Y)\), with finite
+nonzero cohomology. In the notation of the lemma take \(s\) to be
+the section given by \(SV\). On the unit its error vanishes. Thus
+the chain section \(i\) takes the unit label to the constant cochain.
+
+For the product \(m\) of Section~\ref{sec:s6} set \(\nu=pm(i\otimes i)\). It is
+\(S\)-bilinear and transfers the cohomology product. Composing the homotopy of
+Section~\ref{sec:s7} with \(p,i\otimes i\) gives a symmetry homotopy. A homotopy
+for the left parenthesization minus the right is
+\[
+ p m\big(1\otimes h m-h m\otimes1\big)i^{\otimes3},
+\]
+where in the first term \(h m\) acts on the last two arguments and in the second
+on the first two. Expand \(\partial h=1-ip\) and use strict associativity. All
+maps are over \(S\). The transferred product has the two-sided unit, so
+Theorem~\ref{thm:A} gives \(b_k(Y)\ge16\).
+
+No connectedness assumption enters. A torus preserves each path component since
+each group element is joined to the identity by a path. Singular simplices lie
+in individual path components. Finite \(H^0\) means there are finitely many such
+components, and the contraction above uses the unit of the whole algebra.
+\end{proof}
+
+\subsection*{Stabilizers on a finite CW complex}
+
+\begin{proposition}\label{prop:isotropy}
+For a torus action as in Theorem~\ref{thm:B} on a finite CW complex,
+Borel cohomology is finite-dimensional over \(k\) precisely when
+every stabilizer is finite of order invertible in \(k\).
+\end{proposition}
+
+\begin{proof}
+First let \(\operatorname{char} k=p>2\). If a stabilizer contains \(C_p\), the
+orbit receives a torus map from \(T/C_p\). By an integral change of torus
+coordinates one may put that subgroup in the first circle. Indeed
+determinant-one elementary operations over \(\mathbb F_p\) carry any nonzero
+vector to the first basis vector by elimination and lift to integral elementary
+operations.
+
+The model of \(T/C_p\) has nonzero classes \(t_1^j 1\) for every \(j\).
+Restriction to the first circle action sets the other variables to zero, and one
+can pull back to its orbit \(S^1/C_p\). In the one-variable filtration of
+Section~\ref{sec:s6} contraction of its degree-one generator evaluates the orbit
+map of degree \(p\), hence is zero. There can be no later differential since a
+polynomial increment \(r\ge2\) lowers the ordinary degree by \(2r-1>1\). Thus
+the powers survive. Pullback sends the corresponding powers of the unit on \(X\)
+to these classes. By \eqref{eq:bundle} mod-\(p\) Borel cohomology is infinite. A
+positive-dimensional closed stabilizer contains a circle and hence \(C_p\). In
+characteristic zero a circle stabilizing a point already gives a map from its
+classifying space to the Borel construction, on which a suitable polynomial
+generator restricts to a generator. Indeed a subcircle has a primitive integral
+direction, which extends to a lattice basis. Thus finiteness excludes
+positive-dimensional stabilizers in this case as well.
+
+Conversely suppose all stabilizers \(H\) are finite of order invertible in
+\(k\). Each orbit \(T/H\) has an invariant open neighborhood mapping
+equivariantly to it. For detail, a finite quotient torus is a product of circles
+by a lattice basis in its universal vector cover. Extend the coordinate
+characters on the closed orbit as complex functions by the Tietze extension
+theorem on the compact metrizable space. For a character \(\chi\) of \(T/H\)
+viewed on \(T\), replace an extension \(f\) by \(\int_T\chi(g)^{-1}f(gx)\,dg\)
+with normalized Haar measure. The result is equivariant and agrees on the orbit.
+Normalize the four nonzero functions to unit modulus near the orbit. This proves
+the neighborhood claim.
+
+The model for the orbit has cohomology \(H^*(ET/H;k)=k\). Indeed for the finite
+covering of \(ET/H\) by \(ET\), cochains downstairs identify with the invariant
+cochains by lifting simplices, and averaging makes invariants exact. Each
+\(t_i1\) is therefore zero locally.
+
+A finite cover by \(b\) such neighborhoods kills \((t_i1)^b\) globally. To see
+this directly, represent the class separately for each member by a cocycle
+vanishing on that member, by extending a local primitive degreewise on the
+simplex basis and subtracting its differential. Their ordered product vanishes
+on small chains and the comparison in Section~\ref{sec:s6} applies.
+
+Ordinary cohomology is finite, so the minimal model above is finite free, and
+its cohomology is finitely generated over \(S\). The four nilpotences give
+finite total dimension. Nonemptiness gives a nonzero unit. Here we used that
+closed subgroups of a torus are products of a torus and a finite abelian group.
+This can also be seen by taking the inverse image in the vector cover and
+quotienting its maximal vector subspace to obtain a discrete lattice.
+\end{proof}
+
+A finite covering of the acting torus by precomposition pulls back a
+bad stabilizer. It cannot remove the obstruction. For unrestricted
+spaces freeness alone does not imply Borel finiteness. For instance
+\(ET\) is free and contractible, with ordinary total dimension one
+and Borel space homotopy equivalent to \(BT\).
+
+\begin{proof}[Proof of the finite CW assertion of Theorem~\ref{thm:B}]
+The integral cellular cochains of a finite CW complex are finite free in each
+degree. Reduction by \(p\) and the cohomology exact sequence give
+\[
+ 0\to H^i(X;\Z)/p\to H^i(X;\mathbb F_p)\to H^{i+1}(X;\Z)[p]\to0 .
+\]
+For a finitely generated abelian group the dimension of its reduction is its
+free rank plus the dimension of its subgroup killed by \(p\), by the cyclic
+decomposition. The free rank here is the rational Betti number. Thus in each
+degree the mod-\(p\) Betti number is the rational one plus the two indicated
+torsion dimensions. Rational Borel cohomology is finite for every almost-free
+action here by the preceding neighborhood argument. The rational rank-four
+theorem \cite{PW} (also the first assertion over \(\Q\)) and this comparison
+give the finite CW assertion even at bad isotropy primes.
+\end{proof}
+
+The free-rank interpretation uses finite generation. In general even
+\(\Q\otimes_{\Z}\F_p=0\) while \(\Q\otimes_{\Z}\Q\ne0\).
+A nonempty space always has nonzero ordinary rational \(H^0\).
+The direct polynomial argument applies to localizations or completions
+whenever they carry the stated action or fibration and meet the
+cohomological finiteness hypothesis.
+
+\part{Free elementary abelian actions and polynomial transfer}
+
+\section{A short filtration by trivial modules}\label{sec:s9}
+
+From now on \(p\) is an odd prime and \(k=\F_p\). Recall \(G,Q,J\)
+from Section~\ref{sec:s1}. Put \(C=C^*(X;k)\), with
+\((gf)(x)=f(g^{-1}x)\). Its cup product is \(G\)-equivariant for
+the diagonal action on the inputs. We will keep the length \(l\)
+of the cohomology filtration separate from its total dimension \(N\).
+The distinction is useful even when the action on cohomology is trivial.
+
+\begin{lemma}\label{lem:finite}
+For an action as in Theorem~\ref{thm:C} and a free
+resolution \(P\to k\) in nonpositive cochain degrees, finite free in
+each degree, we have
+\begin{equation}\label{eq:finite}
+ \dim_k H\Hom_Q(P,C)<\infty .
+\end{equation}
+The same conclusion holds with \(C\) replaced by a bounded complex of
+finite free \(Q\)-modules.
+\end{lemma}
+
+\begin{proof}
+Ordinary singular cochains on a free space are products of coinduced modules
+because the simplex orbits are free, also after normalization. For a vector
+space \(V\), maps into \(\Hom_k(Q,V)\) with action by right translation on the
+argument correspond by evaluation at 1 to ordinary linear maps into \(V\). Thus
+the resolution direction of the first-quadrant Hom double complex gives only
+invariants, the cochains on \(X/G\) by simplex lifting.
+
+To see finiteness without requiring a cellular quotient, take a finite
+trivializing open cover of the covering \(X\to X/G\), possible by compactness
+and freeness of the finite action on a Hausdorff space. The algebra
+\(E=\Ext_Q(k,k)\) computed below acts on this Hom cohomology by precomposition.
+We give the details ensuring finite generation and nilpotence.
+
+Finite generation follows by taking cohomology of \(C\) first. For a
+finite-dimensional module \(V\), \(\Ext_Q(k,V)\) is finite over the polynomial
+subring of \(E\) by a composition series with trivial factors and exactness,
+using Noetherianity. The series exists since \(J\) is nilpotent and \(Q/J=k\).
+
+The spectral sequence has only finitely many nonzero rows after this first
+computation, and precomposition by the degree-two translations in
+Section~\ref{sec:s10} preserves the row degree and shifts resolution degree by
+two. Thus the final page is finite over the polynomial ring, and homogeneous
+lifts of generators generate the abutment by induction through the finitely many
+rows (at fixed total degree the resolution column is determined by the row).
+
+For nilpotence we use the cup product on group hypercohomology. The
+diagonal-action tensor of a free module with a module over \(k\) is free, by the
+change of variables \(g\otimes v\mapsto g\otimes g^{-1}v\) into the first-factor
+action. Thus \(P\otimes_k P\) resolves \(k\) by free modules, using the
+splitting of vector-space complexes. There is a chain map \(P\to P\otimes_k P\)
+lifting the identity, unique up to homotopy. Recursively lift from degree zero
+downwards using projectivity and exactness of the augmented target, and apply
+the same recursion to the difference to obtain uniqueness.
+
+This defines the cup product by applying two cochains after this diagonal and
+then multiplying in \(C\). Invariant cochains included via augmentation preserve
+products since the two augmentations composed with the diagonal give the
+augmentation. The induced multiplication by an even scalar class \(P\to k\)
+followed by the unit of \(C\) is precomposition by its lift to \(P\). Applying
+the scalar map on the first tensor factor of the diagonal and identifying
+\(k\otimes P=P\) gives this lift by the comparison just proved.
+
+Positive-degree scalar classes restrict to zero on any trivializing member,
+since equivariant cochains of its inverse image are coinduced from ordinary
+cochains of the member, and the invariant inclusion compares with the product
+projection from a free orbit. More explicitly, the unit factors there through
+cochains of the discrete orbit \(G\), whose positive group hypercohomology
+vanishes by coinduction. Hence a product of as many such classes as cover
+members is zero by the small-cochain argument on \(X/G\) in
+Section~\ref{sec:s8}. This proves \eqref{eq:finite}.
+
+For a bounded finite free \(Q\)-complex the same finiteness follows at once by
+coinduction since \(Q\cong Q^*\) by the coefficient-of-identity pairing.
+\end{proof}
+
+\subsection*{Realizing the filtration}
+
+In each cohomological degree \(d\) put \(H=H^d(C)\) temporarily
+and \(a=\min\{j:J^jH=0\}\). Both
+\[
+ 0\subset J^{a-1}H\subset\cdots\subset H,\qquad
+ 0\subset 0:_H J\subset\cdots\subset 0:_H J^a=H
+\]
+give \(a\) trivial layers when \(H\ne0\). In the second filtration
+multiplication by \(J\) takes each term into its predecessor, and
+equality of consecutive terms would force equality at all subsequent
+steps. Use this socle filtration, omitting zero groups, and order
+the degrees increasingly. We obtain \(l\le N\) blocks of total
+dimension \(N\). Since all invariants are in the socle, the unit
+can be chosen as the first basis element of the first block in
+degree zero.
+
+The layers are realized by subcomplexes of \(C\), taking all degrees below the
+current degree, the inverse image of the current submodule in the cycles there,
+and zero above. The first piece in a new degree includes the acyclic remainder
+from the preceding truncation. The successive quotients have cohomology just the
+stated trivial layer, and are quasi-isomorphic to that layer by truncating at
+cycles and projecting. Inclusion of the final truncation is a quasi-isomorphism.
+
+\begin{lemma}[Lifting one column at a time]\label{lem:columns}
+There is a bounded-above free model \(f:\cM\to C\), a quasi-isomorphism
+with
+\begin{equation}\label{eq:model}
+ \begin{aligned}
+ \cM&=\bigoplus_i k v_i\otimes_k P,\qquad d_{\cM}=d_0+\Delta',\\
+ d_0(v_i\otimes x)&=(-1)^{d_i}v_i\otimes d_P x ,
+ \end{aligned}
+\end{equation}
+where \(d_i=|v_i|\) is the degree of a basis label of its layer
+and \(\Delta'\) strictly lowers block index. On the unit column
+\(f\) is the augmentation followed by the constant cochain.
+\end{lemma}
+
+\begin{proof}
+A bounded-above complex of projectives has acyclic Hom into an acyclic complex,
+by solving the homotopy equation recursively down the source degrees, lifting at
+each step to primitives of cycles. Thus Hom from it preserves quasi-isomorphisms
+by cones.
+
+Given an earlier model mapping quasi-isomorphically to a filtration step, lift a
+resolution of the new layer to the quotient complex by this Hom fact. Lift its
+map degreewise to the new step. The Hom differential of the resulting graded
+lift lands in the earlier step and is a degree-one cycle. Represent that class
+by a degree-one cycle into the earlier model. Correct the graded lift by an
+earlier-step degree-zero map so its differential is exactly the composite of
+this cycle and the earlier comparison. Use that cycle as the new off-diagonal
+column. Its cycle equation gives square zero, and the resulting map to the new
+step is a quasi-isomorphism by the exact sequences.
+
+Start the chosen unit column with the augmentation followed by the constant
+cochain. This constructs a comparison \(f:\cM\to C\) with that precise unit
+restriction. A triangular basis change equal to the identity on diagonal blocks
+leaves this restriction unchanged.
+\end{proof}
+
+The same construction applies without the unit clause to an arbitrary
+complex with bounded finite-dimensional cohomology, after shifting
+degrees if necessary. We use \(\Delta'\) only for the off-diagonal
+part of the differential in \eqref{eq:model}.
+
+\section{Weights on resolutions and on binary operations}\label{sec:s10}
+
+Write \(g_i\) for the standard generator in the \(i\)-th cyclic factor.
+The next construction measures the cost of replacing the group coproduct by its
+linear part. In each cyclic factor put \(x_i=g_i-1\) and
+\[
+ y_i=\sum_{a=1}^{p-1}(-1)^{a-1}x_i^a/a .
+\]
+Then \(Q=k[y_1,\ldots,y_4]/(y_i^p)\) by triangular change of variables. Give
+\(y_i\) weight \(\mathbf e_i\), independently of cochain degree. For the group
+coproduct,
+\begin{equation}\label{eq:log}
+ \Delta_Q(y_i)= y_i\otimes1+1\otimes y_i+
+                 \text{terms of total }i\text{-weight }p .
+\end{equation}
+In fact the truncated logarithm adds through degrees below \(p\), by the formal
+identity over rationals in those degrees with denominators prime to \(p\). The
+automorphism \(g_i\mapsto g_i^a\) for \(a\in\mathbb F_p^*\) sends \(y_i\) to \(a
+y_i\) by the same identity modulo \(x_i^p\). Its commutation with the coproduct
+forces every occurring exponent sum to be 1 modulo \(p-1\), and it is at most
+\(2p-2\). This proves \eqref{eq:log}.
+
+For use below write \(F_g(u,v)\) for the polynomial representative
+of this coproduct in one coordinate, with \(u=y\otimes1\),
+\(v=1\otimes y\) and exponents less than \(p\) in each variable.
+More explicitly,
+\[
+ F_g(u,v)=u+v-\sum_{a=1}^{p-1}
+                 \frac1p\binom pa u^a v^{p-a}.
+\]
+Here the quotient is taken in the integers before reduction. Indeed,
+over the rationals compare \(\log(\exp(u)\exp(v))\) through degree
+\(p\) with its truncated calculation. The omitted degree-\(p\)
+exponential terms are pure powers, while the omitted logarithm term
+contributes \((u+v)^p/p\) in that degree. Its mixed coefficients
+are integral, giving the formula by \eqref{eq:log}.
+
+\subsection*{The periodic resolution and its translations}
+
+Use the tensor over \(k\) of the cyclic resolutions with a free basis element
+\(u_n\) in degree \(-n\) of weight \(p\lfloor n/2\rfloor+(n\bmod 2)\) in its
+coordinate. Explicitly, in one factor
+\[
+  du_{2a+1}=y u_{2a},\qquad du_{2a+2}=y^{p-1}u_{2a+1}\quad(a\ge0),
+  \qquad du_0=0 .
+\]
+The kernels and images coincide by the truncated monomial basis. With the
+degree-zero augmentation this gives \(P\) as in Section~\ref{sec:s9}. Its
+differential preserves all weights. Define
+\[
+ A_1=\Hom_Q(P,P),\qquad A_2=\Hom_Q(P\otimes_k P,P)
+\]
+with diagonal group action on the binary source. Postcomposition with
+augmentation identifies \(H(A_1)\) with \(\Hom_Q(P,k)\), with zero differential.
+Composition gives
+\begin{equation}\label{eq:ext}
+ \begin{gathered}
+ E=\Ext_Q^*(k,k)=S\otimes_k\Lambda(s_1,\ldots,s_4),\\
+ |s_i|=1,\qquad\wt(s_i)=\mathbf e_i,\qquad\wt(t_i)=p\mathbf e_i .
+ \end{gathered}
+\end{equation}
+In one factor \(t\) translates \(u_n\) to \(u_{n-2}\), and \(s\) sends \(u_n\)
+to \(u_{n-1}\) with coefficient 1 for odd \(n\) and \(-y^{p-2}\) for positive
+even \(n\), with negative indices zero. These maps are cycles by the alternating
+differentials. The square of the latter vanishes after augmentation, and
+translations commute. On different factors use tensor signs. The monomials in
+\eqref{eq:ext} evaluate up to sign on the distinct tensor generators and give
+the whole basis. These symbols can be normalized independently of the Bockstein
+convention.
+
+For an operation weight means \emph{input weight minus output weight}. For a
+monomial \(t^a s^b\) this is \(pa+b\), with \(b_i\in\{0,1\}\).
+
+Choose a contraction of \(A_1\) onto \(E\), written \(i,\pi,h\) with
+\begin{equation}\label{eq:retract}
+ \pi i=1,\quad \partial h+h\partial=1-i\pi,\qquad
+ h^2=hi=\pi h=0.
+\end{equation}
+Take the representatives just given, the identity for 1, and projection by
+augmentation. Split the acyclic kernel into boundaries and complements mapping
+bijectively to the boundaries. This can be done preserving weights.
+
+In the infinite Hom products one can split separately for each weight difference
+and cochain degree. More explicitly take products of homogeneous components of
+each matrix entry. The differential is componentwise for this decomposition and
+products of vector spaces are exact, so the contractions can be applied
+componentwise. In compositions of homogeneous inputs the weights add.
+
+\subsection*{Weight control for two inputs}
+
+We need a contraction for \(A_2\) onto the same \(E\) with the following
+control. For a weight bound \(w\in\Z^4\), we require every term of the operation
+on monomials to have input weight minus output weight in
+\begin{equation}\label{eq:bound}
+                   w-(p-1)\mathbb N^4 .
+\end{equation}
+A lift of an \(E\)-monomial of weight \(w\) is to have these drops, the homotopy
+preserves this condition, and the projection of such an operation has weights in
+\eqref{eq:bound}. These are componentwise conditions, even for a negative
+component of \(w\). Composition and insertion add bounds. The next lemma
+constructs a contraction with these properties.
+
+\begin{lemma}\label{lem:binary}
+There is a contraction of \(A_2\) onto \(E\) satisfying \eqref{eq:retract} with
+the weight control \eqref{eq:bound}. In cohomology postcomposition by a unary
+class is left multiplication in \(E\), and precomposition in either
+input is right multiplication with the tensor signs.
+\end{lemma}
+
+\begin{proof}
+Let \(q=\epsilon\otimes1:P\otimes P\to P\) with \(\epsilon:P\to k\). This is
+weight preserving. In each tensor generator pair a free basis over the diagonal
+\(Q\) consists of first-factor monomials \(y^a\otimes1\) times that pair. Indeed
+the change of variables from first and second coordinates to first and diagonal
+has invertible linear part by \eqref{eq:log}, and all higher corrections
+increase weight by vectors in \((p-1)\mathbb N^4\). In the finite truncated ring
+the same holds for the inverse by the geometric inverse of the strictly
+weight-increasing correction after the linear change.
+
+Concretely the linear change substitutes the second variable by the diagonal
+minus the first and respects the truncations in characteristic \(p\). Thus
+extending an assignment of allowable drops on this basis by \(Q\)-linearity
+preserves \eqref{eq:bound} on \emph{all} monomials.
+
+The kernel of \(q\) is freely based by deleting the pairs with first generator
+the degree-zero generator and first monomial 1, since those pairs map
+bijectively to the basis of \(P\) and the others to zero.
+
+There is a \(Q\)-linear contraction \(h_0\) of this kernel with bound zero. As a
+vector-space complex it is \(\ker\epsilon\otimes P\), contracted weight by
+weight by contracting the first factor. To obtain a \(Q\)-linear contraction,
+proceed downwards in cochain degree on the free basis just described. For a
+basis vector \(b\) choose the primitive of \(b-h_0 d b\) using the vector-space
+contraction. This is a cycle by the earlier equations. The assignment has bound
+zero by induction and the weight preservation of that primitive operator. Extend
+\(Q\)-linearly.
+
+A graded section \(j_0\) of \(q\) on the omitted basis pairs also has bound
+zero. Correct it to the chain section \(j=j_0-h_0\partial j_0\). Then
+\[
+ H=h_0(1-jq),\qquad dH+Hd=1-jq,\qquad Hj=qH=0 .
+\]
+One may replace \(H\) by \(HdH\) to obtain square zero, still with bound
+zero. Indeed on the kernel \(dH,Hd\) are complementary idempotents and
+\(dH^2d=0\).
+
+Precomposition with \(q\) includes \(A_1\) in \(A_2\), precomposition with \(j\)
+retracts, and the homotopy is \(f\mapsto(-1)^{|f|} fH\). Composing this
+contraction with \eqref{eq:retract} (add the lifted unary homotopy to the first
+homotopy) gives \eqref{eq:retract} and \eqref{eq:bound} for \(A_2\). All
+statements concern finite sums on each basis element.
+
+In cohomology postcomposition by a unary class is left multiplication in \(E\),
+and precomposition in either input is right composition with that class,
+including the tensor signs. Indeed use \(q\) to discard the first input when
+inserting in the second, and \(1\otimes\epsilon\) when inserting in the first.
+The two discard maps are homotopic by the free-resolution comparison of
+Section~\ref{sec:s9}. This identifies both input actions.
+\end{proof}
+
+\section{Transferring the triangular differential}\label{sec:s11}
+
+A resolution with \(N\) labels a priori gives \(16N\) generators over
+\(S\). To keep just \(N\) we first transfer the differential to a
+free module over \(E\). The length of the chosen filtration controls
+this transfer. We then construct a contraction after localization,
+before setting the exterior variables to zero.
+
+\subsection*{A finite perturbation formula}
+
+For any contraction \eqref{eq:retract} of a complex \((A,d)\) onto a
+zero-differential space, and a perturbation \(T\) with \((d+T)^2=0\), where
+\(T\) strictly raises a finite filtration index preserved by the contraction,
+put
+\[
+ I=(1+hT)^{-1}i,\qquad \Pi=\pi(1+Th)^{-1},\qquad
+ d'=\pi T I=\Pi T i .
+\]
+The inverses are finite geometric sums. From \(I=i-hTI\), \(dh=1-i\pi-hd\), and
+\(dT=-T(d+T)\), one gets \((1+hT)(d+T)I=i d'\), so \((d+T)I=I d'\). Since \(\pi
+I=1\), this implies \((d')^2=0\).
+
+From \(\Pi=\pi-\Pi T h\) one likewise obtains \(\Pi(d+T)(1+Th)=d'\pi\), using
+\(Td=-(d+T)T\). Thus \(\Pi\) is a chain map too. On the associated graded they
+reduce to the original comparison maps, hence both are quasi-isomorphisms by
+induction on the finite filtration.
+
+Apply contractions entrywise to matrices between shifts of \(P\) or from two
+such inputs. We use the identification
+\[
+ \Hom_k(V^{\otimes r},V)\otimes A_r,
+ \qquad V=\bigoplus_i k v_i,\quad r=1,2 ,
+\]
+moving resolution factors past the labels by signed interchange. On an
+elementary label map \(u\) tensored with an operation the differential and
+homotopy on the operation carry the sign \((-1)^{|u|}\). This gives
+\eqref{eq:retract} on the matrices. The same convention applies with a single
+degree-zero label as source. All unperturbed label spaces have zero
+differential.
+
+\subsection*{Normalizing the twist}
+
+Write \(D\) for the strictly triangular part of \eqref{eq:model}, initially
+\(\Delta'\). By conjugating with upper unitriangular degree-zero maps we may
+arrange \(hD=0\) for the unary contraction. In increasing block distance \(b\)
+use \(1-hD_b\) as a basis change, where \(D_b\) is the distance-\(b\) part,
+conjugating the differential by the inverse on the left. This replaces \(D_b\)
+by \(D_b-\partial hD_b\) and does not change earlier distances. Since
+\(h\partial h=h\), it kills the required component.
+
+Set \(e=\pi D\). The equations become
+\begin{equation}\label{eq:twist}
+ \partial D=-D^2,\qquad D=i e-h(D^2),\qquad \pi(D^2)=0.
+\end{equation}
+Each entry of \(e\) from block \(j\) to \(i\) has Ext degree \(1+d_j-d_i\ge1\).
+Call each occurrence of an entry of \(e\) in the recursive substitution a leaf.
+Matrix multiplication concatenates the corresponding paths of labels. The
+recursion is finite, with at most \(l-1\) leaves along a decreasing path. Terms
+with \(a\) leaves in \(D\) contain \(a-1\) homotopies. In \(\pi D^2\) they
+contain \(a-2\).
+
+\begin{lemma}[Degree and weight count]\label{lem:leaves}
+Consider a composition of \(L\ge2\) monomial inputs with \(L-2\)
+homotopies of degree \(-1\), projected to \(E\). Let \(A_i,B_i\)
+be the sums of the input polynomial and exterior exponents in
+coordinate \(i\). Write the output as \(t^{A+d}s^{b'}\), using
+\(d_i\) locally for signed exponent differences. Put
+\(d_*=\sum_i d_i\), \(B=\sum_i B_i\), \(b'_*=\sum_i b'_i\).
+Then
+\begin{equation}\label{eq:degree}
+             2d_*=B-b'_*-L+2.
+\end{equation}
+For unary compositions with exact preservation of weight, a
+nonzero term requires
+\[
+              L-2=(p-2)n,\qquad n=d_*\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The label degrees cancel at every intermediate index. Equating
+\(2\sum_i A_i+B-(L-2)\) to \(2\sum_i(A_i+d_i)+b'_*\)
+gives \eqref{eq:degree}. For unary operations preservation of weights gives \(p
+d_i=B_i-b_i'\), so \(d_i\ge0\), since \(B_i-b_i'\ge-1\). Thus \(L-2=(p-2)d_*\).
+No term with \(3\le L<p\) can occur. The two-leaf term is ordinary Ext
+composition.
+\end{proof}
+
+\begin{proposition}\label{prop:unary}
+Suppose \(l<p\). The matrix \(e\) satisfies \(e^2=0\) and gives
+a free right differential \(E\)-module on \(V\) computing
+\(H\Hom_Q(P,C)\). Its reduction modulo the exterior generators
+is a minimal free differential \(S\)-module of rank \(N\) with
+finite nonzero cohomology.
+\end{proposition}
+
+\begin{proof}
+Every term of \(\pi D^2\) has \(L\le l-1<p\), so \eqref{eq:twist} and
+Lemma~\ref{lem:leaves} give \(e^2=0\). Apply the transfer formula to
+\(\Hom_Q(P,\cM)\) with \(T\) postcomposition by \(D\).
+
+A term of the transferred differential has one input cohomology label with its
+Ext coefficient, and the remaining leaves come from \(D\) along a strictly
+decreasing path. Each copy of \(D\) with \(a\) leaves contributes \(a-1\)
+homotopies, and between consecutive copies is one further homotopy. Thus the
+total is \(L-2\), and \(L\le l\). Equation \eqref{eq:degree} leaves exactly the
+differential \(e\) on the free \(E\)-module on \(V\). Its cohomology is finite
+by \eqref{eq:finite}, \eqref{eq:model} and the comparison property of \(P\). The
+signs are those of extending the matrix on generators as a right differential
+module, equivalently using graded commutativity for a left module.
+
+Now reduction to \(S=E/(s_1,\ldots,s_4)\) is justified. Localize first by any
+\(t_i\). The localized \(E\)-complex is acyclic because powers of that variable
+kill its finite graded cohomology. In fact it is \emph{contractible} over the
+localized \(E\).
+
+Induct through the finite free triangular filtration. Suppose \(eh'+h'e=1\)
+holds on earlier generators with values in the full complex. Then \(v-h'e v\) is
+a cycle for the next generator. Choose its primitive in the full acyclic complex
+as \(h'v\) and extend with the degree-minus-one rule. This proves the equation
+on the next block.
+
+The contraction descends modulo the exterior variables. Consequently
+\begin{equation}\label{eq:fiber}
+                 F=(V\otimes_k S,\bar e)
+\end{equation}
+has finite cohomology. Indeed it is finite over \(S\) on cohomology and some
+power of each variable kills each of finitely many generators. It is minimal
+since all nonzero surviving entries have positive even Ext degree. Its
+cohomology is nonzero since the bottom generator is closed and cannot be a
+boundary modulo \(\fm\). Thus its two free parities have equal size, as in
+Section~\ref{sec:s3}. The module has rank exactly \(N\).
+\end{proof}
+
+The unary argument also applies to bounded finite free \(Q\)-complexes after
+shifting their bottom cohomology degree to zero. It supplies no multiplication
+by itself.
+
+\begin{example}[Why a contraction is needed]\label{ex:reduction}
+On a free \(E\)-module on one generator set \(d(1)=s_1\), extending
+by the differential module rule. Left multiplication by \(s_1\)
+pairs each exterior word omitting \(s_1\) with the word obtained by
+adjoining it. This complex is exact, but its reduction is a copy of
+\(S\) with zero differential. Adding the Koszul module on the four
+variables over \(E\) gives finite nonzero cohomology and leaves the
+same defect off the origin. The one-generator summand is minimal at
+the augmentation and admits no triangular free filtration. Its
+image sequences need not split over the exterior fiber, so applying
+Nakayama's lemma to cycles would not justify the reduction.
+\end{example}
+
+\section{Transporting the cup product under a length bound}\label{sec:s12}
+
+\begin{proposition}\label{prop:short}
+If \(3l-2<p\), the polynomial module of \eqref{eq:fiber} carries a
+binary chain map satisfying the second unit condition of
+Theorem~\ref{thm:A}. Consequently \(N\ge16\).
+\end{proposition}
+
+\begin{proof}
+Apply the contraction of Lemma~\ref{lem:binary} and the perturbation formula to
+\[
+       \mathcal A=\Hom_Q(\cM\otimes_k\cM,\cM)
+\]
+with the group diagonal on the inputs. Its perturbation on a map of degree \(s\) is
+\[
+       T f=D f-(-1)^s f(D\otimes1+1\otimes D).
+\]
+It increases the sum of the two input block indices minus the output block
+index. Thus the series in Section~\ref{sec:s11} are finite. After transfer the
+matrix entries lie in \(E\) and have two label inputs and one label output. In
+the expansion of the transferred differential every term has a single binary
+entry and paths of unary entries on those three legs. There are \(L-2\)
+homotopies by the same count as before, and
+\begin{equation}\label{eq:length}
+                         2\le L\le 1+3(l-1).
+\end{equation}
+This bounds the differential on operations. No associator enters this calculation.
+
+For a term surviving projection to \(S\) one has \(b'=0\) in \eqref{eq:degree}.
+By \eqref{eq:bound},
+\[
+ p d_i=B_i-(p-1)j_i,\quad j_i\ge0,\qquad
+ n_i=d_i+j_i=(B_i+j_i)/p\ge0 .
+\]
+All are integers. With \(n=\sum n_i\), \(j=\sum j_i\), the identities become
+\begin{equation}\label{eq:loss}
+             L-2=(p-2)n+j,\qquad B=pn-j.
+\end{equation}
+If \(n=0\), nonnegativity gives \(j=B=0\) and \(L=2\). Otherwise \(L\ge p\).
+
+Therefore if \(3l-2<p\), \emph{the projection of the transferred differential is
+just the ordinary Hom differential on \eqref{eq:fiber}}. To see this, send the
+coefficients of the transferred operation to \(S\) and extend its values on
+labels \(S\)-bilinearly. By the two-leaf calculations in Section~\ref{sec:s10}
+this gives a chain map from the transferred complex to \(\Hom_S(F\otimes_S
+F,F)\). Terms involving an exterior exponent in an ordinary two-leaf composition
+project to zero. Since the surviving coefficients are even, all remaining signs
+are exactly the label tensor and Hom signs.
+
+Composing this projection with \(\Pi\) of Section~\ref{sec:s11} gives a chain
+map \(\Phi\) out of \(\mathcal A\). It sends boundaries to actual \(S\)-linear
+homotopies.
+
+Take the comparison \(f\) of \eqref{eq:model}, updated by the triangular basis
+change. The source \(\cM\otimes_k\cM\) is bounded above and termwise projective
+for the diagonal action by Section~\ref{sec:s9}. Hence we can choose a
+degree-zero cycle \(m\in\mathcal A\) lifting the class of the composite of
+\(f\otimes f\) with the cup product in \(C\). In particular \(fm\) is homotopic
+to that composite.
+
+Write \(u\) for the first-block unit label and \(P_u\) for that copy of \(P\).
+Restrict to \(P_u\otimes\cM\). Since \(f|_{P_u}\) is the unit times
+augmentation, this restriction of \(m\) is homotopic to \(\epsilon\otimes1\), by
+the injectivity of postcomposition with \(f\) on Hom cohomology. On \(\cM\otimes
+P_u\) the restriction is homotopic to \(1\otimes\epsilon\) for the same reason.
+
+Restriction to a fixed unit slot commutes with all entrywise contractions and
+with the perturbation because \(D\) vanishes on that column. The same
+projections and formulas apply to the restricted Hom complex with that path
+length zero. Thus the restricted \(\Phi(m)\) is homotopic over \(S\) to the
+projected discard map.
+
+For either discard map the term \(\pi\) of \(\Pi\) is the identity matrix, by
+Section~\ref{sec:s10}. Every correction strictly decreases the block index from
+the remaining input to the output, since the discard has equal input and output
+label and at least one \(D\) occurs. Modulo \(\fm\) homotopic maps agree by
+minimality. Thus both multiplication maps by \(u\) for \(\Phi(m)\) are
+triangular with diagonal one modulo \(\fm\). Their average is invertible there.
+In particular \(u\) is a cycle by the zero unit column in \eqref{eq:model}, and
+Theorem~\ref{thm:A} applies.
+\end{proof}
+
+In particular if \(N<16\) and \(p\ge41\), then \(l\le N\le15<p\). The unary
+construction gives even \(N\), hence \(l\le14\), whence \(3l-2\le40<p\).
+Proposition~\ref{prop:short} excludes this possibility. The construction allows
+a nontrivial action on cohomology.
+
+\section{Parity runs and the endpoint prime 37}\label{sec:s13}
+
+A label list ordered by nondecreasing cohomology degree, preserving
+the block order, breaks into maximal consecutive strings of one parity.
+Call these strings \emph{runs}. A nonzero entry of \(\bar e\) changes
+parity and strictly decreases the run index. We first prove a
+filtration bound that will also apply to a larger polynomial model.
+
+\begin{lemma}\label{lem:runs}
+Let a finite graded free differential \(S\)-module have finite nonzero
+cohomology and a basis in \(R\) ordered blocks such that the
+differential strictly decreases block number. Then \(R\ge5\).
+In particular the list of labels in \eqref{eq:fiber} has at least
+five runs.
+\end{lemma}
+
+\begin{proof}
+Use the augmented \Cech{} complex of Section~\ref{sec:s2} tensored
+with the module, with differential \(d_{\rm C}+(-1)^{p'}\delta\)
+in column \(p'\). Projection to column zero is a quasi-isomorphism
+since the positive columns are acyclic for \(\delta\), by the bounded
+column filtration. In particular a nonzero class in column zero
+can be lifted to a total cocycle by successively solving in columns
+one through four. For \eqref{eq:fiber} one can use the bottom generator.
+
+Write \(F\) for the module. The component in the top block is \Cech{} closed,
+since no differential of \(F\) enters from above. In each column below four it
+is therefore a \Cech{} boundary by the augmented line calculation (in column
+zero it is zero). Subtract total boundaries to remove those components, keeping
+just column four for that block. In the next block all components below column
+three are now \Cech{} closed, since a nonzero incoming \(F\)-term in their
+\Cech{} differential would need column at most three in a higher block. Remove
+them in the same way. Inductively, after treating the \(j\)-th block from the
+top, its components below column \(5-j\) have been removed. Corrections affect
+only lower blocks. If \(R\le4\), column zero is empty, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:37}
+The conclusion of Theorem~\ref{thm:C} holds for \(p\ge37\).
+\end{proposition}
+
+\begin{proof}
+It remains to consider \(p=37\). In a hypothetical counterexample
+\(l\le N\le15<p\). Proposition~\ref{prop:unary} gives two equal
+parity ranks, hence \(N\le14\).
+
+A possible higher term of \eqref{eq:length} with pure polynomial output has
+\(37\le L\le40\), so \eqref{eq:loss} forces \(n=1\). Only one coordinate can
+have any exterior inputs, because \(B_i+j_i=p n_i\). Consequently every unary
+leaf has exterior count zero or one.
+
+An entry from a label to an earlier one has Ext degree \(1+d_{\rm in}-d_{\rm
+out}\), so its contribution to \(L+B\) is 2 for equal parities and 1 for
+opposite parities. The sum on any decreasing path is at most the sum over the
+full list of consecutive pairs. Inserting a missed label costs at least two in
+the two new edges versus at most two in the replaced edge, and extending a path
+adds positive cost. Thus for \(R\) runs the sum on any path is at most
+\[
+               2(N-1)-(R-1)\le 2\cdot13-4=22 .
+\]
+The binary leaf contributes at most two. But \eqref{eq:loss} with \(n=1\)
+requires \(L+B=2p=74\), whereas \(3\cdot22+2=68\). Hence projection gives the
+same chain map as in Proposition~\ref{prop:short}, including on the restrictions
+to the unit. Theorem~\ref{thm:A} gives the contradiction.
+\end{proof}
+
+The argument counted three paths at once. To reach smaller primes we
+first compare the two inputs of the product and then handle the output
+by a unary calculation.
+
+\section{Separating the two inputs from the output}\label{sec:s14}
+
+Assume for the rest of Part III that \(N<16\) and \(p\ge17\).
+We have \(l\le N<p\), and Proposition~\ref{prop:unary} gives
+\(N=2m\le14\) with \(m\) labels of either parity. The three paths
+in \eqref{eq:length} can still have \(40\) leaves including the
+binary operation. Already at \(p=17\) the degree and weight
+conditions allow \(L=18,B=16,j=1\) in \eqref{eq:loss}.
+The loss \(j\) enters because the inputs use a diagonal group
+action.
+
+We shall place a single copy of \(P\) under each \emph{pair} of
+labels, compare this model to \(\cM\otimes_k\cM\), and pull
+multiplication back along the comparison. There are at most \(26\)
+steps in the two inputs together. After the comparison the remaining
+space of operations is a unary Hom complex, on which weight is
+preserved exactly. For this last calculation we also need a homotopy
+linear over \(S\). We construct it before comparing the inputs.
+
+\subsection*{An endomorphism algebra with untruncated coefficients}
+
+Write \(Y=k[y_1,\ldots,y_4]\) with \emph{no} relations \(y_i^p=0\).
+The variables \(y_i\) have cohomological degree zero. On
+\(\Lambda_k(\xi_1,\ldots,\xi_4)\), \(|\xi_i|=-1\), write \(b_i\) for
+left exterior multiplication by \(\xi_i\) and \(a_i\) for contraction
+by its dual. They have degrees \(-1,1\) respectively, and
+\[
+ a_i b_j+b_j a_i=\delta_{ij},\qquad
+ a_i a_j+a_j a_i=b_i b_j+b_j b_i=0 .
+\]
+Take
+\[
+ \begin{aligned}
+ \cB&=(Y\otimes_k S)\otimes_k\End_k(\Lambda_k(\xi_1,\ldots,\xi_4)),\\
+ d_*&=\sum_i(y_i a_i+y_i^{p-1}t_i b_i),\qquad
+ \partial f=d_* f-(-1)^{|f|} f d_* .
+ \end{aligned}
+\]
+The weight drops of \(b_i,a_i,y_i,t_i\) are, in order,
+\(-\mathbf e_i,\mathbf e_i,-\mathbf e_i,p\mathbf e_i\).
+Thus \(\partial\) preserves drops. The square \(d_*^2=\sum_i y_i^p t_i\)
+is central, so \(\partial^2=0\).
+
+\begin{lemma}\label{lem:B}
+There is a quasi-isomorphism of differential graded algebras
+\(\theta:\cB\to A_1\) and an \(S\)-linear contraction
+\((i,\pi,h)\) of \(\cB\) onto \(E\) satisfying \eqref{eq:retract} and preserving
+weight drops.
+\end{lemma}
+
+\begin{proof}
+For \(\theta\), reduce \(y_i\) modulo \(y_i^p\) and let \(t_i\)
+translate the \(i\)-th resolution index by two. Write that index as
+\(2q+\epsilon\) with \(\epsilon=0,1\). The exterior operators act on
+\(\epsilon\), leaving \(q\) fixed, and the translation reduces \(q\)
+by one, giving zero at \(q=0\). These actions commute. The summand of
+\(d_*\) sends \(u_{2q+1}\) to \(y_i u_{2q}\) and \(u_{2q}\) to
+\(y_i^{p-1}u_{2q-1}\), including the zero value at \(q=0\).
+With tensor signs this is \(d_P\), which proves compatibility with
+the differentials.
+
+Set \(c_i=a_i-y_i^{p-2}t_i b_i\). Direct calculation gives
+\[
+                 \partial c_i=0,\qquad \partial b_i=y_i .
+\]
+Ordered products \(b^I c^J\) for squarefree index lists \(I,J\)
+are a basis over \(Y\otimes_k S\). In one factor the four matrices
+\(1,b,a,ba\) are a basis by their entries, and replacing \(a\) by
+\(c\) is triangular. Tensor the four bases with signs and move the
+\(c\)'s to the right. As a complex this is the Koszul complex on
+the untruncated \(y_i\), with closed ordered \(c^J\) appended.
+Its cohomology basis over \(S\) goes to the representatives of
+\(s^J\) in \eqref{eq:ext}, proving the quasi-isomorphism.
+
+Include \(s^J\) as \(c^J\) and project by setting \(y,b\) to zero
+in this ordered basis. In a single Koszul factor the homotopy sends
+\(y^q\) to \(y^{q-1}b\) for \(q>0\), and kills constants and terms
+containing \(b\). On the tensor product take the signed sum of the
+homotopies, projecting all preceding factors onto constants and
+leaving subsequent factors unchanged. The identity for
+\(\partial h+h\partial\) telescopes. The projections and the
+one-variable side conditions give \(hi=\pi h=h^2=0\).
+Extend over \(S\) and on the appended \(c^J\). This preserves
+drops and kills every \(y_i^q b_i\) times a polynomial in \(t\).
+\end{proof}
+
+\subsection*{Choosing the twist over the smaller algebra}
+
+The model of Section~\ref{sec:s9} can be chosen with its twist the image of a
+normalized matrix \(D\) over \(\cB\). Build the model one block at a time. Given
+the earlier twist over \(\cB\), the matrices from the new block into it map by
+\(\theta\) to the corresponding Hom over \(Q\). The filtration by output blocks
+has associated maps equal to sums of shifts of \(\theta\), so this is a
+quasi-isomorphism.
+
+In the lifting construction of Section~\ref{sec:s9} represent the attaching
+class by a cycle in the former complex. Its cycle equation is the new column of
+the square-zero equation. This constructs the desired twist, with the constant
+unit column as before.
+
+Normalize by the basis changes of Section~\ref{sec:s11} using the contraction of
+\(\cB\). The unary computation applies unchanged, since with a single \(P\)
+source the twisted Hom over \(\cB\) compares by the same filtration to
+\(\Hom_Q(P,\cM)\). In particular \(e=\pi D\) satisfies \(e^2=0\), and
+\eqref{eq:fiber} is again minimal, finite on cohomology and nonzero.
+
+\begin{lemma}[Polynomial leaves]\label{lem:polyleaf}
+In a projected composition over \(\cB\) arising in \eqref{eq:twist} or the
+transferred unary Hom differential, every term with \(L\ge3\)
+vanishes if one leaf is a pure polynomial. The same vanishing holds
+for a composite followed by \(h\) with at least two leaves.
+\end{lemma}
+
+\begin{proof}
+The representative of the polynomial is a central scalar on the
+resolution. Its label matrix simply specifies the intermediate
+indices. At its first multiplication the other input is an included
+class or belongs to \(\im h\). At a node followed by \(h\),
+\(S\)-linearity and \(hi=h^2=0\) kill the term. At a root followed
+by \(\pi\) in a tree with at least three leaves the other input is
+in \(\im h\), and \(\pi h=0\).
+\end{proof}
+
+\section{A periodic diagonal and its deformation in one coordinate}\label{sec:s15}
+
+We first solve the comparison for all occurrences of a fixed exterior
+letter. In one cyclic factor let \(u,v\) denote the two copies of the
+truncated logarithm. The diagonal action on the target sends \(y\)
+to \(F_g(u,v)\). Let \(B,C\) be commuting even strictly triangular
+matrices on the two separate label factors, with
+\(B^7=C^7=0\). Their entries are polynomials in the translations.
+For the moment these translations are read on the common source of
+the diagonal. Put
+\[
+ U=u+B,\quad V'=v+C,\quad w=F_g(u,v)+B+C.
+\]
+By \eqref{eq:log}, \(F_g(-B,-C)=-B-C\), since a nonzero monomial in \(B,C\)
+has total exponent at most twelve. We can therefore write
+\[
+ \begin{aligned}
+ L&=\frac{F_g(u,v)-F_g(-B,v)}{u+B},&
+ R&=\frac{F_g(-B,v)-F_g(-B,-C)}{v+C},\\
+ w&=UL+V'R .
+ \end{aligned}
+\]
+The fractions stand for polynomial divided differences formed before
+substitution. In particular no nilpotent element is inverted. Both
+\(L,R\) are \(1\) plus terms of degree \(p-1\) in \(u,v,B,C\), so
+\(L^p=R^p=1\) in the truncated commuting algebra. Put
+\[
+ A=UL,\quad A'=V'R,\qquad
+ C_0=LR\sum_{i=0}^{p-2}(-1)^i A^{p-2-i}(A')^i .
+\]
+The odd--odd and the two mixed parity cases of the chain equation
+will use the identities
+\begin{equation}\label{eq:identities}
+ \begin{aligned}
+ wC_0&=R U^{p-1}-L(V')^{p-1},\\
+ U^{p-1}-V'C_0&=Lw^{p-1},\\
+ (V')^{p-1}+UC_0&=Rw^{p-1}.
+ \end{aligned}
+\end{equation}
+Indeed multiplication by \(A+A'\) telescopes the alternating sum to
+\(A^{p-1}-(A')^{p-1}\). For the second identity, expand
+\(L(A+A')^{p-1}\) using \(\binom{p-1}{i}=(-1)^i\) in \(k\).
+Its initial term is \(L^pU^{p-1}=U^{p-1}\) and the remaining terms
+sum to \(-V'C_0\). Expanding \(R(A+A')^{p-1}\) from the other end
+gives the third identity.
+
+\begin{lemma}[Deformed diagonal]\label{lem:diagonal}
+On the generator \(u_n\) sum the tensors \(u_a\otimes u_b\),
+\(a+b=n\), with coefficients given by the table below. All translations
+act first on the source.
+\begin{equation}\label{eq:diagonal}
+ \begin{array}{c|cc}
+       & b\text{ even}&b\text{ odd}\\\hline
+ a\text{ even}&1&R\\
+ a\text{ odd}&L&C_0
+ \end{array}
+\end{equation}
+Extend by diagonal \(Q\)-linearity in the given coordinate.
+This map intertwines the alternating source coefficients \(w,w^{p-1}\)
+with the tensor differential for \(U,U^{p-1}\) and \(V',(V')^{p-1}\).
+Translation by two on either target index agrees on the map with
+translation on the source.
+\end{lemma}
+
+\begin{proof}
+For each translation monomial in a coefficient, first lower the
+source index by the indicated even amount and then take the table
+sum on the residual index. A negative index contributes zero.
+Applying translation in the first target reindexes the surviving
+summands by \(a\mapsto a-2\), without changing parity. The same
+argument works with \(b\). Thus all three translations agree,
+including at indices zero and one. In several coordinates we apply
+this convention to the entire translation monomial before taking the
+tensor of the coordinate sums.
+
+Compare coefficients at a fixed target pair of indices after taking
+one differential. An even--even target receives \(UL+V'R\), agreeing
+with \(w\) from an odd source. An odd--odd target receives
+\(RU^{p-1}-L(V')^{p-1}\), agreeing with \(wC_0\).
+For an even source the odd--even target receives \(U^{p-1}-V'C_0\)
+and the even--odd target receives \((V')^{p-1}+UC_0\).
+By \eqref{eq:identities} these equal \(Lw^{p-1}\) and \(Rw^{p-1}\) respectively.
+The minus signs occur when the first target index is odd. This gives
+the chain identity, with missing lower-boundary summands zero.
+\end{proof}
+
+For \(B=C=0\) write \(\rho:P\to P\otimes_k P\) for the tensor of
+the four diagonals, using signed interchange to group the first and
+second outputs. Then
+\[
+            q\rho=1,\qquad (1\otimes\epsilon)\rho=1 .
+\]
+Indeed all corrections to the linear part of \(F_g\) involve both
+variables. With first factor augmented the coefficient \(R\)
+specializes to \(1\), and with second factor augmented \(L\)
+specializes to \(1\). The map \(\rho\) has bound zero in \eqref{eq:bound}.
+For an odd--odd splitting the input weight exceeds the two generator
+weights by \(p-2\), and every term of \(C_0\) has degree \(p-2\)
+plus a nonnegative multiple of \(p-1\). The other three entries
+have only degrees divisible by \(p-1\).
+
+\subsection*{Which twists the diagonal compares}
+
+Keep the projection of \(e\) to the single exterior variable \(s_i\).
+Write the resulting operator as
+\[
+              e_0+A_i s_i,\qquad e_0=\bar e ,
+\]
+where \(e_0\) is odd and \(A_i\) is an even strictly triangular
+matrix over \(S\). With label operators first, the sign convention is
+\[
+ (A_i\otimes s_i)(v\otimes x)=(-1)^{|v|}A_i v\otimes s_i x
+\]
+with the polynomial factors of the matrix entries acting on the
+resolution. After the signed interchange that groups two labels, an
+insertion on either resolution has the common sign
+\((-1)^{|v|+|v'|}\) from the two labels. An insertion on the second
+resolution has in addition the sign from the first resolution input.
+Since \(e^2=0\), we have \(e_0^2=0\) and \(e_0A_i=A_i e_0\).
+Each parity has \(m\le7\) labels, so \(A_i^7=0\).
+
+\begin{lemma}\label{lem:substitution}
+The normalized lift of \(e_0+A_i s_i\) is obtained by adding \(e_0\)
+and replacing \(y_i\) by \(y_i+A_i\) in \(d_*\).
+For the pair of inputs the same prescription works with
+\[
+ B=A_i\otimes1,\qquad C=1\otimes A_i,\qquad
+ e_{0,2}=e_0\otimes1+1\otimes e_0
+\]
+and parameter \(B+C\). The deformed diagonal in coordinate \(i\)
+and the undeformed diagonals elsewhere compare this pair model to
+the tensor of the single models.
+\end{lemma}
+
+\begin{proof}
+For a parameter \(A_i\) the change in \(d_*\) is
+\[
+ A_i c_i+
+ \sum_{j=2}^{6}\binom{p-1}{j}A_i^j y_i^{p-1-j}t_i b_i .
+\]
+The linear coefficient is \(c_i\) since \(p-1=-1\) in \(k\).
+The terms in the sum are killed by both \(\pi\) and \(h\).
+The square of the modified operator is still \(\sum_j y_j^p t_j\),
+since \((y_i+A_i)^p=y_i^p\) and the cross terms with \(e_0\)
+cancel. Its twist therefore solves \eqref{eq:twist} with the prescribed
+projection and normalization. The recursion in block distance is
+unique.
+
+For the two labels, \((B+C)^{13}=0\) by \(B^7=C^7=0\).
+The expansion now stops at order twelve and the same calculation
+applies because \(p\ge17\). The label differential \(e_{0,2}\)
+commutes with both parameters. Since all translation actions agree
+on \eqref{eq:diagonal}, Lemma~\ref{lem:diagonal} gives the desired comparison.
+When there are no exterior letters the comparison reduces to \(\rho\).
+\end{proof}
+
+\section{Extending the tensor comparison to mixed terms}\label{sec:s16}
+
+The one-coordinate formulas have to coexist with paths containing
+several different exterior letters. A term containing such letters
+may eventually have polynomial output. To distinguish its origin
+from its output we keep three marks throughout the construction.
+
+\subsection*{Marking the input monomials}
+
+Attach to a monomial \(t^a s^\beta\) of \(e\) the commuting factor
+\(\mathbf z^a\mathbf x^\beta \lambda\), using independent variables
+of degree zero. A product of these factors records a triple
+\((a,B,k')\) of total polynomial exponents, total exterior exponents
+and number of original leaves. In particular \(B_i\) may exceed one.
+The identity \(e^2=0\) persists with the marks, since all nonzero
+products contributing to the same monomial have the same three
+marks. A zero product due to a repeated exterior letter stays zero.
+
+Form the normalized lift \(D=i e-hD^2\) with these factors retained.
+It still solves \(\partial D=-D^2\). In fact let
+\(Z_D=\partial D+D^2\). The side conditions and the recursion give
+\(hZ_D=0\). The unary count of Lemma~\ref{lem:leaves}, applied with
+\(l<p\), and the marked equation \(e^2=0\) give \(\pi Z_D=0\).
+Differentiation gives
+\[
+       \partial Z_D=Z_D D-D Z_D,\qquad
+                  Z_D=h(Z_D D-D Z_D).
+\]
+Strict triangularity forces \(Z_D=0\) by induction on block distance.
+All sums at a fixed matrix entry are finite.
+
+\subsection*{The comparison and its invariants}
+
+On the pair of labels use one copy of \(P\) for each \(v_i\otimes v_j\).
+Denote this graded module with its shifted resolution differential
+and a twist \(\theta U'\) by \(\cW\). Write
+\[
+ \cD=\Hom_Q(P,P\otimes_k P),\qquad
+ T=\theta D\otimes1+1\otimes\theta D .
+\]
+Here \(T\) denotes the perturbation of the target differential.
+Matrices over \(\cB\) act on shifted copies by the signed label
+convention of Section~\ref{sec:s11}. Matrices of comparison maps have
+entries in \(\cD\) with the same convention.
+
+\begin{proposition}\label{prop:marked}
+There are a normalized degree-one twist \(U'\) over \(\cB\)
+and a degree-zero comparison
+\(R':\cW\to\cM\otimes_k\cM\) satisfying
+\begin{equation}\label{eq:comparison}
+ \begin{aligned}
+ \partial U'&=-(U')^2,\qquad hU'=0,\\
+ \partial R'&=R'\theta U'-T R' .
+ \end{aligned}
+\end{equation}
+Both matrices weakly decrease the two block indices separately and
+strictly decrease at least one, except for the diagonal
+\(R'_0=\rho\) on each pair. The comparison is a quasi-isomorphism.
+For every mark \((a,B,k')\) the weight drops lie in
+\begin{equation}\label{eq:drops}
+                      pa+B-(p-1)\mathbb N^4.
+\end{equation}
+The number \(k'\) is at most the total decrease of the two block
+indices. After removing the label shifts the operation degrees are
+\[
+ \begin{array}{ll}
+ 2\sum_i a_i+\sum_i B_i+1-k' &\text{in }U',\\
+ 2\sum_i a_i+\sum_i B_i-k'   &\text{in }R'.
+ \end{array}
+\]
+For marks with exterior support in at most one coordinate the
+matrices are the ones in Lemma~\ref{lem:substitution}.
+\end{proposition}
+
+\begin{proof}
+\emph{Prescribed entries.}
+Use Section~\ref{sec:s15} for each exterior support of size at most
+one. The prescriptions agree at empty support. They satisfy \eqref{eq:comparison}
+coefficient by coefficient. Indeed we may scale the polynomial
+variables in the coefficients of \(e\), scale each exterior letter
+and multiply \(e\) by the leaf variable. The translations representing
+the Ext letters themselves are left unchanged. The calculation of
+Section~\ref{sec:s15} still applies, and multiplication of marks
+can only increase their supports.
+
+For \eqref{eq:drops}, replacing one factor \(u\) or \(v\) in a coefficient of
+\eqref{eq:diagonal} by a parameter removes a weight increase of one in that
+coordinate and adds the drop of the polynomial translations.
+This adds exactly \(p a_{\rm leaf}+\mathbf e_i\) to the bound.
+All further weight increases are multiples of \(p-1\), as in the
+calculation for \(\rho\). Each parameter uses one decreasing step
+on its own label. The translation contributes its polynomial degree.
+The degree formulas also follow by telescoping label degrees along
+the two paths, since every original twist leaf has total degree one.
+For \(D\) the same properties follow from \eqref{eq:twist}.
+
+\medskip
+\noindent\emph{Primitives with controlled weights.}
+The map
+\[
+           \cB\longrightarrow\cD,\qquad f\longmapsto\rho\theta f
+\]
+is a quasi-isomorphism. Postcomposing with \(q\) gives \(\theta\)
+because \(q\rho=1\), and postcomposition with \(q\) is a homotopy
+equivalence by Section~\ref{sec:s10}. Use the cohomology projection
+\(\pi_1q\) on \(\cD\), where \(\pi_1\) is the original projection
+of \(A_1\) by augmentation. Then \(\pi_1\theta i=1\).
+A boundary in \(\cD\) satisfying \eqref{eq:drops} has a primitive satisfying
+the same bound. Split by \(\rho q\), contract the kernel of \(q\)
+by the bound-zero contraction of Section~\ref{sec:s10}, and use the
+weight-preserving contraction of \(A_1\) on the other summand.
+The maps \(q,\rho\) both have bound zero. This proves the assertion
+about primitives and also shows that projection respects \eqref{eq:drops}.
+
+\medskip
+\noindent\emph{Induction on total block distance.}
+At distance \(b>0\) fix a mark of mixed exterior support still to
+be treated. Write the known expressions at this distance and mark as
+\[
+        Y=[(U')^2]_b,\qquad
+        Z=[TR'-(R'-\rho)\theta U']_b .
+\]
+Only strictly smaller distances of the unknown matrices occur on
+the right. The equations to be solved are
+\[
+       \partial U'_b=-Y,\qquad
+       \partial R'_b=\rho\theta U'_b-Z .
+\]
+The lower-distance equations give
+\[
+                  \partial Y=0,\qquad \partial Z=-\rho\theta Y .
+\]
+For the first identity the two cubic terms cancel. For the second,
+suppress the extraction of distance and mark and compute
+\[
+ \begin{aligned}
+ \partial(TR')&=-T^2 R'-T(R'\theta U'-TR')=-TR'\theta U',\\
+ \partial((R'-\rho)\theta U')
+      &=(R'\theta U'-TR')\theta U'-(R'-\rho)\theta((U')^2)\\
+      &=\rho\theta((U')^2)-TR'\theta U' .
+ \end{aligned}
+\]
+The subtraction gives the asserted sign.
+
+Injectivity in cohomology of \(\rho\theta\) makes \(Y\) a boundary.
+Consequently \(\partial hY=Y\) by \eqref{eq:retract}. The element
+\(Z+\rho\theta hY\) is closed. Set
+\[
+        z=\pi_1 q(Z+\rho\theta hY),\qquad U'_b=-hY+i z .
+\]
+We have \(\partial U'_b=-Y\), \(hU'_b=0\), and
+\(\rho\theta U'_b-Z\) is a cycle with zero cohomology projection.
+Choose its primitive \(R'_b\) as above. This solves both equations
+at the given distance and mark.
+
+All products use matching intermediate labels. Their paths concatenate
+and their marks add. The contractions, lifts and projections act
+entrywise, and each primitive lowers degree by one. Hence the
+procedure preserves \eqref{eq:drops}, both degree formulas and the bound on
+\(k'\). More precisely, expanding any nonzero term gives two paths
+of original entries of \(e\), with a stationary label allowed whenever
+only the other input moves. This follows inductively from matrix
+multiplication and from the powers of the separate parameter matrices
+in \eqref{eq:diagonal}. No choice of primitive inserts an extra label step.
+
+This completes the finite induction. On a diagonal subquotient
+\(R'\) is \(\rho\), a quasi-isomorphism of resolutions. The finite
+block filtration gives the same conclusion for \(R'\).
+\end{proof}
+
+\subsection*{What survives the projection of the pair twist}
+
+Put \(w'=\pi U'\). Equations \eqref{eq:retract} and \eqref{eq:comparison} give
+\(U'=i w'-h(U')^2\), so we can expand \(U'\) using entries of \(w'\)
+as new leaves. A path in this expansion may have length
+\(2(l-1)\), even though a path for \(D\) has length at most \(l-1\).
+We first bound the original marks of each new leaf.
+
+For a term with mark \((a,B,k')\) and output
+\(t^{a+d}s^{b'}\) put \(b'_*=\sum b'_i\). The drop bound \eqref{eq:drops} gives
+\(p d_i=B_i-b'_i-(p-1)j_i\) for \(j_i\ge0\).
+Set \(n_i=d_i+j_i\), \(n=\sum n_i\), \(j=\sum j_i\). Equating
+the operation degree in Proposition~\ref{prop:marked} to
+\(2\sum_i(a_i+d_i)+b'_*\) gives
+\begin{equation}\label{eq:paircount}
+ \begin{aligned}
+ n_i&=(B_i-b'_i+j_i)/p\in\mathbb N,\\
+ k'-1&=(p-2)n+j,\qquad
+             \sum_i B_i-b'_* =pn-j .
+ \end{aligned}
+\end{equation}
+Here \(\mathbb N\) includes zero. The numerator of \(n_i\) is a
+multiple of \(p\) and at least \(-1\). These are the degree and
+weight equations of \eqref{eq:degree} with a degree-zero comparison as the extra
+leaf. Since \(k'\le2(l-1)\le26\) and \(p\ge17\), we have \(n\le1\).
+
+For polynomial output each nonzero \(B_i\) requires \(n_i\ge1\).
+Thus the exterior mark is supported in at most one coordinate.
+Lemma~\ref{lem:substitution} computes every such term, giving
+\begin{equation}\label{eq:pairpoly}
+                \overline{w'}=\bar e\otimes1+1\otimes\bar e.
+\end{equation}
+For output with just the letter \(s_i\), the ordinary coefficient
+from that lemma is \(A_i\otimes1+1\otimes A_i\). Any other term
+must have mixed mark. If \(n=0\), \eqref{eq:paircount} would give \(B_h\le b'_h\)
+for every \(h\), excluding mixed support. Thus \(n=1\),
+\(k'\ge p-1\), and
+\begin{equation}\label{eq:paircost}
+                       k'+\sum B_i=2p.
+\end{equation}
+There is exactly one exceptional coordinate \(h\) with \(n_h=1\).
+Outside it there is at most one original exterior letter in total,
+since \(B_j\le b'_j\) wherever \(n_j=0\). This last restriction
+will control the parity cost of a mixed entry.
+
+\section{Counting the remaining unary terms}\label{sec:s17}
+
+We now transfer maps from the model on pairs to the model on single
+labels. On the matrix space
+\[
+     \Hom_k(V\otimes_k V,V)\otimes_k\cB
+\]
+use the internal differential with the label sign and perturb it on
+a homogeneous map \(f\) by \(Df-(-1)^{|f|}f U'\). The square is
+zero by the twist equations. Applying \(\theta\) entrywise gives a
+quasi-isomorphism to \(\Hom_Q(\cW,\cM)\). Indeed the sum of the input
+block indices minus the output block index filters both complexes,
+and the comparison on each subquotient is a sum of shifts of
+Lemma~\ref{lem:B}.
+
+Apply the finite perturbation formula of Section~\ref{sec:s11} over
+\(\cB\). The resulting coefficient space is \(E\). We will show
+that projecting it to \(S\) gives a chain map to
+\(\Hom_S(F\otimes_S F,F)\). The two-leaf terms already have the
+right form by \eqref{eq:pairpoly}. We must exclude every longer term with polynomial
+output, including those whose Hom input contains exterior letters.
+
+\subsection*{Two kinds of path bounds}
+
+\begin{lemma}\label{lem:jordan}
+For each \(i\), a strictly decreasing path of nonzero entries of
+\(A_i\) within one parity has at most five edges.
+\end{lemma}
+
+\begin{proof}
+If there are at most six labels of that parity the assertion follows
+at once. Otherwise there are seven, and a path of length six would
+visit all seven in order. Over the fraction field the restriction of
+\(A_i\) would be a single nilpotent Jordan block. Indeed the extreme
+entry of its sixth power is the product of the six consecutive
+entries, which is nonzero.
+
+Its invariant subspaces in this basis are precisely the initial
+segments. A vector with last nonzero coordinate \(d\) generates the
+first \(d\) coordinates under successive powers, since its successive
+last coefficients are products with the nonzero consecutive entries.
+Choose the largest such \(d\) in an invariant subspace.
+As \(A_i\) commutes with \(\bar e\), the generic kernel of \(\bar e\)
+in this parity is an initial segment. Its polynomial kernel is the
+intersection of this segment with the free module, because the target
+is torsion-free. It is therefore a split summand. This contradicts
+\eqref{eq:cycles} for \(F\), since the bottom generator represents a nonzero
+even class and neither cycle bundle can split.
+\end{proof}
+
+\begin{lemma}\label{lem:parity}
+In a list with equally many labels of either parity, length at most
+\(14\) and at least five runs, a decreasing path with at most zero,
+one or two parity changes has respectively at most \(6,11,12\)
+edges. If an edge has cost two for equal parities and one for
+opposite parities, every path has cost at most \(22\).
+\end{lemma}
+
+\begin{proof}
+There are at most seven labels of either parity, giving the first
+bound. Deleting a label can decrease the number of runs by at most
+two. A path with at most one change has at most two runs, so it
+must omit at least two labels. This leaves at most twelve vertices
+and eleven edges. With at most two changes at least one label is
+omitted, giving at most twelve edges. For the last assertion insert
+the omitted labels as in Section~\ref{sec:s13}. The cost cannot
+decrease, and on the full list it is \(2(N-1)-(R-1)\le22\).
+\end{proof}
+
+These bounds are exact. For instance the list
+\(00000\,1\,0\,111111\,0\) is balanced with five runs. Omitting
+the second and fifth runs leaves a path with one change and eleven
+edges. Omitting just the second run leaves two changes and twelve
+edges. A single parity gives six edges, and the full list has cost
+\(22\). Section~\ref{sec:s22} records the enumeration of all
+\(4{,}468\) lists satisfying the hypotheses. The argument below uses
+only the proved bounds.
+
+\subsection*{The projected Hom differential}
+
+\begin{proposition}\label{prop:projection}
+In the transferred unary Hom differential every term with polynomial
+output and more than two leaves vanishes. Projection of coefficients
+to \(S\), followed by \(S\)-bilinear extension on labels, gives a
+chain map to \(\Hom_S(F\otimes_S F,F)\).
+\end{proposition}
+
+\begin{proof}
+A term contains a single Hom leaf. The other \(L-1\) leaves lie on
+two paths, one using \(w'\) on pairs of labels and one using \(e\)
+on single labels. Here we count entries of \(w'\) as single leaves,
+regardless of their original marks. Expanding both normalized twists
+and counting the homotopies between successive insertions gives
+\(L-2\) homotopies, just as in Section~\ref{sec:s11}. Thus
+\[
+                  L\le 1+2(l-1)+(l-1)\le40 .
+\]
+With \(B_i\) now counting the exterior exponents of these new leaves,
+exact preservation of weight over \(\cB\) gives, for polynomial output,
+\[
+              L-2=(p-2)n,\qquad B_i=p n_i,\qquad n=\sum n_i .
+\]
+Suppose \(L>2\). By Lemma~\ref{lem:polyleaf} every leaf contains at
+least one exterior letter. Since \(2+3(17-2)>40\), we have \(n=1\)
+or \(n=2\).
+
+\medskip
+\noindent\emph{One active coordinate, \(n=1\).}
+Here \(L=p\) and there are exactly \(p\) letters, all equal to some
+\(s_i\). Thus every leaf has precisely this one letter.
+If all pair entries are ordinary, each acts by \(A_i\) on just one
+of the two labels. Each of the resulting three individual paths has
+at most five edges by Lemma~\ref{lem:jordan}. This gives
+\(L\le1+3\cdot5=16<p\).
+
+Suppose a pair entry with mixed original mark occurs. The output
+path still has at most five edges. At least \(p-6\) pair entries
+are therefore required. A mixed one uses at least \(p-1\) original
+steps by \eqref{eq:paircount}. Two would use \(2(p-1)>26\), more than the total
+available in the two inputs. Hence exactly one pair entry is mixed.
+
+Count one unit of cost for every original input step and one for
+each of its exterior letters. The mixed entry costs \(2p\) by \eqref{eq:paircost}.
+Each of the other \(p-7\) or more ordinary entries costs two. Thus
+the two input paths together must cost at least
+\[
+                     2p+2(p-7)\ge54 .
+\]
+To bound the same quantity above, expand the mixed entry into the
+original paths of Proposition~\ref{prop:marked}. The matching
+intermediate labels allow us to concatenate these paths with the
+ordinary steps on either side. Inside the mixed entry there is at
+most one letter outside the exceptional coordinate of \eqref{eq:paircost}.
+Squarefreeness of each original exterior monomial therefore allows
+at most one step with two letters, and no step with three. Outside
+that entry every ordinary step separately has just one letter,
+even if its coordinate differs from the exceptional one.
+
+For a step with zero or one letter the Ext degree
+\(1+d_{\rm in}-d_{\rm out}\) shows that the cost is one for a
+parity change and two otherwise. A two-letter step changes parity
+and adds two to this rule. Lemma~\ref{lem:parity} gives total cost
+at most \(2\cdot22+2=46\), a contradiction.
+
+\medskip
+\noindent\emph{Two units of weight, \(n=2\).}
+Now \(L=2p-2\), and the number of exterior letters is \(2p\).
+They must occupy two distinct coordinates, since a single letter
+cannot occur twice on the same leaf and \(2p>L\).
+Every leaf has one or two letters, and exactly two leaves have two.
+For a twist entry one letter preserves total label parity and two
+letters reverse it.
+
+There are at least
+\[
+                     L-1-13=2p-16
+\]
+pair steps, since the output path has at most thirteen. A one-letter
+pair step with mixed original mark would use at least \(p-1\)
+original steps. Each remaining pair step costs at least one original
+step. Their number of original steps would thus be at least
+\[
+                (2p-16)+(p-2)=3p-18>26 .
+\]
+Consequently every one-letter pair step is ordinary, moves only one
+input and preserves its parity. A two-letter pair step reverses
+total parity, so exactly one of the two individual labels changes
+parity. The other may move without changing parity.
+
+Suppress stationary labels in the projections of the pair path.
+Together with the output this gives three strictly decreasing
+paths with at most two parity changes in total. A double letter
+at the Hom leaf can only reduce this number. Lemma~\ref{lem:parity}
+bounds the sum of the three lengths by
+\[
+                      \max\{6+11+11,6+6+12\}=28 .
+\]
+Each twist leaf uses at least one edge, whereas
+\(L-1=2p-3\ge31\). This is impossible.
+
+Only the two-leaf compositions remain. Their exterior-free
+coefficients are exactly the output differential \(\bar e\) and,
+by \eqref{eq:pairpoly}, the input differential \(\bar e\otimes1+1\otimes\bar e\).
+All surviving scalar coefficients are even, so the Hom and tensor
+signs are precisely those over \(S\). This proves the assertion.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:C}]
+Use the lift \(m\) of the cup product from
+Section~\ref{sec:s12}, now for the choice of \(\cM\) in
+Section~\ref{sec:s14}. Lifting \(m\) over \(Q\) required only
+projectivity and the comparison \(f\), so it is available independently
+of the short length test. Compose with \(R'\) to obtain a cycle
+\(mR'\) in \(\Hom_Q(\cW,\cM)\). By the filtered quasi-isomorphism
+at the beginning of this section, represent its class by a cycle in
+the twisted matrix complex over \(\cB\). Apply \(\Pi\) from
+Section~\ref{sec:s11} and the projection of
+Proposition~\ref{prop:projection}. We obtain a degree-zero
+\(S\)-bilinear chain map on \(F\).
+
+It remains to verify the two unit actions. Fix the first-block unit
+in either slot. No strictly decreasing path starts at that label,
+and a stationary step leaves it unchanged. This holds also for the
+mixed entries, since the primitives in Section~\ref{sec:s16} are
+chosen entrywise on the same paths. Thus \(U'\) and \(R'\) respect
+the restricted inputs. Restriction commutes with \(\theta\), the
+entrywise contractions and the perturbations. All bounds of
+Proposition~\ref{prop:projection} continue to hold with that input
+path stationary.
+
+Over \(Q\), the restricted \(mR'\) is homotopic to the corresponding
+discard map after \(R'\) by Section~\ref{sec:s12}. This composite is
+triangular on the remaining label and has identity diagonal by \eqref{eq:diagonal}.
+The comparison by \(\theta\) is a quasi-isomorphism also on the
+subcomplex of triangular matrices. Filter by the difference of the
+remaining input and output block indices. The subquotients again
+compare by shifts of \(\theta\), and the perturbations strictly
+increase the difference. We can therefore represent the discard
+composite by a triangular cycle over \(\cB\) whose diagonal entries
+represent the identity. Injectivity in the full Hom cohomology makes
+this cycle homotopic there to the restriction of our chosen lift.
+
+The map \(\Pi\) preserves triangularity, and every perturbation
+correction strictly lowers the output relative to the remaining
+input. The projected diagonal is therefore the identity. The
+projected difference of the two representatives is an \(S\)-linear
+homotopy boundary, which vanishes modulo \(\fm\) by minimality.
+Both unit actions on the fiber are triangular with diagonal one in
+the same order. Their average is invertible. The unit label is a cycle,
+so Theorem~\ref{thm:A} yields \(N\ge16\), contradicting the standing
+assumption. This proves the uniform range \(p\ge17\). The length
+criterion was proved in Proposition~\ref{prop:short}.
+\end{proof}
+
+\part{Transfer, auxiliary bounds and nonformality}
+
+\section{A transfer criterion at every odd prime}\label{sec:s18}
+
+The next argument uses only degree-one classes on the quotient.
+For \(Y=X/G\) write \(s_i\in H^1(Y;k)\) for the class of the
+\(i\)-th coordinate cover. The coefficient exact sequence for
+\(\Z/p^2\) identifies the lifting condition in
+Proposition~\ref{prop:criterion} with the vanishing of the four
+ordinary mod-\(p\) Bocksteins.
+
+\begin{proof}[Proof of Proposition~\ref{prop:criterion}]
+Work on one path component where the product is nonzero. The classifying map of
+the cover lifts up to homotopy to \(B((\Z/p^2)^4)\). This follows by
+representing degree-one classes by homomorphisms of the fundamental group, or
+directly by labeling edges of the singular simplicial set by the values of a
+representing 1-cocycle. The cocycle identity gives the multiplication relation
+on every triangle and hence a map to the group nerve. Changing the cocycle by a
+coboundary changes the chosen vertex lifts of the resulting cover.
+
+Consequently the original cover is the pullback, in this simplicial description, of
+\[
+           B((p\Z/p^2)^4)\longrightarrow B((\Z/p^2)^4).
+\]
+Use the same contractible free space for the two classifying spaces so this map
+is a covering. The simplicial pullback gives the ordinary singular simplices
+upstairs by unique lifting from the initial vertex.
+
+For a cyclic factor the mod-\(p\) cohomological transfer sends the degree-one
+homomorphism \(p\mapsto1\) on the subgroup to the degree-one homomorphism
+\(1\mapsto1\) on the full cyclic group. Indeed the lifts of a generator loop
+from the \(p\) vertices concatenate to the subgroup loop \(p\), and transfer
+evaluates by summing those lifts.
+
+On a product cover the transfer of an external product is the external product
+of the transfers. In the ordered cup formula every tuple of lifts is selected
+independently by its starting vertices, and specifying a starting vertex on any
+of the factor faces selects the unique lift of that factor simplex. The sum
+factors. Transfer commutes with pullback by the same lift description. Thus the
+product of the four pulled-back subgroup classes on \(X\) transfers to
+\(s_1s_2s_3s_4\), hence is nonzero.
+
+In each degree a relation among distinct squarefree monomials can be multiplied
+by the complementary monomial to isolate any one coefficient. Graded
+commutativity and odd characteristic kill repeated factors. The resulting
+sixteen classes are linearly independent. Classes constructed over the chosen
+component may be extended by zero over the other components. Taking the global
+unit preserves independence, as restriction shows. The same proof works in any
+rank with the corresponding hypotheses.
+\end{proof}
+
+\section{Two distinctions about chain products}\label{sec:s19}
+
+\begin{example}[An associative product whose average loses homotopy associativity]\label{ex:clifford}
+Let \(D_0=\Lambda_k(v_1,v_2,v_3,v_4)\) on degree-one cycles,
+\(z=v_1v_2+v_3v_4\). Adjoin odd degree-one generators \(u_i\) to \(S\otimes
+D_0\) with \(du_i=t_i\), anticommuting with distinct odd generators, but with
+\(u_1^2=u_2^2=z\), \(u_3^2=u_4^2=0\).
+
+This is an associative algebra. To check that ordered squarefree words form a
+free basis over \(S\), observe that adjoining an odd generator to the preceding
+graded algebra with relation \(ua=(-1)^{|a|}au\) gives a skew polynomial ring by
+the parity automorphism. Its monic square relation with invariant even central
+constant admits unique remainder of degree below two by division. Each
+differential respects the new relations by the Leibniz rule. On the basis the
+underlying differential is the ordinary Koszul differential, so this is a
+minimal free module with cohomology \(D_0\) and graded-commutative cohomology
+product.
+
+Modulo \(\fm\) the product and its opposite differ on \((u_1,u_1)\) by \(2z\),
+ruling out an \(S\)-linear homotopy. For their average \(\circ\),
+\[
+ (u_1\circ u_2)\circ(u_1u_2)=-z^2\ne0,
+ \qquad u_1\circ(u_2\circ(u_1u_2))=0 .
+\]
+Indeed \(z^2=2v_1v_2v_3v_4\). These values persist modulo \(\fm\) where the
+differential is zero, so even homotopy associativity is lost.
+Theorem~\ref{thm:A} nevertheless applies to the original binary map.
+\end{example}
+
+\begin{example}[A product with nonzero null-homotopic associator]\label{ex:nonstrict}
+Take the ordinary \(K\otimes_k\Lambda(v)\), \(|v|=1\), with the second through
+fourth Koszul factors temporarily suppressed. On the first factor with
+\(e=e_1\), \(de=t_1\), set a degree-minus-one bilinear map \(h(e,v)=e\), zero on
+other pairs of the basis \(1,e,v,ev\). With ordinary product \(m\), put
+\(m_1=m+\partial h\). The ordered pair \((e,v)\) gains \(t_1\) and the reversed
+pair gains zero.
+
+The average has correction \(\partial((h+h\sigma)/2)\). Both products are
+homotopy associative by the formula in Section~\ref{sec:s1} applied to the
+change from \(m\). For the average, written \(\circ\), one obtains
+\[
+           (e\circ v)\circ v-e\circ(v\circ v)=t_1v/2 .
+\]
+Tensoring with the other three ordinary factors preserves these identities.
+
+The associated exterior filtration for \(F\otimes K\) has the four new Koszul
+letters, and subtracting the old letter from each new one gives closed
+representatives. The first coefficient cohomology is \(\Lambda(v)\) with all
+variables acting by zero. Writing \(g_i\) for a new letter, the classes
+represented by \(v\) and \(g_i-e_i\) generate the first page with its ordinary
+exterior product. The derivation rule makes the page of dimension \(32\)
+permanent.
+\end{example}
+
+\section{Bounds without multiplication and the rational comparison}\label{sec:s20}
+
+\subsection*{A polynomial bound without a product}
+
+\begin{proposition}\label{prop:twelve}
+A finite graded free minimal differential \(S\)-module with finite
+nonzero cohomology has rank at least twelve, even without a product.
+Consequently the complexes in Proposition~\ref{prop:lower} satisfy
+\(N\ge12\) if \(l<p\), and \(N\ge\min\{12,p+1\}\) in general.
+\end{proposition}
+
+\begin{proof}
+Shift the least basis degree to zero. A bottom generator is a cycle
+and represents a nonzero class by minimality. Thus \eqref{eq:cycles},
+nonsplitting of both kernels and the two extreme splittings of
+Lemma~\ref{lem:extreme} apply with that generator in place of the
+unit. Each nonsplit remainder has rank at least two, giving
+\[
+                  m\ge2+2+2=6,\qquad \rk_S F=2m\ge12 .
+\]
+For a bounded finite free \(Q\)-complex with \(l<p\), apply
+Proposition~\ref{prop:unary}. In general, suppose
+\[
+                         N<\min(12,p+1).
+\]
+The Euler characteristic is divisible by \(p^4\) since every free
+term has dimension a multiple of \(p^4\). Its absolute value is at
+most \(N<p^4\), so it vanishes. Now \(N\) is even and \(N\le p\)
+implies \(l\le N<p\), contradicting the first bound.
+\end{proof}
+
+\subsection*{Continuous free actions}
+
+We justify the same Euler divisibility for the cochains of a free
+action without assuming that the action is cellular.
+Take \(L=\cM\) from \eqref{eq:model}, a bounded-above free model with bounded
+cohomology. Replace \(L\) by its smart truncation bounded on both sides, denoted
+\(L'\), with finite-dimensional terms.
+
+Dualize over \(k\) with contragredient action. The dual of \(\Hom_Q(P,L')\)
+identifies with \(P\) (as a right resolution by inversion) tensored over \(Q\)
+with \((L')^*\), up to the usual dual complex signs. Termwise this is evaluation
+for finite free modules and the diagonals are finite.
+
+Resolve \((L')^*\) by a bounded-above finite-per-degree free complex using
+\eqref{eq:model} with shifted degrees. In the tensor, resolving either input
+gives the same cohomology by the bounded-above double complex comparison.
+
+Minimize the new resolution from the highest target degree downward. A unit
+matrix entry splits off a contractible pair by row and column operations, since
+adjacent maps vanish on the corresponding components by square zero. All degrees
+stabilize after finitely many steps, giving a minimal resolution and a
+degreewise sum of contractible pairs. After minimizing, tensor with \(k\) gives
+zero differential. Thus its total rank is finite by \eqref{eq:finite} and
+duality. Dualizing this bounded free resolution gives a bounded free model for
+\(L'\), since \(Q^*\cong Q\). In particular the Euler characteristic of \(C\) is
+a multiple of \(p^4\). This proves the applicability of
+Proposition~\ref{prop:twelve} to free actions. We shall supply the remaining
+bound \(N\ge6\) in Section~\ref{sec:s22}.
+
+\subsection*{Small rational cohomology}
+
+\begin{proposition}\label{prop:rational}
+Every finite group \(G\) acts freely on a finite \(G\)-CW complex
+with rational cohomology of total dimension two.
+\end{proposition}
+
+\begin{proof}
+Let \(Z\) be the two-skeleton of the usual contractible simplicial free
+\(G\)-space with \(n\)-simplices \(G^{n+1}\), faces deleting entries and
+degeneracies repeating entries. Insertion of the identity in front gives its
+contraction before truncation. The two-skeleton is connected and simply
+connected since cells of dimension at least three cannot change the fundamental
+group. It is finite and free. Its rational cellular chain groups are finite sums
+of the regular representation. There are \((|G|-1)^j\) free orbits of
+nondegenerate \(j\)-simplices in dimensions \(0\le j\le2\), by fixing the first
+entry and excluding each immediately preceding entry. Since \(H_0=\Q\),
+\(H_1=0\), splitting the chain sequences over \(\Q G\) gives
+\[
+            H_2(Z;\Q)\oplus\Q\simeq(\Q G)^a,
+ \qquad a=1-(|G|-1)+(|G|-1)^2 .
+\]
+Indeed rational module splittings are obtained by averaging projections, and the
+alternating multiplicities of each simple constituent give the displayed
+equality.
+
+Choose the resulting projection from the free module onto \(H_2\). Multiply by
+an integer clearing denominators so each basis image is integral. These cycles
+are represented by sphere maps. Directly, the boundaries of the three-simplices
+before truncation generate integral two-cycles by contractibility, and their
+attaching sphere maps can be added by paths to a common basepoint and the pinch
+map of the sphere.
+
+Attach \(a\) free orbits of three-cells with these representatives and their
+translates. The relative homology sequence gives zero rational \(H_2\), rational
+\(H_3\cong\Q\), and no other positive rational homology. Thus the rational total
+is two.
+\end{proof}
+
+For nontrivial \(G\), rational total dimension one would give Euler
+characteristic one, impossible for a finite free \(G\)-CW complex
+by cell counting. For a geometric realization on rational homology
+three-spheres see Cooper and Long \cite{CL}. Thus the universal
+coefficient comparison alone cannot give Theorem~\ref{thm:C}.
+
+\subsection*{The fiber obtained from the torus parameters}
+
+For \(G\subset T\) use \(ET\) as a contractible free \(G\)-space.
+The map \(X_G=ET\times_G X\to BT\) pulls the universal principal
+\(T\)-bundle back to \(ET\times_G(X\times T)\). Projection to
+\(T\times_G X\) is the associated bundle with contractible fiber
+\(ET\), giving the same homotopy type. The latter space fibers
+over \(T/G\) with fiber \(X\). Filtering by the product cell
+structure of this torus gives
+\[
+              b_k(T\times_G X)\le16 b_k(X).
+\]
+Indeed each of the sixteen cells contributes a shifted fiber
+cohomology group in the relative calculation, regardless of
+monodromy. Theorem~\ref{thm:B} by itself therefore gives only
+\(b_k(X)\ge1\) from this comparison.
+
+For the scalar action of \(C_p\) on \(S^{2n-1}\), the associated
+circle space is the mapping torus of a rotation. An isotopy to the
+identity identifies it with a product of total dimension four.
+Taking four factors realizes the full factor of sixteen. In the
+one-variable algebra calculation the lens space has cohomology
+\[
+               k[t]/(t^n)\otimes_k\Lambda(s),\qquad |s|=1 .
+\]
+Indeed it is the \((2n-1)\)-skeleton of the infinite lens space
+\(BC_p\), with one cell per degree. The cellular differentials
+upstairs alternate augmentation difference and norm, and vanish
+downstairs modulo \(p\). Restriction thus truncates the ring \eqref{eq:ext}
+in the stated degrees. Tor over the polynomial variable gives two
+copies of the two-term answer.
+
+\subsection*{Limits of a rank-preserving polynomial construction}
+
+The translation action on \(X=G\) has one-dimensional equivariant
+cohomology but \(b_k(X)=p^4\) is odd. Exactness over the fraction
+field forces even free rank for any finite free polynomial
+differential module with finite cohomology. Even imposing Euler
+characteristic zero does not give a general construction preserving
+generator degrees. For \(G\times S^1\) with translation on the
+first factor, all generators would have degrees zero and one.
+A minimal differential could only go from degree one to degree
+zero by linear forms, contradicting Lemma~\ref{lem:runs} with two
+blocks. Both actions have equivariant cup products.
+
+The term lost by a naive reduction can already be seen on one cyclic
+regular module in degree zero. In \(\Hom_{kC_p}(P,kC_p)\) the two
+parity columns have arrows \(y\) and \(ty^{p-1}\), up to signs.
+After inverting \(t\), exactness uses both
+\(\ker y=(y^{p-1})\) and \(\ker y^{p-1}=(y)\). Retaining only
+exterior multiplication by a matrix times \(s\) loses the return
+arrow, and quotienting by \(s\) then loses every arrow.
+These examples explain why the length restriction and the contraction
+of Section~\ref{sec:s11} matter.
+
+\section{Normalized group cochains and nonformality}\label{sec:s21}
+
+The group cochain algebra itself supports a model with exactly \(N\)
+generators for every \(p\). This clarifies the additional step
+required to work over the polynomial ring.
+
+\begin{proposition}\label{prop:bar}
+Let \(R\) be the normalized cochain algebra of the nerve of \(G\).
+There is a triangular differential \(R\)-module, free as a graded
+module on \(N\) labels, computing the cohomology of \(X/G\) with
+the scalar action from \(BG\).
+\end{proposition}
+
+\begin{proof}
+Use the normalized bar resolution \(P_B\) given by the simplicial free space of
+Section~\ref{sec:s20} and its augmentation. It is free on the nondegenerate
+simplex orbits and resolves \(k\) by the same contraction. Put
+\(R=\Hom_Q(P_B,k)\), the normalized cochains of the group nerve, with the
+Alexander--Whitney product.
+
+The group cochains with coefficients in \(C\) give \(\Hom_Q(P_B,C)\) a
+differential left \(R\)-module structure by the front-face cup action, with
+tensor signs for cochain complexes. More precisely view \(P_B\) in negative
+degrees, use the Hom differential of Section~\ref{sec:s1} and apply the signed
+tensor of the two maps after the diagonal. With this convention passage from the
+ordinary scalar cochains of Section~\ref{sec:s6} to Hom cochains multiplies
+degree \(j\) by \((-1)^{j(j+1)/2}\), accounting for both the differential and
+the tensor evaluation sign. The bar diagonal is equivariant, coassociative and a
+chain map by Section~\ref{sec:s6}.
+
+For a trivial layer \(V_d\) placed in degree \(d\) the corresponding Hom complex
+is free on that layer over \(R\), by taking its constant cochains as basis.
+
+Apply this functor to the filtration of Section~\ref{sec:s9}. It preserves
+degreewise exact sequences by projectivity, and quasi-isomorphisms by the
+bounded-above source argument. Each successive quotient is therefore
+quasi-isomorphic to the indicated free shifted \(R\)-module. Repeat the column
+lifting of Section~\ref{sec:s9} over \(R\). Hom from a shifted free layer is a
+finite sum of shifted copies of the target, so the needed lifting property
+follows immediately. This gives a triangular model with \(N\) generators and
+positive-degree coefficients since the block degrees are nondecreasing. The
+invariant comparison of Section~\ref{sec:s9} identifies its cohomology with that
+of the quotient.
+
+To identify the scalar action with pullback from the classifying space, use the
+chain map
+\[
+ C_*(EG\times X)\longrightarrow C_*(EG)\otimes C_*(X)
+\]
+given by the front and back faces of the projections, using the simplicial bar
+space and the singular simplicial set of \(X\). It respects the left coaction by
+the first coordinate, since both ways cut into three ordered intervals. Its
+inverse up to equivariant homotopy is shuffle.
+
+For the homotopy assertion on simplicial chains, the two composites agree with
+the identity on vertices, and on tensors of simplices or single product
+simplices solve the difference recursively as in Section~\ref{sec:s7} on
+\(\Delta^a\times\Delta^b\) or on the tensor of their chains. These universal
+spaces are contractible by coning to the initial vertices (the product
+simplicial set is the nerve of the product ordered set with least element). Work
+first on unnormalized sources and restrict by the Moore sections. Naturality
+makes the homotopies equivariant.
+
+Passing to equivariant duals gives the stated module comparison on the Borel
+space. For the coefficient complex \(C\) of Section~\ref{sec:s6}, the same
+degree-\(j\) adjustment \((-1)^{j(j+1)/2}\) identifies the ordinary cochains
+with the signed Hom dual before applying tensor-Hom adjunction.
+\end{proof}
+
+\begin{proposition}[An obstruction in arity \(p\)]\label{prop:massey}
+For a coordinate class \(s\) of \(G\), the repeated \(p\)-fold
+Massey product of \(s\) in \(R\) is defined and excludes zero.
+The algebra \(R\) is not formal as an associative differential
+graded algebra.
+\end{proposition}
+
+\begin{proof}
+In ordinary inhomogeneous group cochains of \(C_p\) let \(s(i)=i\bmod p\) for
+representatives \(0\le i<p\), and \(a_j(i)=\binom{i}{j}\bmod p\) for \(1\le
+j<p\). With \(df(i,h)=f(h)-f(i+h)+f(i)\), Vandermonde's identity gives
+\[
+ d a_j=-\sum_{r=1}^{j-1} a_r\smile a_{j-r}.
+\]
+For \(j=p\) the missing term is the carry \(c(i,h)=\lfloor(i+h)/p\rfloor\),
+using \((1+z)^p=1+z^p\). In fact
+\[
+   \sum_{r=1}^{p-1}a_r(i)a_{p-r}(h)
+             =\binom{i+h}{p}\bmod p=c(i,h).
+\]
+Thus the indicated defining system for the repeated degree-one Massey product
+has value the carry up to convention sign. This is also the Bockstein of \(s\)
+by lifting to integer representatives. It is not a coboundary since
+\[
+                  \sum_i df(i,1)=0,\qquad \sum_i c(i,1)=1
+\]
+in \(k\).
+
+No alternative defining system gives zero. Indeed a system including a primitive
+for the final entry would give a homomorphism to the upper unitriangular
+matrices of size \(p+1\) with first superdiagonal \(s\). This follows entry by
+entry from the displayed equations for matrix multiplication, with an entry for
+each subinterval.
+
+A generator maps to \(1+N\) with first superdiagonal all ones. Its \(p\)-th
+power is \(1+N^p\) with corner entry 1, impossible. The obstruction pulls back
+from any cyclic coordinate and remains nonzero on restriction to it.
+
+Existence of a full such defining system is invariant under dg algebra
+quasi-isomorphisms. One direction is functorial. For the converse transport a
+strictly upper triangular matrix of degree-one cochains satisfying \(dA+A^2=0\)
+back along a quasi-isomorphism, in increasing distance above the diagonal. At
+each distance the required right side is closed by the preceding equations and
+associative cancellation. Its image is exact after the earlier entries have been
+matched, so it is exact in the source by injectivity on degree-two cohomology.
+Correct a primitive by a degree-one cocycle using surjectivity on cohomology so
+that its image differs by a coboundary.
+
+On the target use
+\[
+              A\longmapsto g^{-1}Ag+g^{-1}dg,\qquad g=1+U ,
+\]
+with \(U\) a degree-zero matrix supported in that distance to remove the
+difference, preserving earlier distances and the equation by direct
+differentiation. This proves invariance through zigzags.
+
+In the cohomology algebra with zero differential every odd degree-one class of
+square zero has the full system with higher entries zero. Hence the actual group
+cochains cannot be formal as associative dg algebras. This is the invariant
+content of the arity-\(p\) obstruction. Signs and the scalar naming \(t_i\)
+depend on choices of representatives.
+\end{proof}
+
+\begin{example}[A nonformal factor in a free action]\label{ex:lens}
+Take \(L^3(p)\times(S^3)^4\), with \(G\) acting trivially on the
+lens space and by the four scalar cyclic actions on the spheres.
+Its total mod-\(p\) cohomology dimension is \(4\cdot2^4=64\).
+The defining system above pulls back to the lens space from
+\(BC_p\). A system completed by a primitive would assign to each
+oriented singular edge a unitriangular matrix. The equations
+on triangles give composition of edge transports, hence a
+homomorphism of the fundamental group after fixing a base vertex.
+On a generator of \(\pi_1 L^3(p)=C_p\) the first superdiagonal
+would consist of ones, giving exactly the impossible \(p\)-th power
+above. Projection to the lens space and restriction along a section
+preserve the obstruction on the product. Thus this example has both
+a free action and a nonformal cochain algebra.
+\end{example}
+
+\subsection*{Other reductions and their coefficient terms}
+
+Taking fiber cohomology first in Section~\ref{sec:s9} gives
+\(H^a(G;H^b(X;k))\). The usual tensor description of this page
+requires triviality of the coefficient action. Even then exterior
+terms can occur in transgression. For example let a central extension
+have multiplication
+\[
+ (a,b,c)(a',b',c')=(a+a',b+b',c+c'+ab')
+\]
+over \(\F_p\). The last coordinate cochain restricts to the generator
+on the central kernel and has coboundary pulled back from
+\(-s_1s_2\). This computes the transgression by lifting a cochain.
+The class is nonzero since a coboundary on an abelian group in degree
+two is symmetric in its arguments. The example gives a fibration of
+classifying spaces. Taking the cover of the finite three-skeleton
+of the bar space of the extension group corresponding to its central
+subgroup gives a finite free example with the same fundamental group
+calculation in these degrees. With \(t_i\) chosen as the Bockstein
+of \(s_i\), the Bockstein derivation does not preserve the exterior
+ideal. Its homology on \(E\) is just \(k\) by the Koszul calculation.
+
+Likewise, the degree-two complete-intersection operators of
+Section~\ref{sec:s10} commute strictly, but even one trivial
+coefficient has sixteen independent exterior words over \(S\).
+Finite generation over the operators does not eliminate those words.
+For a shifted cyclic direction \(u=\sum_i a_i(g_i-1)\) with
+nonzero coefficient vector, a linear change of the truncated
+coordinates makes the regular module free over \(k[u]/(u^p)\).
+Here \(u^p=0\) and \(u^2\ne0\). The cyclic pair uses both \(u\)
+and \(u^{p-1}\). For multiplication, writing \(x_i=g_i-1\) gives
+\[
+ \Delta_Q(x_i)=x_i\otimes1+1\otimes x_i+x_i\otimes x_i .
+\]
+The logarithm moves the extra term to degree \(p\) in \eqref{eq:log}.
+Heller and Stephan \cite[Theorems~1.4 and~1.6]{HS} use a
+\(p\)-nilpotent polynomial matrix and \(p\)-differential graded
+modules. Passage to an ordinary periodic complex uses two arrows,
+and the binary chain map of Theorem~\ref{thm:A} requires a separate
+construction. The primitive leading term on the augmentation-associated
+graded also omits the correction of \eqref{eq:log}. The multiplicative
+nonrealizability argument in \cite{RS} concerns specific complexes
+and supplies no general identification of the polynomial fiber.
+
+\section{Loewy lengths, finite calculations and the remaining primes}\label{sec:s22}
+
+\subsection*{Recovering the linear estimate}
+
+For the sum-of-Loewy-lengths bound at odd primes see the work of
+Allday, Baumgartner and Puppe recorded in
+\cite[Theorem~1.4.14]{AP} and discussed in \cite{HS}. See also
+Avramov, Buchweitz, Iyengar and Miller \cite[Theorem~7]{ABIM}
+for the perfect-complex setting. We give a direct derivation to
+explain which size of polynomial model is needed for this estimate.
+
+\begin{proposition}\label{prop:loewy}
+For the group \((\Z/p)^r\), a nonacyclic bounded finite free complex
+over its group ring in characteristic \(p\), or the cochain complex
+of a nonempty finite CW complex with a free action, satisfies
+\(N\ge l\ge r+1\).
+\end{proposition}
+
+\begin{proof}
+Work with the same \(Q,P\) and a nonacyclic bounded finite free complex, or the
+cochains of the free action as in Section~\ref{sec:s9}. The group
+hypercohomology is nonzero in either case. For the action it contains the
+constant class.
+
+For a general complex, if the derived Hom from \(k\) were acyclic then so would
+be the derived Hom from every finite module by a composition series and the long
+exact sequences obtained by lifting each extension to free resolutions. Applying
+this to \(Q\) contradicts the hypothesis.
+
+Precomposition by the four commuting degree-two translations makes
+\(\Hom_Q(P,-)\) a polynomial differential module functor. Apply it to the
+filtration in Section~\ref{sec:s9}. Each successive quotient is quasi-isomorphic
+over \(S\) to copies of \(\Hom_Q(P,k)\) with shifts. This follows from the
+comparison by truncation, termwise projectivity, and the Hom property of \(P\).
+The latter polynomial module has zero differential and is free with
+\emph{sixteen} generators, by the tensor indices of Section~\ref{sec:s10}.
+
+The column lifting of Section~\ref{sec:s9}, now over \(S\) out of shifted free
+modules, gives a finite graded free model with \(l\) blocks whose differential
+strictly decreases block number. Its cohomology is finite, so after inverting
+each variable it is exact. If \(l\le4\), the augmented \Cech{} elimination of
+Section~\ref{sec:s13} shows every total class projects trivially to column zero,
+although this projection is a quasi-isomorphism. Therefore \(N\ge l\ge5\).
+
+In arbitrary rank \(r\) the same proof has \(r\) columns after the augmentation,
+giving \(l\ge r+1\). The model used for this estimate has polynomial rank \(2^r
+N\). The block length gives the estimate. No exterior reduction occurs.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:lower}]
+In rank four \(N\ge5\). If \(N=5\), divisibility of the Euler
+characteristic by \(p^4\) forces it to be zero, impossible for odd
+\(N\). Combining \(N\ge6\) with Proposition~\ref{prop:twelve}
+gives
+\[
+                    N\ge\max\{6,\min\{12,p+1\}\}.
+\]
+In particular the bound is eight for \(p=7\) and twelve for
+\(p\ge11\), even without multiplication. At \(p\ge11\) the
+dimensions \(12\) and \(14\) below the conjectural bound are still
+unexcluded for arbitrary complexes by these estimates.
+\end{proof}
+
+\subsection*{Scope of the finite calculations}
+
+The accompanying \nolinkurl{verify_carlsson_modp_r4.py} computes
+finite examples and checks identities with integers and prime-field
+arithmetic. The general proofs above, including the existence of the
+marked comparison, do not rely on extrapolation from these tests.
+
+For Example~\ref{ex:higher}, separate the base differential \(d_0\)
+from the four new terms \(d_1\). On the exterior algebra of dimension
+\(512\), the rank induced by \(d_1\) on \(H(d_0)\) equals
+\[
+     \rk\begin{pmatrix}d_0&0\\d_1&d_0\end{pmatrix}-2\rk d_0 .
+\]
+Projection of the block image to its first component has image
+\(\im d_0\) and kernel identified with
+\(\im d_0+d_1(\ker d_0)\). Dividing the latter by \(\im d_0\)
+gives the induced image. The ranks of \(d_0\) and the induced
+differential are \(64\) and \(70\). For \(d=d_0+d_1\) the ranks
+out of degrees zero through nine are
+\[
+          (0,5,14,31,h,31,14,5,0,0).
+\]
+The two computations, by block images and by projection onto
+cohomology representatives, give the following values.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+\(p\)&\(h\)&\(\rk d\)&\(\dim E_1\)&\(\dim E_2\)&\(\dim H\)\\
+\midrule
+\(3\)&44&144&384&244&224\\
+\(5,7,11\)&46&146&384&244&220\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At these four primes the script checks the product identities of
+Section~\ref{sec:s19}, both associator primitives in
+Example~\ref{ex:nonstrict}, the nonzero averaged associators,
+and filtered representatives. One-variable Koszul degrees through
+seven give the tensor calculation \(32\). The bundle tests cover all
+sixteen negative supports in the ordinary and augmented \Cech{}
+complexes, residue partners through exponent sum six, all two-by-two
+matrices over each field, power pairings at \(n=2,3,5\), and
+\(3^4=81\) monomial complete intersections per field.
+
+The chain tests include shuffle boundaries and cuts in bidegrees
+\(0\le i,j\le4\), inversion characters, cyclic carry and transfer.
+At \(3\) and \(5\) the cellular sphere and lens calculations include
+the explicit tensor differential for two sphere factors. Further tensoring
+gives the total \(64\) of Example~\ref{ex:lens}. The persistence of
+the Massey obstruction on that space uses the fundamental group
+argument above.
+
+The script compares the truncated logarithm with the binomial formula
+and checks \eqref{eq:identities}, including the additional specializations
+\(B=u^3,C=v^3\) at \(17,19\). It checks scalar curvature coefficients
+and the degree and weight counts at the primes from \(3\) through
+\(41\). For the \(4{,}468\) balanced lists of length at most \(14\)
+with at least five runs, prefix differences and an independent
+subsequence recurrence give maximal cost \(22\) and maximal lengths
+\(6,11,12\) for zero, one and two allowed changes. Each of the \(57\)
+named negative controls requires the prescribed exception type and
+a matching diagnostic. The two calculation paths share the test
+instances, assertions and serialization. These checks do not certify
+the bundle arguments, convergence of the filtrations, or the general
+chain and homotopy constructions.
+
+\subsection*{Where the prime restriction enters}
+
+The unrestricted rank-four question for free actions remains open
+here at
+\[
+                              p=3,5,7,11,13 .
+\]
+Proposition~\ref{prop:loewy} gives \(3l-2\ge13\), so the short length
+test cannot apply at these primes. The lifting criterion of
+Proposition~\ref{prop:criterion} remains available. Three numerical
+issues arise in extending the uniform proof.
+
+\begin{enumerate}
+\item In the unary transfer \(L-2=(p-2)n\) first allows a higher
+term at \(L=p\). A complex of total dimension at most fourteen may
+have \(l\ge p\) for these primes. The cyclic regular module in
+Section~\ref{sec:s20} illustrates the return arrow that an
+unrestricted reduction would lose.
+
+\item In \eqref{eq:paircount} the budget of \(26\) original input steps allows
+\(k'=23,n=2,j=0\) at \(p=13\). A polynomial projection could
+involve two distinct coordinates. Formula \eqref{eq:diagonal} treats one coordinate
+at a time. Two independent shifts of size seven can have
+\((B+C)^{12}\ne0\) at \(13\), since the coefficient of \(B^6C^6\)
+is nonzero. At \(11\) and below even a degree-\(p\) mixed term
+of \(F_g(-B,-C)\) can survive. For instance \(B^5 C^6\ne0\) for
+two such shifts and its coefficient at \(11\) is nonzero by \eqref{eq:log}.
+
+\item In the last Hom differential the ordinary single-letter
+paths give only \(L\le16\). This excludes \(L=p\) at \(17\)
+and above. It permits that arity at the smaller primes.
+\end{enumerate}
+
+These numerical possibilities give no example of a free action with
+fewer than sixteen classes. To continue by this method one would
+need to control the permitted higher terms on the particular small
+filtered complexes and retain the two unit actions after projection.
+The examples of Section~\ref{sec:s20} rule out an unrestricted
+replacement preserving the indicated ranks or degrees. They give
+no obstruction to a different proof of the Betti bound.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+
+\bibitem{APbounds}
+C.~Allday and V.~Puppe,
+\doi{10.1007/BFb0072811}{Bounds on the torus rank},
+in \emph{Transformation Groups, Pozna\'n 1985},
+Lecture Notes in Math. \textbf{1217}, Springer, Berlin, 1986, 1--10.
+
+\bibitem{AP}
+C.~Allday and V.~Puppe,
+\doi{10.1017/CBO9780511526275}{\emph{Cohomological Methods in Transformation Groups}},
+Cambridge Stud. Adv. Math. \textbf{32}, Cambridge Univ. Press, Cambridge, 1993.
+
+\bibitem{ABI}
+L.~L.~Avramov, R.-O.~Buchweitz and S.~B.~Iyengar,
+\doi{10.1007/s00222-007-0041-6}{Class and rank of differential modules},
+\emph{Invent. Math.} \textbf{169} (2007), no.~1, 1--35.
+
+\bibitem{ABIM}
+L.~L.~Avramov, R.-O.~Buchweitz, S.~B.~Iyengar and C.~Miller,
+\doi{10.1016/j.aim.2009.10.009}{Homology of perfect complexes},
+\emph{Adv. Math.} \textbf{223} (2010), no.~5, 1731--1781.
+
+\bibitem{Carl83}
+G.~Carlsson,
+\doi{10.1007/BF01388534}{On the homology of finite free \((\Z/2)^n\)-complexes},
+\emph{Invent. Math.} \textbf{74} (1983), no.~1, 139--147.
+
+\bibitem{Carl86}
+G.~Carlsson,
+\doi{10.1007/BFb0072815}{Free \((\Z/2)^k\)-actions and a problem in commutative algebra},
+in \emph{Transformation Groups, Pozna\'n 1985},
+Lecture Notes in Math. \textbf{1217}, Springer, Berlin, 1986, 79--83.
+
+\bibitem{CL}
+D.~Cooper and D.~D.~Long,
+\doi{10.1016/S0166-8641(98)00116-3}{Free actions of finite groups on rational homology \(3\)-spheres},
+\emph{Topology Appl.} \textbf{101} (2000), no.~2, 143--148.
+
+\bibitem{Franz20}
+M.~Franz,
+\doi{10.1007/s40062-020-00268-y}{Homotopy Gerstenhaber algebras are strongly homotopy commutative},
+\emph{J. Homotopy Relat. Struct.} \textbf{15} (2020), 557--595.
+
+\bibitem{Franz21a}
+M.~Franz,
+\doi{10.1112/topo.12213}{The cohomology rings of homogeneous spaces},
+\emph{J. Topol.} \textbf{14} (2021), no.~4, 1396--1447.
+
+\bibitem{Franz21b}
+M.~Franz,
+\doi{10.4310/HHA.2021.v23.n2.a17}{Homotopy Gerstenhaber formality of Davis--Januszkiewicz spaces},
+\emph{Homology Homotopy Appl.} \textbf{23} (2021), no.~2, 325--347.
+
+\bibitem{Hal}
+S.~Halperin,
+\doi{10.1017/CBO9781107359925.015}{Rational homotopy and torus actions},
+in \emph{Aspects of Topology},
+London Math. Soc. Lecture Note Ser. \textbf{93},
+Cambridge Univ. Press, Cambridge, 1985, 293--306.
+
+\bibitem{Hal87}
+S.~Halperin,
+\doi{10.5802/aif.1112}{Le complexe de Koszul en alg\`ebre et topologie},
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{37} (1987), no.~4, 77--97.
+
+\bibitem{Hanke}
+B.~Hanke,
+\doi{10.1007/s00222-009-0197-3}{The stable free rank of symmetry of products of spheres},
+\emph{Invent. Math.} \textbf{178} (2009), no.~2, 265--298.
+
+\bibitem{HS}
+J.~Heller and M.~Stephan,
+\doi{10.1016/j.jalgebra.2020.07.028}{Free \((\Z/p)^n\)-complexes and \(p\)-DG modules},
+\emph{J. Algebra} \textbf{565} (2021), 221--254.
+
+\bibitem{Horrocks}
+G.~Horrocks,
+\doi{10.1112/plms/s3-14.4.689}{Vector bundles on the punctured spectrum of a local ring},
+\emph{Proc. London Math. Soc.} (3) \textbf{14} (1964), no.~4, 689--713.
+
+\bibitem{IW}
+S.~B.~Iyengar and M.~E.~Walker,
+\doi{10.4310/ACTA.2018.v221.n1.a4}{Examples of finite free complexes of small rank and small homology},
+\emph{Acta Math.} \textbf{221} (2018), no.~1, 143--158.
+
+\bibitem{PW}
+Q.~Peng and P.~Wu,
+Halperin's Toral Rank Conjecture in Rank Four,
+preprint, December 2026,
+\doi{10.5281/zenodo.25132063}{doi:10.5281/zenodo.25132063}.
+
+\bibitem{Puppe}
+V.~Puppe,
+Multiplicative aspects of the Halperin--Carlsson conjecture,
+\emph{Georgian Math. J.} \textbf{16} (2009), no.~2, 369--379,
+\href{https://arxiv.org/abs/0811.3517}{arXiv:0811.3517}.
+
+\bibitem{RS}
+H.~R\"uping and M.~Stephan,
+\doi{10.1016/j.jpaa.2022.107023}{Multiplicativity and nonrealizable equivariant chain complexes},
+\emph{J. Pure Appl. Algebra} \textbf{226} (2022), no.~8, 107023.
+
+\bibitem{VB}
+K.~VandeBogert,
+Carlsson's conjecture and the generalized total rank conjecture in characteristic two,
+\href{https://arxiv.org/abs/2607.22844}{arXiv:2607.22844} (2026).
+
+\bibitem{Walker}
+M.~E.~Walker,
+\doi{10.4007/annals.2017.186.2.6}{Total Betti numbers of modules of finite projective dimension},
+\emph{Ann. of Math.} (2) \textbf{186} (2017), no.~2, 641--646.
+
+\end{thebibliography}
+\end{document}

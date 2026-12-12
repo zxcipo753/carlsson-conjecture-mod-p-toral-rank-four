@@ -1,0 +1,4 @@
+2acbf157861bce18cc8cf1ec9dcafe4f1b9c6a327d92402078794bb5d15bfb4a  main.pdf
+a3f73d1d2cc1d38d3c45c2cbf2359ad7aa355b1f8b70259ce34a43e1dfc24a47  main.tex
+17ea7855a971fdc07606d4cdd17b955f5570e474d4c947b569bf239de0b7c1fe  verify_carlsson_modp_r4.py
+7a34835e3ef5d2722a6ab227b670d287865e02eea09f0d0c45a8e6beb4fc17ea  carlsson-conjecture-mod-p-toral-rank-four-v1.0.0.tar.gz
