@@ -3442,8 +3442,17 @@ columns. All contractions are linear over parameters. On matrices with a label
 map \(f\) the homotopy carries the sign \((-1)^{|f|}\).
 
 For the identity substitution this is the contraction of
-Lemma~\ref{lem:B}. In particular the tensor signs on the labels
-are those of Section~\ref{sec:s11}. Normalize a triangular twist
+Lemma~\ref{lem:B}. Indeed, let \(h_{\mathrm{ord}}\) denote the ordered
+tensor homotopy of Lemma~\ref{lem:B}. In its ordered normal form, the
+first active Koszul factor of each image term carries its wedge factor,
+and expanding the \(c_i\)'s preserves this property, so
+\(h_0 h_{\mathrm{ord}}=0\) and \(\pi h_{\mathrm{ord}}=0\). Since
+\(h_0 i=0\) and \(\partial h_{\mathrm{ord}}+h_{\mathrm{ord}}\partial
+=1-i\pi\), applying \(h_0\) on the left gives
+\(h_0=h_0\partial h_{\mathrm{ord}}=(1+h_0 L)h_{\mathrm{ord}}\), whence
+\(h_{\mathrm{ord}}=(1+h_0 L)^{-1}h_0=h\). In particular the tensor signs
+on the labels are those of Section~\ref{sec:s11}. Normalize a triangular
+twist
 as in \eqref{eq:twist}. We shall also use the converse. If
 \(D=ie-hD^2\) and \(\pi D^2=0\), then
 \(Z=\partial D+D^2\) satisfies \(hZ=0,\ \pi Z=0\) and
@@ -3719,10 +3728,12 @@ Indeed in the kernel containing the unwedged \(i\)-coordinates,
 the first two counts use unwedged columns and wedged rows. The
 last two use wedged columns and unwedged rows. The cutoffs are
 the guaranteed zeros of the strictly triangular powers in
-\eqref{eq:bits}. Equality leaves a rank-two remainder. If \(D_0\)
-is the highest original degree, the dual of the last unwedged
-coordinate is a bottom cycle by triangularity. Hence \(pD_0+p-2\)
-is odd by \eqref{eq:pdual}, and \(D_0\) is even.
+\eqref{eq:bits}. If equality holds in either inequality \eqref{eq:splitcount}, the
+corresponding kernel has a rank-two remainder. Applying \eqref{eq:pdual}
+and \eqref{eq:ppair} to the shifted two-bit complex then shows that if
+\(D_0\) is the highest original degree (so the dual of the last unwedged
+coordinate is a bottom cycle by triangularity), then \(pD_0+p-2\) is odd,
+and hence \(D_0\) is even.
 
 \subsection*{The smaller polynomial module}
 
@@ -5988,7 +5999,13 @@ cyclic family and the remaining pairs.
 \item For \(p=3,5,7,11,13\) it compares the carry on residue
 pairs and triples, reduced powers through exponent \(p+2\), the
 logarithm and binomial formulas, the diagonal with independent
-multipliers and the mixed Frobenius substitution. It checks
+multipliers, a mixed untruncated polynomial instance of the Frobenius
+substitution, and an explicit two-coordinate untruncated Hom contraction
+(one cyclic and one spectator coordinate with \(\alpha=2\) and two target
+copies at \(p=3,5,7\), yielding \(118\), \(1{,}008\), and \(5{,}248\)
+monomials with zero differential residual, both discard identities, and
+\(56\), \(516\), and \(2{,}656\) residual terms when the Frobenius
+correction is omitted). It checks
 periodic boundaries through input index twelve, weighted splits
 through quotient eight, cyclic bit formulas through exponent
 \(2p\), the \(32\) exterior words and the support strands of the
@@ -6022,7 +6039,8 @@ long strings with a spare vector and the coefficient test of
 Proposition~\ref{prop:coefficient}. The local determinant tests
 compare gcds and multiplication ranks for every monic polynomial
 of degrees one through three and every reduced multiplier over
-these two fields.
+these two fields (\(819\) pairs at \(p=3\) and \(16{,}275\) at \(p=5\)),
+hashing the complete ordered per-instance rank vectors across both modes.
 \item At \(3,5,7\) the operation tests include the first two
 reduced powers on four-variable monomials of individual exponents
 zero through three and lens powers through \(2p+1\). At three
@@ -6042,13 +6060,15 @@ signed factorizations and the possible four-step placements.
 \end{enumerate}
 
 The two computational modes share test instances, diagnostic predicates and
-serialization. They require \(58+55+60=173\) named negative controls,
-each with its exact exception class and diagnostic substring. One
+serialization. They require \(58+56+60=174\) named negative controls
+(combining algebraic mutation tests of computed objects with parameter-boundary
+checks), each with its exact exception class and diagnostic substring. One
 changes logarithm coefficients at seven while preserving degree
-and symmetry. The canonical sorted-key JSON byte strings agree.
+and symmetry, and another omits the Frobenius correction in the
+two-coordinate untruncated Hom contraction. The canonical sorted-key JSON byte strings agree.
 The SHA-256 digest of this common payload is
 \begin{center}
-\small\texttt{f1978e69d43d02b29fee23ddd9956993dbb9a07170f982d480ef22199b5c4931}
+\small\texttt{842d10dc17435d6614e22ecf1ac0fc7da7acbf85244d9e6f3db0d9d73360cc7f}
 \end{center}
 The enumerations test finite instances. The bundle, comparison,
 convergence and transgression arguments are analytic. In particular

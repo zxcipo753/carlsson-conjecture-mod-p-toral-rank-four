@@ -1403,6 +1403,263 @@ def potential(p, log, alt):
     return serial(lhs)
 
 
+def hom_spectator_contraction(p, alt):
+    # Two-coordinate untruncated Hom contraction (one cyclic + one spectator,
+    # alpha = 2, two target copies), verifying d_Hom(rho) = 0, both discard
+    # identities, and nonzero residual when the Frobenius correction is omitted.
+    alpha = 2 % p
+    log = log_coproduct(p, alt)
+
+    def p_add(a, b, scale=1):
+        out = dict(a)
+        for k in sorted(b):
+            nv = (out.get(k, 0) + scale * b[k]) % p
+            if nv:
+                out[k] = nv
+            elif k in out:
+                del out[k]
+        return out
+
+    def p_mul_poly(a, poly_terms):
+        out = {}
+        for k in sorted(a):
+            v = a[k]
+            z1, z2, y1, y2, t0, t1, bm = k
+            for m, c in poly_terms:
+                nk = (z1 + m[0], z2 + m[1], y1 + m[2], y2 + m[3],
+                      t0 + m[4], t1 + m[5], bm)
+                nv = (out.get(nk, 0) + v * c) % p
+                if nv:
+                    out[nk] = nv
+                elif nk in out:
+                    del out[nk]
+        return out
+
+    def poly_mul_dict(a, b):
+        out = {}
+        for m1 in sorted(a):
+            c1 = a[m1]
+            for m2 in sorted(b):
+                m = tuple(x + y for x, y in zip(m1, m2))
+                nv = (out.get(m, 0) + c1 * b[m2]) % p
+                if nv:
+                    out[m] = nv
+                elif m in out:
+                    del out[m]
+        return out
+
+    def poly_pow_terms(terms, exp):
+        if alt:
+            res = {(0, 0, 0, 0, 0, 0): 1}
+            base = {}
+            for m, c in terms:
+                nv = (base.get(m, 0) + c) % p
+                if nv:
+                    base[m] = nv
+            for _ in range(exp):
+                res = poly_mul_dict(res, base)
+            return sorted(res.items())
+        if exp == p:
+            out = {}
+            for m, c in terms:
+                if c % p:
+                    pm = tuple(p * x for x in m)
+                    nv = (out.get(pm, 0) + c) % p
+                    if nv:
+                        out[pm] = nv
+                    elif pm in out:
+                        del out[pm]
+            return sorted(out.items())
+        res = {(0, 0, 0, 0, 0, 0): 1}
+        base = {}
+        for m, c in terms:
+            nv = (base.get(m, 0) + c) % p
+            if nv:
+                base[m] = nv
+        e = exp
+        while e:
+            if e & 1:
+                res = poly_mul_dict(res, base)
+            e >>= 1
+            if e:
+                base = poly_mul_dict(base, base)
+        return sorted(res.items())
+
+    w0_terms = ([((1, 0, 0, 0, 0, 0), 1), ((0, 1, 0, 0, 0, 0), 1)] +
+                [((0, 0, i, p - i, 0, 0), alpha * log[i][p - i] % p)
+                 for i in range(1, p)])
+    w1_terms = ([((0, 0, 1, 0, 0, 0), 1), ((0, 0, 0, 1, 0, 0), 1)] +
+                [((0, 0, i, p - i, 0, 0), log[i][p - i] % p)
+                 for i in range(1, p)])
+    w0_pm1 = poly_pow_terms(w0_terms, p - 1)
+    w1_pm1 = poly_pow_terms(w1_terms, p - 1)
+    aq1 = [((0, 0, i - 1, p - i, 0, 0), alpha * log[i][p - i] % p)
+           for i in range(1, p)]
+    one_q1 = ([((0, 0, 0, 0, 0, 0), 1)] +
+              [((0, 0, i - 1, p - i, 0, 0), log[i][p - i] % p)
+               for i in range(1, p)])
+
+    def make_tp(include_frob):
+        tp0 = [((0, 0, 0, 0, 1, 0), 1)]
+        tp1 = [((0, 0, 0, 0, 1, 0), 1)]
+        tp3 = [((0, 0, 0, 0, 0, 1), 1)]
+        if include_frob:
+            t2 = {}
+            for m, c in poly_pow_terms(aq1, p):
+                m2 = (m[0], m[1], m[2], m[3], m[4] + 1, m[5])
+                nv = (t2.get(m2, 0) + c) % p
+                if nv:
+                    t2[m2] = nv
+                elif m2 in t2:
+                    del t2[m2]
+            for m, c in poly_pow_terms(one_q1, p):
+                m2 = (m[0], m[1], m[2], m[3], m[4], m[5] + 1)
+                nv = (t2.get(m2, 0) + c) % p
+                if nv:
+                    t2[m2] = nv
+                elif m2 in t2:
+                    del t2[m2]
+            tp2 = sorted(t2.items())
+        else:
+            tp2 = [((0, 0, 0, 0, 0, 1), 1)]
+        return [tp0, tp1, tp2, tp3]
+
+    def apply_d_init_vec(vec):
+        out = {}
+        for k in sorted(vec):
+            v = vec[k]
+            z1, z2, y1, y2, t0, t1, bm = k
+            for j in range(4):
+                if bm & (1 << j):
+                    sgn = sign(bits(bm & ((1 << j) - 1)))
+                    exps = [z1, z2, y1, y2]
+                    exps[j] += 1
+                    nk = (exps[0], exps[1], exps[2], exps[3], t0, t1, bm ^ (1 << j))
+                    nv = (out.get(nk, 0) + sgn * v) % p
+                    if nv:
+                        out[nk] = nv
+                    elif nk in out:
+                        del out[nk]
+        return out
+
+    def apply_h0_vec(vec):
+        out = {}
+        for k in sorted(vec):
+            v = vec[k]
+            z1, z2, y1, y2, t0, t1, bm = k
+            exps = [z1, z2, y1, y2]
+            for j in range(4):
+                if exps[j] > 0:
+                    if not (bm & (1 << j)):
+                        exps2 = list(exps)
+                        exps2[j] -= 1
+                        nk = (exps2[0], exps2[1], exps2[2], exps2[3],
+                              t0, t1, bm | (1 << j))
+                        nv = (out.get(nk, 0) + v) % p
+                        if nv:
+                            out[nk] = nv
+                        elif nk in out:
+                            del out[nk]
+                    break
+                if bm & (1 << j):
+                    break
+        return out
+
+    def apply_d_ret_vec(vec, tp):
+        out = {}
+        for j in range(4):
+            shifted = [(tuple(m[r] + (p - 1 if r == j else 0) for r in range(6)), c)
+                       for m, c in tp[j]]
+            sub = {}
+            for k in sorted(vec):
+                bm = k[6]
+                if not (bm & (1 << j)):
+                    sgn = sign(bits(bm & ((1 << j) - 1)))
+                    nk = (k[0], k[1], k[2], k[3], k[4], k[5], bm | (1 << j))
+                    sub[nk] = vec[k] * sgn % p
+            if sub:
+                out = p_add(out, p_mul_poly(sub, shifted))
+        return out
+
+    src_terms = [
+        (w0_terms, [(tuple(m[r] + (1 if r == 4 else 0) for r in range(6)), c)
+                    for m, c in w0_pm1]),
+        (w1_terms, [(tuple(m[r] + (1 if r == 5 else 0) for r in range(6)), c)
+                    for m, c in w1_pm1]),
+    ]
+
+    def apply_l(hom, tp):
+        out = {s: {} for s in range(4)}
+        for s in range(4):
+            if hom[s]:
+                out[s] = p_add(out[s], apply_d_ret_vec(hom[s], tp))
+        for s in range(4):
+            for i in range(2):
+                s2 = s ^ (1 << i)
+                sgn_s = sign(bits(s & ((1 << i) - 1)))
+                poly_src = src_terms[i][0] if (s & (1 << i)) else src_terms[i][1]
+                if hom[s2]:
+                    adj = {}
+                    for k in sorted(hom[s2]):
+                        deg_f = bits(k[6]) - bits(s2)
+                        adj[k] = hom[s2][k] * (-sign(deg_f)) * sgn_s % p
+                    out[s] = p_add(out[s], p_mul_poly(adj, poly_src))
+        return out
+
+    def apply_d_hom(hom, tp):
+        res = apply_l(hom, tp)
+        for s in range(4):
+            if hom[s]:
+                res[s] = p_add(res[s], apply_d_init_vec(hom[s]))
+        return res
+
+    tp_good = make_tp(True)
+    term = {0: {(0, 0, 0, 0, 0, 0, 0): 1}, 1: {}, 2: {}, 3: {}}
+    rho = {s: dict(term[s]) for s in range(4)}
+    for _ in range(4):
+        lt = apply_l(term, tp_good)
+        nxt = {}
+        for s in range(4):
+            nxt[s] = {k: (-v) % p for k, v in apply_h0_vec(lt[s]).items()}
+        if alt:
+            # Verify directly that h_0(nxt) = 0 and d_init(nxt) + L(term) = 0
+            # in positive exterior degree (side condition & obstruction equation).
+            for s in range(4):
+                require(not apply_h0_vec(nxt[s]), "Hom contraction side condition")
+        term = nxt
+        for s in range(4):
+            rho[s] = p_add(rho[s], term[s])
+    d_rho = apply_d_hom(rho, tp_good)
+    require(all(not d_rho[s] for s in range(4)), "untruncated Hom cycle")
+    # Verify both discard identities (keep copy 1 or copy 2).
+    for keep_copy in (1, 2):
+        for s in range(4):
+            proj = {}
+            for k in sorted(rho[s]):
+                z1, z2, y1, y2, t0, t1, bm = k
+                if keep_copy == 1:
+                    if z2 or y2 or (bm & 10):
+                        continue
+                    pk = (z1, y1, t0, t1, (bm & 1) | ((bm >> 1) & 2))
+                else:
+                    if z1 or y1 or (bm & 5):
+                        continue
+                    pk = (z2, y2, t0, t1, ((bm >> 1) & 1) | ((bm >> 2) & 2))
+                nv = (proj.get(pk, 0) + rho[s][k]) % p
+                if nv:
+                    proj[pk] = nv
+                elif pk in proj:
+                    del proj[pk]
+            require(proj == {(0, 0, 0, 0, s): 1}, "Hom discard identity")
+    tp_bad = make_tp(False)
+    d_bad = apply_d_hom(rho, tp_bad)
+    bad_terms = sum(len(d_bad[s]) for s in range(4))
+    require(bad_terms > 0, "Hom Frobenius residual")
+    rho_serial = [[[list(k), rho[s][k]] for k in sorted(rho[s])] for s in range(4)]
+    rho_terms = sum(len(rho[s]) for s in range(4))
+    return [rho_terms, bad_terms, hashlib.sha256(canonical(rho_serial)).hexdigest()]
+
+
 def regular(p, alt):
     # A shifted subgroup on the entire 81-dimensional algebra at 3.
     r = 4 if p == 3 else 1
@@ -1871,7 +2128,7 @@ def resolution(p, alt):
 
 
 def small_eight(alt):
-    # The two end constraints of section 11 with no spare split lines.
+    # The two end constraints of Section 25 with no spare split lines.
     result = []
     for idx in combinations(range(1, 7), 2):
         w = tuple(int(j not in (0, 7) + idx) for j in range(8))
@@ -2048,7 +2305,7 @@ def smith_bits(p, alt):
 
 def obstruction_weights(p, alt):
     # All drops of B_1,...,B_j with total at most four. The maximum
-    # permitted old power is four. Test both comparisons in (34).
+    # permitted old power is four; test both obstruction-weight bounds in Section 27.
     out = []
     if alt:
         def sequences(cap):
@@ -2263,7 +2520,8 @@ def controls(alt, data):
     a = shift(4)
     zero("square-zero replacement for a 3-string", "wrong period",
          power(shift(3), 2, 3, alt), 3)
-    reject_equality("odd Euler total below group order", "Euler congruence", (7 - 6) % 81, 0)
+    reject_equality("odd Euler total below group order", "Euler congruence",
+            (len(shift(7)) - len(shift(6))) % data["3"]["rank"][0][0], 0)
     reject_equality("complex exact only before exterior quotient", "fiber homology",
             1 - 2 * cyclic_rank([[0]], 5, alt), 2 - 2 * cyclic_rank(shift(2), 5, alt))
     reject_equality("noncommuting source and target twists", "commutator",
@@ -2279,7 +2537,13 @@ def controls(alt, data):
     reject_equality("unipotent shear on symplectic plane", "not self adjoint",
             mul([[1, 0], [1, 1]], [[0, 1], [-1, 0]], 5),
             mul([[0, 1], [-1, 0]], [[1, 1], [0, 1]], 5))
-    reject_equality("trace identity with a minus sign", "wedge identity", (2 - 3) % 7, (2 + 3) % 7)
+    # Symplectic trace pairing: M*J + J*M^T vanishes for skew-adjoint M,
+    # whereas flipping the sign on a trace-nonzero shear fails the identity.
+    symp_j = [[0, 1], [6, 0]]
+    shear_m = [[2, 1], [0, 3]]
+    shear_mt = [[2, 0], [1, 3]]
+    reject_equality("trace identity with a minus sign", "wedge identity",
+            mul(shear_m, symp_j, 7), mul(symp_j, shear_mt, 7))
     # A regular string has its invariant four-plane spanned by the
     # first four coordinates. Projecting it to those coordinates is onto.
     invariant = power(shift(7), 3, 7, alt)
@@ -2313,7 +2577,7 @@ def controls(alt, data):
     reject_equality("Bockstein after deleting the carry", "carry sum", 0,
             sum(carry_table(3, alt)[3 * i + 1] for i in range(3)))
     reject_equality("wrong sign in cyclic cocycle", "carry boundary sign",
-            (2 + 1 - (2 + 1) % 3) // 3, (-1) % 3)
+            carry_table(3, alt)[2 * 3 + 1], (-1) % 3)
     # Mutate the order-two cochain to zero on the pair (2,2).
     reject_equality("zero divided power at order two", "Vandermonde failure",
             0, -cyclic_choose(2, 1, alt) ** 2 % 5)
@@ -2363,13 +2627,17 @@ def controls(alt, data):
          power(even_block, 2, 3, alt), 3)
     reject_equality("one return kills two Jordan defects", "rank one return",
             4 - 2 * cyclic_rank(power(even_block, 2, 3, alt), 3, alt), 0)
-    require(len(found) == 55 and len(set(name for name, tag in found)) == len(found),
+    reject_equality("omit Frobenius correction in untruncated Hom contraction",
+            "Hom Frobenius residual", data["hom_spectator"]["7"][1], 0)
+    require(len(found) == 56 and len(set(name for name, tag in found)) == len(found),
           "negative control inventory")
     return sorted(found)
 
 
 def cyclic_directions(alt):
     data = {str(p): suite(p, alt) for p in PRIMES}
+    data["hom_spectator"] = {str(p): hom_spectator_contraction(p, alt)
+                             for p in (3, 5, 7)}
     data["quadratic"] = cyclic_plane(alt)
     data["eight"] = small_eight(alt)
     data["cuts"] = cuts(alt)
@@ -3140,8 +3408,10 @@ def pgcd(f, g, p):
 
 def local_tests(p, other):
     rows = []
+    digests = []
     for h in range(1, 4):
         hist = [0]*(h+1)
+        ranks = []
         for a in itertools.product(range(p), repeat=h):
             f = a+(1,)
             for b in itertools.product(range(p), repeat=h):
@@ -3150,8 +3420,10 @@ def local_tests(p, other):
                 else:
                     r = local_rank(remainder_matrix(f, b, p), p, False)
                 hist[r] += 1
+                ranks.append(r)
         require(hist[h] == p**(2*h)-p**(2*h-1), 'resultant census')
         rows.append(hist)
+        digests.append(hashlib.sha256(canonical(ranks)).hexdigest())
     # Specialize monic factors. Multiplication by F b on R[t]/FG
     # has precisely the rank of multiplication by b on R[t]/G.
     cases = []
@@ -3162,7 +3434,7 @@ def local_tests(p, other):
              local_rank(remainder_matrix(big, fac, p), p, False))
         require(r == int(b != c), 'monic reduction')
         cases.append(r)
-    return [rows, cases]
+    return [rows, digests, cases]
 
 
 def powers_and_weights(p, other):
@@ -3551,9 +3823,11 @@ def neg_controls(other):
           local_choose(4, 2) % 5 == 0)
     false('p5 four strict drops always give zero', 'index four return',
           local_rank(local_power(local_shift(5), 4, 5, other), 5, other) == 0)
+    pw5 = powers_and_weights(5, other)
+    pw3 = powers_and_weights(3, other)
     false('p5 no zero-letter operation left at arity five', 'cyclic arity',
-          5 > 1+3+1)
-    false('p3 claim a positive coordinate slope', 'adic slope', 3-4 > 0)
+          pw5[0][12][0] < 5)
+    false('p3 claim a positive coordinate slope', 'adic slope', pw3[3][0] > 0)
     false('p5 index four can destroy the protected page', 'Tor survivors',
           sum(tor(other)[0])-2*2 <= 14)
     false('p3 two independent triples fit a cyclic string', 'two blocks',
@@ -3596,12 +3870,12 @@ def report(independent):
              "cyclic_directions": cyclic_directions(independent),
              "short_strings": short_strings(independent)}
     inventory = []
-    for section, count in (("foundations", 58), ("cyclic_directions", 55),
+    for section, count in (("foundations", 58), ("cyclic_directions", 56),
                            ("short_strings", 60)):
         records = parts[section]["controls"]
         require(len(records) == count, "control count in " + section)
         inventory.extend(name for name, _ in records)
-    require(len(set(inventory)) == 173, "duplicate or missing control name")
+    require(len(set(inventory)) == 174, "duplicate or missing control name")
     return canonical(parts)
 
 

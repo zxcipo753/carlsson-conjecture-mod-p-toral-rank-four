@@ -9,7 +9,7 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "2.0.0"
+version: "2.1.0"
 date-released: "2026-12-13"
 repository-code: "https://github.com/zxcipo753/carlsson-conjecture-mod-p-toral-rank-four"
 license: CC-BY-4.0
@@ -33,5 +33,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0008-3096-1669"
   year: 2026
   month: 12
-  version: "2.0.0"
+  version: "2.1.0"
   url: "https://github.com/zxcipo753/carlsson-conjecture-mod-p-toral-rank-four"

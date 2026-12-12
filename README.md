@@ -2,7 +2,7 @@
 
 **Qian Peng** ([ORCID](https://orcid.org/0009-0009-2486-2485), corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and **Peiwei Wu** ([ORCID](https://orcid.org/0009-0008-3096-1669))
 
-Preprint · December 13, 2026 · Version 2.0.0 · [Repository](https://github.com/zxcipo753/carlsson-conjecture-mod-p-toral-rank-four) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Preprint · December 13, 2026 · Version 2.1.0 · [Repository](https://github.com/zxcipo753/carlsson-conjecture-mod-p-toral-rank-four) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Main results
 
@@ -62,10 +62,10 @@ python3 -W error -I -B verify_carlsson_modp_r4.py --mode independent
 The default run compares the complete canonical sorted-key JSON bytes of the two modes before hashing. All five invocations produced identical verifier stdout.
 
 ~~~text
-PASS sha256=f1978e69d43d02b29fee23ddd9956993dbb9a07170f982d480ef22199b5c4931 controls=173 lists=4468
+PASS sha256=842d10dc17435d6614e22ecf1ac0fc7da7acbf85244d9e6f3db0d9d73360cc7f controls=174 lists=4468
 ~~~
 
-All five invocations exited with status 0 and produced byte-identical verifier stdout on Python 3.13.5 (and Python 3.9.6). The timed default run completed in 3.48 seconds with 45,072,384 bytes (~43.0 MiB) maximum resident set size.
+All five invocations exited with status 0 and produced byte-identical verifier stdout on Python 3.13.5 (and Python 3.9.6). The timed default run completed in 4.01 seconds with 62,734,336 bytes (~59.8 MiB) maximum resident set size.
 
 ### Scope
 
@@ -87,16 +87,17 @@ The remaining checks cover the following ranges.
 
 | Primes | Cyclic and structural calculations |
 | --- | --- |
-| $3,5,7,11,13$ | Residue pairs and triples, powers through exponent $p+2$, logarithm and diagonal identities, mixed Frobenius substitution, periodic boundaries through index 12, weighted splits through quotient 8, bit formulas through exponent $2p$, all 32 exterior words and five-variable Koszul support strands, cone signs, three-leg powers, Smith profiles, Jordan partitions through seven and obstruction drops of sum at most four. |
+| $3,5,7,11,13$ | Residue pairs and triples, powers through exponent $p+2$, logarithm and diagonal identities, mixed untruncated polynomial Frobenius substitution instance, periodic boundaries through index 12, weighted splits through quotient 8, bit formulas through exponent $2p$, all 32 exterior words and five-variable Koszul support strands, cone signs, three-leg powers, Smith profiles, Jordan partitions through seven and obstruction drops of sum at most four. |
+| $3,5,7$ | Two-coordinate untruncated Hom contraction (one cyclic and one spectator coordinate, $\alpha=2$, two target copies), verifying $118$, $1{,}008$, and $5{,}248$ exact monomials with zero differential residual, both discard identities, and nonzero residual ($56$, $516$, $2{,}656$ terms) when the Frobenius correction is omitted. |
 | $3,5,7,11,13$ | The tensor equations for $0\le n\le12$ and $0\le j\le15$. The analytic weight bound puts every visible higher projected term for the tested primes $p\ge7$ inside this window. |
 | $3,5,7$ | Triangular Jordan multiplicities in sizes five to seven by two recursions, parity and pivot words, contraction signs, the first two reduced powers on four-variable monomials with exponents 0–3, and lens powers through $2p+1$. |
-| $3,5$ | For every Jordan type in sizes five to seven and $0\le i\le p$, ranks for $P=A^i,\ Q=-A^{p-i}$ by strings and by full matrices. Further tests cover short path supports, split-line counts, long strings with a spare vector, next coefficients, homogeneous chart examples, and all monic polynomials of degrees one to three with every reduced multiplier for the local determinant calculation. |
+| $3,5$ | For every Jordan type in sizes five to seven and $0\le i\le p$, ranks for $P=A^i,\ Q=-A^{p-i}$ by strings and by full matrices. Further tests cover short path supports, split-line counts, long strings with a spare vector, next coefficients, homogeneous chart examples, and all monic polynomials of degrees one to three with every reduced multiplier ($819$ pairs at $p=3$, $16{,}275$ at $p=5$), comparing both histograms and SHA-256 digests of the complete ordered per-instance rank vectors across modes. |
 | $3$ | All strictly upper triangular matrices of sizes four and five, including 59,049 at size five, and 19,683 choices in the six-label square and cube calculation. The norm tests cover 729 quadratic pairs, 153 commuting square-zero pairs among 729 triangular pairs, 6,561 two-by-two matrix pencils and normalized first-step pairs. Two sets of three directions on the 81-dimensional group algebra give the power ranks 81, 54, 27, 0. |
 | $5$ | All four nonzero coefficients in the derivative example, the four-step terms in the conditional multiplication calculation, and all 625 coefficient vectors for the exterior derivation at the vertex. |
 
 The separate cut census tests all 4,356 balanced lists of lengths 12 and 14. The 486 and 2,704 admissible lists have maximum one-change paths of seven and nine edges. Another enumeration uses the 1,272 balanced lists of lengths 6 through 14 starting even and ending odd. The full parity census at lengths 10, 12 and 14 includes 252, 924 and 3,432 words.
 
-Each mode requires all **173 named negative controls** (58, 55 and 60 in the three sections), checking the exact exception class and a diagnostic substring. The modes share mathematical specifications, small constructors, diagnostic predicates and serialization. The bundle, resolution, convergence, homotopy, product and spectral sequence proofs are analytic. No enumeration of all complexes or spaces is claimed.
+Each mode requires all **174 named negative controls** (58, 56 and 60 in the three sections, combining algebraic mutation tests of computed objects with parameter-boundary checks), checking the exact exception class and a diagnostic substring. The modes share mathematical specifications, small constructors, diagnostic predicates and serialization. The bundle, resolution, convergence, homotopy, product and spectral sequence proofs are analytic. No enumeration of all complexes or spaces is claimed.
 
 ## Author contributions and use of AI
 
