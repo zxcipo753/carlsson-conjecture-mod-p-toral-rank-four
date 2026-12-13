@@ -2,7 +2,7 @@
 
 **Qian Peng** ([ORCID](https://orcid.org/0009-0009-2486-2485), corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and **Peiwei Wu** ([ORCID](https://orcid.org/0009-0008-3096-1669))
 
-Preprint · December 13, 2026 · Version 3.0.0 · [Repository](https://github.com/zxcipo753/carlsson-conjecture-mod-p-toral-rank-four) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Preprint · December 13, 2026 · Version 3.1.0 · [Repository](https://github.com/zxcipo753/carlsson-conjecture-mod-p-toral-rank-four) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 ## Main results
 
