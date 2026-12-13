@@ -69,12 +69,12 @@ degree-two variables, with finite nonzero cohomology and a binary
 chain map inducing a unital product.
 
 For elementary abelian groups we vary a cyclic direction over
-affine four-space. At \(p\ge7\) the transferred product satisfies
-the Leibniz identity through total resolution index four. At \(3\)
-and \(5\) we instead bound the number of polynomial sections needed
-to generate the image bundles of the two periodic arrows on the
-punctured space. Triangularity gives shorter lists than these
-bounds permit.
+affine four-space. Under the hypothetical deficit \(N<16\), at
+\(p\ge7\) the transferred product satisfies the Leibniz identity
+through total resolution index four. At \(3\) and \(5\) we instead
+bound the number of polynomial sections needed to generate the image
+bundles of the two periodic arrows on the punctured space.
+Triangularity gives shorter lists than these bounds permit.
 \end{abstract}
 
 \section{Introduction and main results}\label{sec:s1}
@@ -242,18 +242,26 @@ transgressions are linearly independent modulo exterior products
 generate an exterior subalgebra of dimension eight.
 \end{theorem}
 
-The proof of Theorem~\ref{thm:C} for \(p\ge7\) uses a product
-on a resolution. For \(p=3,5\), Euler divisibility and the first
-bounds on the cyclic family reduce \(N<16\) to the five candidates
+The proof of Theorem~\ref{thm:C} in Part~V settles \(p\ge7\) via a
+product on a resolution under the hypothetical deficit \(N<16\). For
+\(p=3,5\), Euler divisibility and the first bounds on the cyclic
+family reduce \(N<16\) to the five candidates
 \begin{equation}\label{eq:five}
  (p,N)\in\{(5,12),(5,14),(3,10),(3,12),(3,14)\}.
 \end{equation}
 In each case \(X\) would be connected with \(m=N/2\) cohomology
 classes in each parity. Sections~\ref{sec:short}--\ref{sec:counts}
-restrict the two parity blocks and the possible transgressions.
-Sections~\ref{sec:compress5} and~\ref{sec:p3final} exclude all five
-pairs by compressing lists of polynomial generators on punctured
-affine four-space. Neither exclusion requires a chain multiplication.
+record structural restrictions on the two parity blocks and on
+transgressions. Sections~\ref{sec:compress5} and~\ref{sec:p3final}
+exclude all five pairs by compressing lists of polynomial generators
+on punctured affine four-space, without using any chain
+multiplication, transgression bound, or cohomology-action
+assumption. As noted at the end of Section~\ref{sec:p3final}, the
+bundle-compression mechanism of Section~\ref{sec:p3final} (and,
+under one-bit exactness from Propositions~\ref{prop:mp}
+and~\ref{prop:smallF}, already Theorem~\ref{thm:noonebit}) also yields
+a direct multiplication-free proof of Theorem~\ref{thm:C} at all
+larger odd primes.
 
 \begin{proposition}[Bounds without multiplication]\label{prop:lower}
 For a nonacyclic bounded complex of finite free \(Q\)-modules, take
@@ -376,12 +384,13 @@ multiplication. It also explains the obstruction to formality.
 Part V replaces the count of paths by a count of resolution indices.
 One extra periodic coordinate represents a variable linear combination
 of the four logarithms. The two periodic arrows give a family of
-matrices exact off the origin. For \(p\ge7\) the smaller differential
-obtained from this family admits a comparison on a resolution of
-length four. The defect in the product rule lowers index by at least
-\(p-2\). Hence its image misses the last term of the resolution, even
-on a pair of inputs of index four. This is enough to obtain a perfect
-pairing and to compute Tor.
+matrices exact off the origin. Under the hypothetical deficit
+\(N<16\), for \(p\ge7\) the smaller differential obtained from this
+family admits a comparison on a resolution of length four. The
+defect in the product rule lowers index by at least \(p-2\). Hence
+its image misses the last term of the resolution, even on a pair of
+inputs of index four. This is enough to obtain a perfect pairing and
+to compute Tor.
 
 Part VI first studies the transgressions and the short cyclic
 strings at three and five. At these primes we retain both periodic
@@ -6139,33 +6148,41 @@ into \(\Gamma W_*\), and the second identifies both groups with
 \(\HU^1(W_*)\).
 
 For each zero row \(i\) of \(M\) the corresponding coordinate
-functional on \(G\) kills \(W\). It factors through \(N\) on
-\(U\) to a projection \(\rho_i:Z\to L_i\), where here \(L_i\)
-denotes the line with generator of degree \(\deg G_i+3\) for the
-basis vector \(G_i\). Let \(s_i:L_i\to Z\) send its generator to
-\(N G_i\). Thus \(\rho_i s_j=\delta_{ij}\) on the indicated
-lines. All entries of \(s_j\) in \(F\) belong to \(\fm\).
+functional on \(G\) kills \(W\). Set \(\ell_i=\deg G_i+3\) for the
+basis vector \(G_i\), and write \(S[\ell_i]\) for the shifted line
+with generator in degree \(\ell_i\). The coordinate functional
+factors through \(N\) on \(U\) to a degree-zero projection
+\(\rho_i:Z\to S[\ell_i]\). Let \(s_j:S[\ell_j]\to Z\) send its
+generator to \(N G_j\), also of degree zero, so that
+\(\rho_i s_j=\delta_{ij}\) on \(\bigoplus_j S[\ell_j]\). Writing
+\(f_a=\deg F_a\), the \(F_a\)-entry of \(s_j\) has degree
+\(\ell_j-f_a\) and belongs to \(\fm\).
 
-Dualize the rows and tensor by \(L_i\). The connecting map
+Dualize the rows and tensor by \(S[\ell_i]\). The connecting map
 \[
-          \Hom_U(Z,L_i)\longrightarrow\HU^1(W_*^*\otimes L_i)
+          \Hom_U(Z,S[\ell_i])\longrightarrow\HU^1(W_*^*\otimes S[\ell_i])
 \]
 is onto, with kernel the restrictions from \(F\). The second row
 gives the same statement for \(T,E\) with the identical right-hand
 group. Both assertions hold in degree zero since first cohomology
 vanishes for lines. Lift the connecting class of \(\rho_i\) using
-the second row. By naturality the resulting \(\tau_i:T\to L_i\)
-has \(\tau_i f-\rho_i\) equal to the restriction of a map from
-\(F\). Its entries on \(F\) are polynomial by Section~\ref{sec:s2}.
-Consequently
+the second row. By naturality the resulting degree-zero map
+\(\tau_i:T\to S[\ell_i]\) has \(\tau_i f-\rho_i\) equal to the
+restriction of a map \(A_i:F\to S[\ell_i]\). Its entries on \(F_a\)
+have degree \(f_a-\ell_i\) and are polynomial by
+Section~\ref{sec:s2}. Consequently the \((i,j)\) entry of the
+composite \((\tau_i f s_j)_{ij}\) on \(\bigoplus_j S[\ell_j]\) is a
+homogeneous polynomial of degree
+\((f_a-\ell_i)+(\ell_j-f_a)=\ell_j-\ell_i\) satisfying
 \[
-             (\tau_i f s_j)_{ij}\equiv 1\pmod{\fm}
-                    \quad\text{on }\bigoplus_j L_j .
+             (\tau_i f s_j)_{ij}\equiv \delta_{ij}\pmod{\fm}.
 \]
-The determinant is homogeneous of degree zero, hence one.
-Composing with the inverse gives a simultaneous splitting of
-these \(y\) lines from \(T\), without any invertibility assumption
-on \(V\).
+In the determinant expansion every permutation term has total degree
+\(\sum_i(\ell_{\pi(i)}-\ell_i)=0\), including when shifts coincide
+or are negative; hence every positive-degree contribution vanishes
+and the determinant equals \(1\). Composing with the inverse gives a
+simultaneous splitting of these \(y\) lines from \(T\), without any
+invertibility assumption on \(V\).
 
 The complement has nonzero second cohomology by
 \eqref{eq:equalbits} and \eqref{eq:comparepresent}. It has rank
@@ -6458,13 +6475,33 @@ at least \(7+1+3=11\) sections in this list since it includes
 \end{proof}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:C}]
-Section~\ref{sec:filtered} proves the bound for \(p\ge7\).
-Corollary~\ref{cor:smallbounds} proves it at five and reduces a
-counterexample at three to total twelve or fourteen by parity.
-Theorem~\ref{thm:threefinal} excludes both. VandeBogert's
-theorem \cite[Corollaries~B--C]{VB} supplies characteristic two,
-giving Corollary~\ref{cor:allprimes} for every prime.
+Section~\ref{sec:filtered} proves the bound for \(p\ge7\) via the
+product comparison (and Propositions~\ref{prop:mp}
+and~\ref{prop:smallF} together with Theorem~\ref{thm:noonebit} already
+give an independent multiplication-free proof at \(p\ge7\)).
+Corollary~\ref{cor:smallbounds} proves the bound at five and reduces
+a counterexample at three to total twelve or fourteen by parity.
+Theorem~\ref{thm:threefinal} excludes both without using any chain
+multiplication or transgression bound. VandeBogert's theorem
+\cite[Corollaries~B--C]{VB} supplies characteristic two, giving
+Corollary~\ref{cor:allprimes} for every prime.
 \end{proof}
+
+\begin{remark}[Direct odd-prime reach of the generator bound]
+With the original powers \(B^{p-1},C^{p-1}\) and degree \(p\) in
+\eqref{eq:pcycles} restored, the identity \(D(z)^2=z^p\,1\) yields
+\(p(\dim H_F-\dim H_G)=0\) in \(\Z\), so
+Lemmas~\ref{lem:equalbits} and~\ref{lem:coordbound} and the cut
+analysis of Proposition~\ref{prop:firstfive}--Theorem~\ref{thm:threefinal}
+apply directly at every odd prime \(p\ge3\) (since for \(p\ge5\)
+every parity prefix of size at most four already has vanishing
+\((p-1)\)-st and \(p\)-th powers). Thus the bundle-compression
+argument of this section provides a self-contained,
+multiplication-free proof of Theorem~\ref{thm:C} across all odd
+primes, while Parts~III--V and Sections~\ref{sec:trans}--\ref{sec:counts}
+develop the multiplicative transfer, transgression, and structural
+theory.
+\end{remark}
 
 \section{Scope of the finite calculations}\label{sec:checks}
 
@@ -6585,10 +6622,10 @@ follow in general by telescoping and expansion.
 twelve and fourteen give \(486\) and \(2{,}704\) admissible lists,
 with maxima seven and nine edges. A separate path calculation
 uses the \(1{,}272\) balanced lists of lengths six through fourteen
-starting even and ending odd. At three the script enumerates all
-strictly upper triangular matrices of size four and all \(59{,}049\)
-of size five. It compares powers and support counts and tests the
-six-label square and cube on the \(19{,}683\) choices of the nine
+starting even and ending odd. At three the script enumerates all strictly upper triangular
+matrices of size four and all \(59{,}049\) of size five. It compares
+power-rank and support histograms, and aggregates the six-label
+square and cube test across the \(19{,}683\) choices of the nine
 relevant entries.
 \item At \(3,5,7\), in sizes five through seven, two recursions
 count triangular matrices by Jordan type. The flag checks include
@@ -6643,11 +6680,13 @@ homology dimensions and reversal on field examples. It tests
 graded splitting matrices and determinant permutations for one
 through seven lines. Enumeration of zero positions and prefix
 ranks in \eqref{eq:prefixupper}--\eqref{eq:synccuts} leaves no
-pair at six and only \((a,b)=(4,4)\) at seven. Over \(\F_3\)
-one calculation attaches a label by the curvature and commutation
-equations and the other uses the two bit products. Normalizing each
-nonzero extension column projectively gives \(486\) and \(972\)
-surviving prefixes for the two words in \eqref{eq:sevenwords}.
+pair at six and only \((a,b)=(4,4)\) at seven. Over \(\F_3\) one calculation attaches a label by the curvature and
+commutation equations and the other uses the two bit products,
+enforcing \eqref{eq:fiveproj}--\eqref{eq:escapecol} together with the
+joint exclusion of proportional projected columns six and seven for
+both maps. Normalizing each nonzero extension column projectively
+gives \(486\) and \(972\) surviving prefixes for the two words in
+\eqref{eq:sevenwords}.
 Of the \(1{,}716\) balanced words of length fourteen starting
 with \(I\), four pass the cuts at both ends. In each, \(J_4,J_5\)
 are in positions eight and nine.

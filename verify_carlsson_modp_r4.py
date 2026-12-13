@@ -1622,8 +1622,8 @@ def hom_spectator_contraction(p, alt):
         for s in range(4):
             nxt[s] = {k: (-v) % p for k, v in apply_h0_vec(lt[s]).items()}
         if alt:
-            # Verify directly that h_0(nxt) = 0 and d_init(nxt) + L(term) = 0
-            # in positive exterior degree (side condition & obstruction equation).
+            # Verify the per-step side condition h_0(nxt) = 0;
+            # total closure d_hom(rho) = 0 is verified after accumulation below.
             for s in range(4):
                 require(not apply_h0_vec(nxt[s]), "Hom contraction side condition")
         term = nxt
